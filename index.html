@@ -1101,7 +1101,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.3';
+  const RELEASE_VERSION='2026.12.23.4';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1121,7 +1121,7 @@ function installVersionUpdates(){
       <p class="nv-release-kicker">NUEVA VERSIÓN · ${RELEASE_VERSION}</p>
       <h2 id="nv-release-title">Hay novedades en Mi Aula de Seguridad</h2>
       <p class="nv-release-copy">Hemos actualizado el aula. Estas son las mejoras principales de esta versión:</p>
-      <ul><li>Escolta Privado: explicaciones razonadas en las preguntas y 15 nuevas preguntas de nivel medio.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Mejoras de acceso, presentación y registro de novedades.</li></ul>
+      <ul><li>Escolta Privado: explicaciones razonadas en las preguntas y 15 nuevas preguntas de nivel medio.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Corrección de la cabecera duplicada y revisión general de navegación y tests.</li></ul>
       <button type="button" class="nv-release-primary" id="nv-release-open">Ver novedades</button>
       <button type="button" class="nv-release-later" id="nv-release-close">Continuar al aula</button>
      </section>`;
@@ -1140,12 +1140,13 @@ function installVersionUpdates(){
     <div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades de versión</h2><p>Correcciones y mejoras incorporadas a la aplicación.</p></div></div>
     <section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de cambios</b><p>Resumen de las mejoras incorporadas a la aplicación.</p></div></section>
     <div class="nv-list">
-     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora formativa</span><time>23 dic 2026</time></div><h3>Banco de Escolta Privado ampliado y revisado</h3><ul><li>Explicaciones razonadas incorporadas a las 80 preguntas originales.</li><li>15 nuevas preguntas de dificultad media, basadas en situaciones y aplicación de conceptos.</li><li>Reformuladas preguntas ambiguas sobre desplazamientos, vehículos y evacuación.</li><li>94 preguntas activas entre el banco revisado y las preguntas complementarias.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora formativa</span><time>23 dic 2026</time></div><h3>Banco de Escolta Privado ampliado y revisado</h3><ul><li>Explicaciones razonadas incorporadas a las 80 preguntas originales.</li><li>15 nuevas preguntas de dificultad media, basadas en situaciones y aplicación de conceptos.</li><li>Reformuladas preguntas ambiguas sobre desplazamientos, vehículos y evacuación.</li><li>Preguntas complementarias y explicaciones incorporadas al banco de estudio.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora de acceso</span><time>23 dic 2026</time></div><h3>Acceso y pantalla principal</h3><ul><li>Campo de contraseña con caracteres enmascarados mediante asteriscos.</li><li>Logotipo original visible en la pantalla de acceso y en el inicio.</li><li>Corrección de la validación de la contraseña compartida.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora visual</span><time>23 dic 2026</time></div><h3>Fondos adaptados a cada tema</h3><ul><li>Fondo de seguridad aplicado al tema claro.</li><li>Fondo coordinado aplicado al tema oscuro.</li><li>Cambio automático según el tema seleccionado.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Simulacros de escolta</h3><ul><li>Mejorado el contraste de los números de navegación en el tema oscuro.</li><li>Ajustada la visibilidad de los controles de preguntas.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Cabecera e identidad visual</h3><ul><li>Restauración de elementos de marca y presentación.</li><li>Correcciones para conservar visible el botón de actualizar.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora funcional</span><time>23 dic 2026</time></div><h3>Mis fallos</h3><ul><li>Organización de los errores por test o apartado.</li><li>Acceso más claro a las preguntas falladas.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Cabecera principal</h3><ul><li>Eliminado el segundo bloque que repetía «Mi Aula de Seguridad».</li><li>El nombre y subtítulo quedan únicamente en la cabecera superior, junto al logotipo.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Estabilidad</span><time>23 dic 2026</time></div><h3>Funcionamiento general</h3><ul><li>Aislamiento de mejoras opcionales para reducir conflictos con el resto de la aplicación.</li><li>Ajustes de navegación y observadores de interfaz.</li></ul></article>
     </div><p class="nv-foot">El historial se actualizará con las próximas versiones.</p>
     <style>
@@ -1216,11 +1217,7 @@ function installHomeVisualUpgrade(){
     :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#203b3a}
     :root[data-theme="dark"] #app .big4>button[data-m="estudio"]{--tile-tint:#26384b}
     :root[data-theme="dark"] #app .big4>button[data-m="fallos"]{--tile-tint:#432f30}
-    #app .segpriv-home-brand{display:flex;align-items:center;justify-content:center;gap:13px;margin:10px auto 18px;padding:12px 14px;max-width:440px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);box-shadow:0 5px 16px rgba(13,36,54,.08)}
-    #app .segpriv-home-brand img{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px;border-radius:13px;background:#fff;padding:3px}
-    #app .segpriv-home-brand strong{display:block;color:var(--ink);font:800 18px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}
-    #app .segpriv-home-brand small{display:block;margin-top:5px;color:var(--muted);font:600 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
-    @media(max-width:380px){#app .segpriv-home-brand{gap:10px;padding:10px}#app .segpriv-home-brand img{width:54px;height:54px;flex-basis:54px}#app .segpriv-home-brand strong{font-size:16px}}
+    /* El nombre del aula aparece una sola vez en la cabecera superior. */
     #app .ttl h2,#app .group>h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.035em!important;font-weight:800!important}
     #app .ttl p,#app .gdesc{line-height:1.55!important;letter-spacing:.005em!important}
     #app .card h3,#app .exst b{letter-spacing:-.018em!important}
@@ -1238,11 +1235,8 @@ function installHomeVisualUpgrade(){
   };
   const apply=()=>{
    const grid=app.querySelector('.big4');if(!grid)return;
-   if(!grid.parentNode.querySelector(':scope > .segpriv-home-brand')){
-    const brand=d.createElement('div');brand.className='segpriv-home-brand';
-    brand.innerHTML='<img src="segpriv-logo.png?v=3" alt="Logotipo de Mi Aula de Seguridad"><div><strong>Mi Aula de Seguridad</strong><small>Formación para Seguridad Privada</small></div>';
-    grid.parentNode.insertBefore(brand,grid);
-   }
+   const duplicateBrand=grid.parentNode.querySelector(':scope > .segpriv-home-brand');
+   if(duplicateBrand)duplicateBrand.remove();
    grid.querySelectorAll('button[data-m]').forEach(b=>{
     const key=b.dataset.m,sp=b.querySelector('span');
     if(sp&&icons[key]&&sp.dataset.proIcon!=='1'){sp.innerHTML=icons[key];sp.dataset.proIcon='1';}
