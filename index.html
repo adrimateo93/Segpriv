@@ -1100,12 +1100,39 @@ function installVersionUpdates(){
  try{
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
+  // Incrementar este identificador en cada publicación que deba anunciarse.
+  const RELEASE_VERSION='2026.12.23.3';
+  const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
    const grid=app.querySelector('.big4');
    if(!grid||grid.querySelector('[data-version-updates]'))return;
    const b=d.createElement('button');b.type='button';b.dataset.versionUpdates='1';b.innerHTML='<span>ⓘ</span>Novedades de versión';
    b.addEventListener('click',()=>{w.location.hash='novedades'});grid.appendChild(b);
+  };
+  const announceRelease=()=>{
+   try{
+    if(w.localStorage.getItem(RELEASE_SEEN_KEY)===RELEASE_VERSION)return;
+    if(d.getElementById('nv-release-overlay'))return;
+    const overlay=d.createElement('div');overlay.id='nv-release-overlay';
+    overlay.innerHTML=`
+     <section class="nv-release-card" role="dialog" aria-modal="true" aria-labelledby="nv-release-title">
+      <div class="nv-release-mark">↻</div>
+      <p class="nv-release-kicker">NUEVA VERSIÓN · ${RELEASE_VERSION}</p>
+      <h2 id="nv-release-title">Hay novedades en Mi Aula de Seguridad</h2>
+      <p class="nv-release-copy">Hemos actualizado el aula. Estas son las mejoras principales de esta versión:</p>
+      <ul><li>Escolta Privado: explicaciones razonadas en las preguntas y 15 nuevas preguntas de nivel medio.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Mejoras de acceso, presentación y registro de novedades.</li></ul>
+      <button type="button" class="nv-release-primary" id="nv-release-open">Ver novedades</button>
+      <button type="button" class="nv-release-later" id="nv-release-close">Continuar al aula</button>
+     </section>`;
+    const style=d.createElement('style');style.id='nv-release-style';
+    style.textContent='#nv-release-overlay{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(5,13,20,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-family:inherit;color:var(--ink)}#nv-release-overlay *{box-sizing:border-box}#nv-release-overlay .nv-release-card{width:min(100%,440px);max-height:calc(100dvh - 40px);overflow:auto;padding:25px 22px 20px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 24px 80px rgba(0,0,0,.4)}#nv-release-overlay .nv-release-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--navy);color:var(--bg);font-size:27px;font-weight:800}#nv-release-overlay .nv-release-kicker{margin:17px 0 7px;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--brass-ink)}#nv-release-overlay h2{margin:0 0 10px;font-size:25px;line-height:1.15;color:var(--ink)}#nv-release-overlay .nv-release-copy{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.5}#nv-release-overlay ul{padding-left:20px;margin:0 0 20px;display:grid;gap:8px;color:var(--ink);font-size:14px;line-height:1.45}#nv-release-overlay button{width:100%;min-height:45px;border-radius:11px;font:700 14px inherit;cursor:pointer}#nv-release-overlay .nv-release-primary{border:0;background:var(--navy);color:var(--bg)}#nv-release-overlay .nv-release-later{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}';
+    const finish=()=>{try{w.localStorage.setItem(RELEASE_SEEN_KEY,RELEASE_VERSION)}catch(e){}overlay.remove();style.remove();};
+    overlay.querySelector('#nv-release-open').addEventListener('click',()=>{finish();w.location.hash='novedades';});
+    overlay.querySelector('#nv-release-close').addEventListener('click',finish);
+    d.head.appendChild(style);d.body.appendChild(overlay);
+    overlay.querySelector('#nv-release-open').focus({preventScroll:true});
+   }catch(e){console.error('[Mi Aula] No se pudo mostrar el aviso de novedades',e)}
   };
   const show=()=>{
    if(w.location.hash!=='#novedades')return;
@@ -1138,7 +1165,7 @@ function installVersionUpdates(){
   };
   if(!w.__versionUpdatesInstalled){w.addEventListener('hashchange',show);w.__versionUpdatesInstalled=true;}
   new MutationObserver(()=>{if(w.location.hash!=='#novedades')addMenu()}).observe(app,{childList:true,subtree:true});
-  addMenu();show();
+  addMenu();show();announceRelease();
  }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
 }
 
