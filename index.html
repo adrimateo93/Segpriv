@@ -504,6 +504,30 @@ h1,h2,h3,.ttl h2,.group>h2,.eyebrow{color:var(--ink)!important}
 
 `;
 
+function ensureBranding(){
+ try{
+  const d=frame.contentDocument;if(!d||!d.body)return;
+  const hero=d.querySelector("#app .hero");if(!hero)return;
+  const eyebrow=hero.querySelector(".eyebrow");
+  if(!eyebrow||!/^Vigilantes, escoltas y guardas rurales$/i.test(eyebrow.textContent.trim()))return;
+  let logo=d.getElementById("segpriv-brandmark");
+  if(!logo){logo=d.createElement("img");logo.id="segpriv-brandmark";logo.alt="Logotipo de Mi Aula de Seguridad";logo.decoding="async";logo.loading="eager";}
+  logo.src="segpriv-logo.png?v=1";
+  if(logo.parentElement!==hero||hero.firstElementChild!==logo)hero.insertBefore(logo,hero.firstChild);
+  const heading=hero.querySelector("h1");
+  if(heading){
+   heading.textContent="Mi Aula de Seguridad";
+   let subtitle=d.getElementById("segpriv-subtitle");
+   if(!subtitle){subtitle=d.createElement("div");subtitle.id="segpriv-subtitle";}
+   subtitle.textContent="Formación para Seguridad Privada";
+   if(heading.nextElementSibling!==subtitle)heading.insertAdjacentElement("afterend",subtitle);
+   heading.style.setProperty("color","#fff","important");
+   heading.style.setProperty("display","block","important");
+  }
+  const oldMark=d.getElementById("segpriv-security-mark");if(oldMark)oldMark.remove();
+ }catch(e){console.error("[Mi Aula] No se pudo restaurar la cabecera principal",e)}
+}
+
 function apply(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
@@ -951,8 +975,17 @@ function enhanceEscolta(){
  }catch(e){console.error("[Mi Aula] Error al preparar mejoras de escolta",e)}
 }
 
-frame.addEventListener('load',function(){apply();enhanceEscolta();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();}
+function observeBranding(){
+ ensureBranding();
+ const d=frame.contentDocument,app=d&&d.getElementById("app");
+ if(app&&!app.dataset.segprivBrandObserver){
+  const observer=new MutationObserver(()=>ensureBranding());
+  observer.observe(app,{childList:true,subtree:true});
+  app.dataset.segprivBrandObserver="1";
+ }
+}
+frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();}
 })();
 </script>
 </body>
