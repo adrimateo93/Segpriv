@@ -788,7 +788,7 @@ function apply(){
   const failStyle=d.getElementById("segpriv-fail-groups-style")||d.createElement("style");
   failStyle.id="segpriv-fail-groups-style";
   failStyle.textContent=`
-   #app .segpriv-fail-group{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-left:5px solid var(--navy)!important;border-radius:14px!important;margin:0 0 12px!important;overflow:hidden!important;box-shadow:0 3px 12px rgba(15,35,50,.07)!important}
+   #tools{display:flex!important;visibility:visible!important;opacity:1!important;justify-content:flex-start!important;align-items:center!important;width:100%!important}#segpriv-reload{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:100!important;align-items:center!important;gap:7px!important;margin:0 auto 0 0!important}\n   #app .segpriv-fail-group{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-left:5px solid var(--navy)!important;border-radius:14px!important;margin:0 0 12px!important;overflow:hidden!important;box-shadow:0 3px 12px rgba(15,35,50,.07)!important}
    #app .segpriv-fail-group>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;list-style:none!important;cursor:pointer!important;padding:15px!important;color:var(--ink)!important;font-weight:800!important;min-height:62px!important}
    #app .segpriv-fail-group>summary::-webkit-details-marker{display:none!important}
    #app .segpriv-fail-group>summary:after{content:"＋";font-size:20px!important;color:var(--navy)!important;flex:none!important}
@@ -815,7 +815,7 @@ function apply(){
     window.__segprivGroupedFails=true;
     window.fallos=function(){
      const root=document.getElementById("app"),wrong=TS.wrong||{};
-     const bank=[...BANK,...GC],bySection=new Map();
+     const bank=[...BANK,...GC,...ESC],bySection=new Map();
      bank.forEach(q=>{
       const n=Number(wrong[q.id]||0);if(n<=0)return;
       const key=q.cat||"otros",label=catName(key);
