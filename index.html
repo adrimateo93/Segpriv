@@ -980,7 +980,7 @@ async function applySecurityBackground(){
    fetch(new URL('fondo-claro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo claro: HTTP '+r.status);return r.text()}),
    fetch(new URL('fondo-oscuro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo oscuro: HTTP '+r.status);return r.text()})
   ]);
-  const clean=x=>x.replace(/^data:image\\/webp;base64,/,'').replace(/\\s/g,'');
+  const clean=x=>x.trim();
   const lightData='url("data:image/webp;base64,'+clean(light)+'")';
   const darkData='url("data:image/webp;base64,'+clean(dark)+'")';
   const style=d.getElementById('segpriv-security-background')||d.createElement('style');
