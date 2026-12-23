@@ -1264,30 +1264,6 @@ function loadEscoltaEnhancements(){
      }));
      overlay.querySelector('.tm-cancel').onclick=()=>overlay.remove();
     };
-    if(typeof w.renderExam==='function'){
-     const baseExam=w.renderExam;
-     w.renderExam=function(){
-      const out=baseExam.apply(this,arguments);
-      try{
-       const nav=app.querySelectorAll('.xn');
-       nav.forEach(btn=>{
-        const index=Number(btn.dataset.g),item=w.TQ&&w.TQ.d.items[index];
-        btn.classList.toggle('xn-current',index===w.TQ.i);
-        btn.classList.toggle('xn-answered',!!(item&&item.pick!=null&&index!==w.TQ.i));
-        btn.classList.toggle('xn-unanswered',!!(item&&item.pick==null&&index!==w.TQ.i));
-       });
-       if(w.TQ&&w.TQ.d.__genericExamNoBlocks){const h=app.querySelector('.ttl h2');if(h)h.textContent='Pregunta general';}
-      }catch(e){console.warn('[Tests] No se pudo actualizar el navegador de preguntas',e)}
-      return out;
-     };
-    }
-    if(typeof w.renderTest==='function'){
-     const baseRender=w.renderTest;
-     w.renderTest=function(){
-      if(w.TQ&&w.TQ.done&&w.TQ.d&&w.TQ.d.__genericExamNoBlocks){delete w.TQ.d.blocks;delete w.TQ.d.__genericExamNoBlocks;}
-      return baseRender.apply(this,arguments);
-     };
-    }
     const style=d.createElement('style');style.id='all-test-modes-style';
     style.textContent=
      '#test-mode-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(5,13,20,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-family:inherit;color:var(--ink)}'+
@@ -1311,6 +1287,10 @@ function loadEscoltaEnhancements(){
      '.tsec .tbtn b{font-size:15px!important;font-weight:850!important;color:var(--ink)!important}'+
      '.tsec .tbtn span{font-size:12px!important;line-height:1.35!important;color:var(--muted)!important}';
     d.head.appendChild(style);
+    const runtime=d.createElement('script');
+    runtime.textContent="(function(){if(window.__allTestRenderModes)return;var baseExam=renderExam;renderExam=function(){var out=baseExam.apply(this,arguments);try{var nav=app.querySelectorAll('.xn');nav.forEach(function(btn){var st=btn.getAttribute('style')||'';btn.classList.toggle('xn-current',st.indexOf('#a32250')>=0);btn.classList.toggle('xn-answered',st.indexOf('#fdeaf1')>=0&&st.indexOf('#a32250')<0);btn.classList.toggle('xn-unanswered',st.indexOf('#fff')>=0&&st.indexOf('#a32250')<0);});if(TQ&&TQ.d.__genericExamNoBlocks){var h=app.querySelector('.ttl h2');if(h)h.textContent='Pregunta general';}}catch(e){}return out;};var baseRender=renderTest;renderTest=function(){if(TQ&&TQ.done&&TQ.d&&TQ.d.__genericExamNoBlocks){delete TQ.d.blocks;delete TQ.d.__genericExamNoBlocks;}return baseRender.apply(this,arguments);};window.__allTestRenderModes=true;})();";
+    d.body.appendChild(runtime);
+
     /* Reordena y compacta los bloques de Escolta, eliminando botones duplicados. */
     if(typeof w.testsEscolta==='function'){
      const baseEscolta=w.testsEscolta;
