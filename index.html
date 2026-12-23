@@ -977,8 +977,8 @@ async function applySecurityBackground(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
   const [light,dark]=await Promise.all([
-   fetch(new URL('fondo-claro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo claro: HTTP '+r.status);return r.text()}),
-   fetch(new URL('fondo-oscuro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo oscuro: HTTP '+r.status);return r.text()})
+   fetch(new URL('fondo-claro.webp.b64?v=3',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo claro: HTTP '+r.status);return r.text()}),
+   fetch(new URL('fondo-oscuro.webp.b64?v=3',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo oscuro: HTTP '+r.status);return r.text()})
   ]);
   const clean=x=>x.trim();
   const lightData='url("data:image/webp;base64,'+clean(light)+'")';
@@ -986,13 +986,17 @@ async function applySecurityBackground(){
   const style=d.getElementById('segpriv-security-background')||d.createElement('style');
   style.id='segpriv-security-background';
   style.textContent=`
-   html,body{background-image:none!important}
-   body{position:relative!important;isolation:isolate!important}
-   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:var(--segpriv-security-bg)!important;background-repeat:no-repeat!important;
-    background-position:center center!important;background-size:cover!important;opacity:.19}
-   body>*{position:relative;z-index:1}
-   :root[data-theme="dark"] body::before{opacity:.16}
+   html{min-height:100%;background:var(--bg)!important}
+   body{
+    min-height:100vh!important;
+    background-color:var(--bg)!important;
+    background-image:var(--segpriv-security-bg)!important;
+    background-position:center top!important;
+    background-size:cover!important;
+    background-repeat:no-repeat!important;
+    background-attachment:fixed!important;
+   }
+   #app{background:transparent!important}
   `;
   if(!style.isConnected)d.head.appendChild(style);
   const media=window.matchMedia('(prefers-color-scheme: dark)');
@@ -1002,21 +1006,22 @@ async function applySecurityBackground(){
    d.documentElement.style.setProperty('--segpriv-security-bg',isDark?darkData:lightData);
   };
   update();
-  const observer=new MutationObserver(update);
-  observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-  observer.observe(d.body,{attributes:true,attributeFilter:['class']});
-  media.addEventListener?.('change',update);
-  console.info('[Mi Aula] Fondos de seguridad cargados correctamente');
- }catch(e){console.error('[Mi Aula] Error cargando los fondos de seguridad',e)}
+  if(!d.documentElement.dataset.segprivBgObserver){
+   const observer=new MutationObserver(update);
+   observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+   observer.observe(d.body,{attributes:true,attributeFilter:['class']});
+   media.addEventListener?.('change',update);
+   d.documentElement.dataset.segprivBgObserver='1';
+  }
+  console.info('[Mi Aula] Fondos de pantalla de seguridad cargados');
+ }catch(e){console.error('[Mi Aula] Error cargando los fondos de pantalla',e)}
 }
 
 function installVersionUpdates(){
  try{
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
-  if(bar&&!bar.querySelector('a[href="#novedades"]')){
-   const a=d.createElement('a');a.href='#novedades';a.innerHTML='<span>ⓘ</span>Novedades';a.setAttribute('aria-label','Novedades de versión');bar.appendChild(a);
-  }
+  const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
    const grid=app.querySelector('.big4');
    if(!grid||grid.querySelector('[data-version-updates]'))return;
