@@ -1194,6 +1194,47 @@ function loadEscoltaEnhancements(){
     if(p&&/preguntas activas/.test(p.textContent))p.textContent=total+' preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
    };
    if(app){new MutationObserver(refreshCounts).observe(app,{childList:true,subtree:true});refreshCounts();}
+   /* Nuevos simulacros de banco completo y bloque de preguntas recurrentes de los vídeos. */
+   if(typeof w.testsEscolta==='function'&&!w.__escoltaExtraTestsInstalled){
+    const originalTestsEscolta=w.testsEscolta;
+    const commonIds=[
+     'esc-M01','esc-M02','esc-M04','esc-M05','esc-M08','esc-M14','esc-M15',
+     'esc-M16','esc-M17','esc-M18','esc-M19','esc-M20','esc-M21','esc-M22',
+     'esc-M35','esc-M36','esc-M37','esc-M41','esc-M42','esc-M43','esc-M44','esc-M45',
+     'esc-V02','esc-V03','esc-V05','esc-V07','esc-V10','esc-V11','esc-V13',
+     'esc-V15','esc-V18','esc-V22','esc-V23','esc-V24','esc-V25','esc-V27',
+     'esc-V28','esc-V29','esc-V30','esc-V31','esc-V32','esc-V33','esc-V34',
+     'esc-V35','esc-V36','esc-V37'
+    ];
+    const validCommon=q=>q&&commonIds.includes(q.id)&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
+    const shuffleList=a=>{const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+    const oldDef=w.defTest;
+    w.defTest=function(id){
+     const key=String(id);
+     if(/^e-x[2-4]$/.test(key)){
+      const pool=(w.__ESC||[]).filter(q=>q&&q.id&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)'));
+      const chosen=shuffleList(pool).slice(0,25);
+      return{id:key,title:'Simulacro de banco completo '+key.slice(-1),n:chosen.length,items:chosen,exam:1,esc:1,mins:15};
+     }
+     if(key==='e-common'){
+      const chosen=shuffleList((w.__ESC||[]).filter(validCommon)).slice(0,25);
+      return{id:key,title:'Preguntas comunes de examen',n:chosen.length,items:chosen,exam:1,esc:1,mins:15};
+     }
+     return oldDef.apply(this,arguments);
+    };
+    w.testsEscolta=function(){
+     originalTestsEscolta();
+     const first=app&&app.querySelector('.tsec');
+     if(!first||app.querySelector('[data-video-common-tests]'))return;
+     const extra=d.createElement('section');extra.className='tsec';extra.dataset.videoCommonTests='1';
+     extra.innerHTML='<h2>Más simulacros con todo el banco</h2><p>25 preguntas aleatorias de todas las preguntas activas del banco, 15 minutos y corrección al finalizar. Cada intento genera una combinación nueva.</p><div class="tgrid"><button class="tbtn" data-extra-test="e-x2"><b>Simulacro 2</b><span>Banco completo · 25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x3"><b>Simulacro 3</b><span>Banco completo · 25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x4"><b>Simulacro 4</b><span>Banco completo · 25 preguntas · 15 min</span></button></div>';
+     const common=d.createElement('section');common.className='tsec';common.dataset.videoCommonTests='1';
+     common.innerHTML='<h2>Preguntas comunes de examen</h2><p>Selección de preguntas y conceptos que se repiten en los vídeos facilitados: funciones y límites legales, identificación profesional, arma reglamentaria, ejercicios de tiro, balística y protección. 25 preguntas · 15 minutos.</p><p class="exnote">Selección de estudio elaborada a partir de los vídeos y contrastada cuando existe base normativa. No es un cuestionario oficial publicado ni garantiza las preguntas de una convocatoria.</p><div class="tgrid"><button class="tbtn" data-extra-test="e-common"><b>Iniciar preguntas comunes</b><span>25 preguntas recurrentes · 15 min</span></button></div>';
+     first.parentNode.insertBefore(extra,first.nextSibling);extra.parentNode.insertBefore(common,extra.nextSibling);
+     app.querySelectorAll('[data-extra-test]').forEach(b=>b.onclick=()=>w.startTest(b.dataset.extraTest));
+    };
+    w.__escoltaExtraTestsInstalled=true;
+   }
    console.info('[Mi Aula] Mejoras de preguntas de escolta cargadas.');
   };
   script.onerror=()=>{w.__escoltaEnhancementsLoading=false;console.error('[Mi Aula] No se pudo cargar escolta-enhancements.js');};
@@ -1206,7 +1247,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.8';
+  const RELEASE_VERSION='2026.12.23.9';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1226,7 +1267,7 @@ function installVersionUpdates(){
       <p class="nv-release-kicker">NUEVA VERSIÓN · ${RELEASE_VERSION}</p>
       <h2 id="nv-release-title">Hay novedades en Mi Aula de Seguridad</h2>
       <p class="nv-release-copy">Hemos actualizado el aula. Estas son las mejoras principales de esta versión:</p>
-      <ul><li>Escolta Privado: 15 preguntas nuevas extraídas del segundo vídeo, con respuestas y explicaciones contrastadas.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Corrección de la cabecera duplicada y revisión general de navegación y tests.</li></ul>
+      <ul><li>Escolta Privado: nuevos simulacros aleatorios con todo el banco de preguntas.</li><li>Nuevo test de preguntas comunes, seleccionado a partir de los vídeos facilitados y contrastado cuando existe base normativa.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Corrección de la cabecera duplicada y revisión general de navegación y tests.</li></ul>
       <button type="button" class="nv-release-primary" id="nv-release-open">Ver novedades</button>
       <button type="button" class="nv-release-later" id="nv-release-close">Continuar al aula</button>
      </section>`;
