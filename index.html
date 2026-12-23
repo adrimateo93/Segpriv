@@ -509,20 +509,21 @@ function ensureBranding(){
   const d=frame.contentDocument;if(!d||!d.body)return;
   const hero=d.querySelector("#app .hero");if(!hero)return;
   const eyebrow=hero.querySelector(".eyebrow");
-  if(!eyebrow||!/^Vigilantes, escoltas y guardas rurales$/i.test(eyebrow.textContent.trim()))return;
+  if(eyebrow&&/^Vigilantes, escoltas y guardas rurales$/i.test(eyebrow.textContent.trim()))eyebrow.remove();
   let logo=d.getElementById("segpriv-brandmark");
   if(!logo){logo=d.createElement("img");logo.id="segpriv-brandmark";logo.alt="Logotipo de Mi Aula de Seguridad";logo.decoding="async";logo.loading="eager";}
-  logo.src="segpriv-logo.png?v=1";
+  const logoSrc="segpriv-logo.png?v=1";
+  if(logo.getAttribute("src")!==logoSrc)logo.setAttribute("src",logoSrc);
   if(logo.parentElement!==hero||hero.firstElementChild!==logo)hero.insertBefore(logo,hero.firstChild);
   const heading=hero.querySelector("h1");
   if(heading){
-   heading.textContent="Mi Aula de Seguridad";
+   if(heading.textContent!=="Mi Aula de Seguridad")heading.textContent="Mi Aula de Seguridad";
    let subtitle=d.getElementById("segpriv-subtitle");
    if(!subtitle){subtitle=d.createElement("div");subtitle.id="segpriv-subtitle";}
-   subtitle.textContent="Formación para Seguridad Privada";
+   if(subtitle.textContent!=="Formación para Seguridad Privada")subtitle.textContent="Formación para Seguridad Privada";
    if(heading.nextElementSibling!==subtitle)heading.insertAdjacentElement("afterend",subtitle);
-   heading.style.setProperty("color","#fff","important");
-   heading.style.setProperty("display","block","important");
+   if(heading.style.getPropertyValue("color")!=="rgb(255, 255, 255)")heading.style.setProperty("color","#fff","important");
+   if(heading.style.getPropertyValue("display")!=="block")heading.style.setProperty("display","block","important");
   }
   const oldMark=d.getElementById("segpriv-security-mark");if(oldMark)oldMark.remove();
  }catch(e){console.error("[Mi Aula] No se pudo restaurar la cabecera principal",e)}
@@ -531,6 +532,11 @@ function ensureBranding(){
 function apply(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
+  const w=frame.contentWindow;
+  if(w){
+   if(!w.PDFJS)w.PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+   if(!w.PDFW)w.PDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
   let s=d.getElementById('segpriv-accessibility');
   if(!s){s=d.createElement('style');s.id='segpriv-accessibility';d.body.appendChild(s)}
   s.textContent=css + "\n#segpriv-subtitle{display:block!important;margin:6px 0 0!important;font-size:13px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:.015em!important;opacity:.94!important;color:#e1ebf1!important}\n#segpriv-brandmark{display:block!important;width:72px!important;height:72px!important;flex:0 0 72px!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}\n#segpriv-security-mark{display:none!important}\n@media(max-width:600px){#segpriv-brandmark{width:58px!important;height:58px!important;flex-basis:58px!important}#segpriv-subtitle{font-size:12px!important}}\n#segpriv-reload{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:36px!important;padding:7px 12px!important;border:1px solid var(--navy)!important;border-radius:10px!important;background:var(--navy)!important;color:#fff!important;font:700 13px/1.1 -apple-system,BlinkMacSystemFont,sans-serif!important;box-shadow:0 2px 6px rgba(20,40,55,.14)!important;cursor:pointer!important}\n#segpriv-reload:active{transform:scale(.97)!important}\n#segpriv-reload svg{width:16px!important;height:16px!important;flex:none!important}\n@media(max-width:520px){#segpriv-reload{min-height:34px!important;padding:6px 9px!important;font-size:12px!important}}";
@@ -881,20 +887,6 @@ function apply(){
   }catch(e){console.error("[Mi Aula] No se pudo preparar Mis fallos",e)}
   d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
-  const hero=d.querySelector(".hero");
-  if(hero){
-   let logo=d.getElementById("segpriv-brandmark");
-   if(!logo){logo=d.createElement("img");logo.id="segpriv-brandmark";logo.alt="Logotipo de Mi Aula de Seguridad";logo.src="segpriv-logo.png?v=1";logo.decoding="async";logo.loading="eager";hero.insertBefore(logo,hero.firstChild);}
-   logo.setAttribute("src","segpriv-logo.png?v=1");logo.alt="Logotipo de Mi Aula de Seguridad";logo.style.setProperty("display","block","important");
-   const mark=d.getElementById("segpriv-security-mark");if(mark)mark.remove();
-   const heading=hero.querySelector("h1");
-   if(heading){
-    heading.textContent="Mi Aula de Seguridad";
-    let subtitle=d.getElementById("segpriv-subtitle");
-    if(!subtitle){subtitle=d.createElement("div");subtitle.id="segpriv-subtitle";subtitle.textContent="Formación para Seguridad Privada";heading.insertAdjacentElement("afterend",subtitle);}
-    else subtitle.textContent="Formación para Seguridad Privada";
-   }
-  }
  }catch(e){console.error("[Mi Aula] Error en una mejora aislada",e)}
 }
 
@@ -958,12 +950,17 @@ function enhanceEscolta(){
   if(app){
    const add=()=>{
     const sec=[...app.querySelectorAll('.tsec')].find(x=>(x.querySelector('h2')?.textContent||'').includes('Simulacro de examen'));
-    const grid=sec?.querySelector('.tgrid');if(!grid)return;
+    const grid=sec?.querySelector('.tgrid');if(!grid||grid.dataset.moreExams)return;
     const counts={esc_leg:22,esc_niv:7,esc_pie:11,esc_edi:8,esc_veh:12,esc_inf:7,esc_arm:12};
-    app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{const key=b.dataset.t.slice(4),sp=b.querySelector('span');if(sp&&counts[key]!=null)sp.textContent=counts[key]+' preguntas';});
-    const p=sec.parentElement?.querySelector('.topbar .ttl p');if(p)p.textContent='79 preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
-    if(grid.dataset.moreExams)return;
-    const first=grid.querySelector('[data-t="e-x"]');if(first){const title=first.querySelector('b');if(title)title.textContent='Simulacro 1';}
+    app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{
+     const key=b.dataset.t.slice(4),sp=b.querySelector('span'),value=counts[key]+' preguntas';
+     if(sp&&counts[key]!=null&&sp.textContent!==value)sp.textContent=value;
+    });
+    const p=sec.parentElement?.querySelector('.topbar .ttl p');
+    const summary='79 preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
+    if(p&&p.textContent!==summary)p.textContent=summary;
+    const first=grid.querySelector('[data-t="e-x"]');
+    if(first){const title=first.querySelector('b');if(title&&title.textContent!=='Simulacro 1')title.textContent='Simulacro 1';}
     grid.dataset.moreExams='1';
     ['Simulacro 2','Simulacro 3','Simulacro 4'].forEach(label=>{
      const b=d.createElement('button');b.className='tbtn';b.innerHTML='<b>'+label+'</b><span>25 preguntas · 15 min</span>';
