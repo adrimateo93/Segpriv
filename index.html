@@ -1068,7 +1068,8 @@ async function applySecurityBackground(){
 function installEscoltaRuntimeGuard(){
  try{
   const d=frame.contentDocument,w=frame.contentWindow;
-  if(!d||!w||w.__escoltaRuntimeGuard)return;
+  if(!d||!w||w.__escoltaRuntimeGuard||w.__escoltaRuntimeGuardInstalling)return;
+  w.__escoltaRuntimeGuardInstalling=true;
   const script=d.createElement('script');
   script.textContent=`(function(){
    try{
@@ -1114,11 +1115,12 @@ function installEscoltaRuntimeGuard(){
     };
     window.__safeEscoltaDefTest=true;
     window.__escoltaRuntimeGuard=true;
+    window.__escoltaRuntimeGuardInstalling=false;
     console.info('[Mi Aula] Protección de apertura de Escolta instalada.');
-   }catch(e){console.error('[Mi Aula] No se pudo instalar la protección de Escolta',e)}
+   }catch(e){window.__escoltaRuntimeGuardInstalling=false;console.error('[Mi Aula] No se pudo instalar la protección de Escolta',e)}
   })();`;
+  script.onerror=()=>{w.__escoltaRuntimeGuardInstalling=false;console.error('[Mi Aula] No se pudo ejecutar la protección de Escolta')};
   d.body.appendChild(script);
-  w.__escoltaRuntimeGuard=true;
  }catch(e){console.error('[Mi Aula] Error instalando la protección de Escolta',e)}
 }
 
@@ -1128,7 +1130,7 @@ function loadEscoltaEnhancements(){
   if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
   w.__escoltaEnhancementsLoading=true;
   const script=d.createElement('script');
-  script.src=new URL('escolta-enhancements.js?v=3',document.baseURI).href;
+  script.src=new URL('escolta-enhancements.js?v=4',document.baseURI).href;
   script.onload=()=>{
    w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
    const app=d.getElementById('app');
