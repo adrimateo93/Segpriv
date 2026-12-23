@@ -1099,18 +1099,18 @@ function installEscoltaRuntimeGuard(){
     const safeTestsEscolta=testsEscolta;
     testsEscolta=function(){
      try{return safeTestsEscolta.apply(this,arguments)}
-     catch(e){console.error('[Escolta] Error al abrir el catálogo',e);app.innerHTML='<section class="qcard"><h2>No se pudo abrir Escolta Privado</h2><p>Se han recuperado los datos de test. Vuelve a pulsar para intentarlo de nuevo.</p><button class="btn main" onclick="location.hash=\\'tests\\'">Volver a Test</button></section>'}
+     catch(e){console.error('[Escolta] Error al abrir el catálogo',e);app.innerHTML='<section class="qcard"><h2>No se pudo abrir Escolta Privado</h2><p>Se han recuperado los datos de test. Vuelve a pulsar para intentarlo de nuevo.</p><button class="btn main" onclick="history.back()">Volver a Test</button></section>'}
     };
     const safeStartTest=startTest;
     startTest=function(id){
      try{
       const data=defTest(id);
       if(!data||!Array.isArray(data.items)||!data.items.length){
-       if(typeof id==='string'&&id.startsWith('e-'))app.innerHTML='<section class="qcard"><h2>Este test no tiene preguntas disponibles</h2><p>Vuelve a Escolta Privado y selecciona otra categoría.</p><button class="btn main" onclick="location.hash=\\'tests-escolta\\'">Volver a Escolta Privado</button></section>';
+       if(typeof id==='string'&&id.startsWith('e-'))app.innerHTML='<section class="qcard"><h2>Este test no tiene preguntas disponibles</h2><p>Vuelve a Escolta Privado y selecciona otra categoría.</p><button class="btn main" onclick="history.back()">Volver a Escolta Privado</button></section>';
        return;
       }
       return safeStartTest.apply(this,arguments);
-     }catch(e){console.error('[Escolta] Error al iniciar el test '+id,e);app.innerHTML='<section class="qcard"><h2>Se ha producido un error al abrir el test</h2><p>La aplicación sigue disponible. Vuelve a Escolta Privado e inténtalo de nuevo.</p><button class="btn main" onclick="location.hash=\\'tests-escolta\\'">Volver a Escolta Privado</button></section>'}
+     }catch(e){console.error('[Escolta] Error al iniciar el test '+id,e);app.innerHTML='<section class="qcard"><h2>Se ha producido un error al abrir el test</h2><p>La aplicación sigue disponible. Vuelve a Escolta Privado e inténtalo de nuevo.</p><button class="btn main" onclick="history.back()">Volver a Escolta Privado</button></section>'}
     };
     window.__safeEscoltaDefTest=true;
     window.__escoltaRuntimeGuard=true;
