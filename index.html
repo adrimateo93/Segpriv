@@ -1113,6 +1113,28 @@ function installEscoltaRuntimeGuard(){
       return safeStartTest.apply(this,arguments);
      }catch(e){console.error('[Escolta] Error al iniciar el test '+id,e);app.innerHTML='<section class="qcard"><h2>Se ha producido un error al abrir el test</h2><p>La aplicación sigue disponible. Vuelve a Escolta Privado e inténtalo de nuevo.</p><button class="btn main" onclick="history.back()">Volver a Escolta Privado</button></section>'}
     };
+    /* En el simulacro de Escolta, la corrección se presenta solo al entregar el examen y muestra las 25 preguntas. */
+    if(typeof renderTest==='function'&&!window.__escoltaFullCorrectionInstalled){
+     const originalRenderTest=renderTest;
+     renderTest=function(){
+      const result=originalRenderTest.apply(this,arguments);
+      try{
+       if(typeof TQ!=='undefined'&&TQ&&TQ.done&&TQ.d&&TQ.d.esc&&TQ.d.exam){
+        const root=app.querySelector('.qres');
+        if(root&&!root.dataset.fullCorrection){
+         root.innerHTML=TQ.d.items.map(function(it,i){
+          const ok=it.pick===it.x.opts[0];
+          return '<div class="qfail" style="border-left:5px solid '+(ok?'#238653':'#b3361f')+'"><div class="tag">'+esc(catName(it.x.cat))+' · Pregunta '+(i+1)+'</div><b style="font-size:18px">'+esc(it.x.q)+'</b><div class="opts" style="margin-top:10px">'+it.opts.map(function(o,j){const correct=o===it.x.opts[0],chosen=o===it.pick;return '<div class="opt2 '+(correct?'ok':chosen?'bad':'')+'" style="padding:10px;border-radius:8px;margin:5px 0"><b>'+'ABCD'[j]+'.</b> '+esc(o)+(correct?' ✓ RESPUESTA CORRECTA':chosen?' · Tu elección':'')+'</div>'}).join('')+'</div><p class="you">Tu respuesta: '+esc(it.pick||'Sin responder')+'</p><p class="texp okline"><b>Respuesta correcta:</b> '+esc(it.x.opts[0])+'</p><p class="texp"><b>Explicación:</b> '+esc(it.x.ex)+'</p><p class="tref">'+esc(it.x.ref)+'</p></div>';
+         }).join('');
+         root.dataset.fullCorrection='1';
+         root.insertAdjacentHTML('beforebegin','<h2 style="margin:18px 0 10px">Modo corrección · revisión completa del examen</h2>');
+        }
+       }
+      }catch(e){console.error('[Escolta] No se pudo mostrar la corrección completa',e)}
+      return result;
+     };
+     window.__escoltaFullCorrectionInstalled=true;
+    }
     window.__safeEscoltaDefTest=true;
     window.__escoltaRuntimeGuard=true;
     window.__escoltaRuntimeGuardInstalling=false;
