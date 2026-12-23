@@ -139,7 +139,7 @@ try {
     if (!ESC.some(x => x.id === id)) ESC.push({id,cat,q,opts,ex,ref});
   });
 
-  window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length}}));
+  window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length + videoQuestions2.length + videoQuestions3.length}}));
   console.info('[Escolta] Banco actualizado:', ESC.length, 'preguntas.');
 } catch (e) { console.error('[Escolta] No se pudo aplicar la actualización del banco:', e); }
 })();
