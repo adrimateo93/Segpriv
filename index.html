@@ -499,8 +499,6 @@ h1,h2,h3,.ttl h2,.group>h2,.eyebrow{color:var(--ink)!important}
 /* Emblema circular discreto: silueta de profesional de seguridad */
 #segpriv-security-mark{display:flex!important;align-items:center!important;justify-content:center!important;width:76px!important;height:76px!important;flex:0 0 76px!important;color:#c5d8e4!important;background:transparent!important;border:0!important;border-radius:50%!important;padding:0!important;box-shadow:none!important}
 #segpriv-security-mark svg{display:block!important;width:100%!important;height:100%!important}
-#segpriv-brandmark{display:none!important}
-#segpriv-subtitle{display:none!important}
 .hero h1{margin:0!important}
 @media(max-width:600px){#segpriv-security-mark{width:62px!important;height:62px!important;flex-basis:62px!important}.hero{gap:12px!important}}
 
@@ -774,7 +772,7 @@ function apply(){
   if(tools&&!d.getElementById("segpriv-reload")){
    const reload=d.createElement("button");reload.type="button";reload.id="segpriv-reload";reload.setAttribute("aria-label","Recargar aplicación y comprobar actualizaciones");
    reload.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg><span>Actualizar</span>';
-   reload.addEventListener("click",()=>{reload.disabled=true;reload.querySelector("span").textContent="Actualizando…";const url=new URL(window.location.href);url.searchParams.set("v",String(Date.now()));window.location.replace(url.href);});
+   reload.addEventListener("click",()=>{reload.disabled=true;reload.querySelector("span").textContent="Actualizando…";frame.src="segpriv-app.html?v="+Date.now();});
    tools.insertBefore(reload,tools.firstChild);
   }
 
@@ -815,7 +813,8 @@ function apply(){
     window.__segprivGroupedFails=true;
     window.fallos=function(){
      const root=document.getElementById("app"),wrong=TS.wrong||{};
-     const bank=[...BANK,...GC,...ESC],bySection=new Map();
+     const extraBank=Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[];
+     const bank=[...new Map([...BANK,...GC,...ESC,...extraBank].filter(q=>q&&q.id).map(q=>[q.id,q])).values()],bySection=new Map();
      bank.forEach(q=>{
       const n=Number(wrong[q.id]||0);if(n<=0)return;
       const key=q.cat||"otros",label=catName(key);
@@ -859,7 +858,8 @@ function apply(){
   const hero=d.querySelector(".hero");
   if(hero){
    let logo=d.getElementById("segpriv-brandmark");
-   if(!logo){logo=d.createElement("img");logo.id="segpriv-brandmark";logo.alt="Logotipo de Mi Aula de Seguridad";logo.src="segpriv-logo.png?v=2";logo.decoding="async";logo.loading="eager";hero.insertBefore(logo,hero.firstChild);}
+   if(!logo){logo=d.createElement("img");logo.id="segpriv-brandmark";logo.alt="Logotipo de Mi Aula de Seguridad";logo.src="segpriv-logo.png?v=1";logo.decoding="async";logo.loading="eager";hero.insertBefore(logo,hero.firstChild);}
+   logo.setAttribute("src","segpriv-logo.png?v=1");logo.alt="Logotipo de Mi Aula de Seguridad";logo.style.setProperty("display","block","important");
    const mark=d.getElementById("segpriv-security-mark");if(mark)mark.remove();
    const heading=hero.querySelector("h1");
    if(heading){
@@ -892,6 +892,7 @@ function enhanceEscolta(){
    {id:'esc-2026-12',cat:'esc_arm',q:'¿Cuándo puede portar el escolta privado su arma reglamentaria conforme al artículo 90 del Reglamento de Seguridad Privada?',opts:['Durante el ejercicio de sus funciones','En todo momento, también fuera de servicio','Únicamente durante los ejercicios de tiro'],ref:'Real Decreto 2364/1994, art. 90.3',ex:'El artículo 90.3 limita el porte al ejercicio de las funciones y regula el depósito al finalizar el servicio.'},
    {id:'esc-2026-13',cat:'esc_arm',q:'¿Qué debe hacerse con el arma del escolta al finalizar el servicio, como regla general?',opts:['Depositarla en el armero de la empresa o en el del lugar de trabajo o residencia de la persona protegida','Entregarla al protegido para su custodia','Guardarla en el vehículo particular del escolta'],ref:'Real Decreto 2364/1994, art. 90.3',ex:'Como regla general, el arma se deposita al finalizar el servicio en el armero de la empresa o en el del lugar de trabajo o residencia de la persona protegida.'}
   ];
+  w.__segprivEscoltaExtras=extras;
   const clean=a=>(a||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
   const fix=q=>{if(q&&q.id==='esc-1-73'){q.q='¿Con qué periodicidad realizan los escoltas privados los ejercicios obligatorios de tiro?';q.opts=['Trimestralmente','Semestralmente','Anualmente'];q.ref='Orden INT/318/2011, art. 27.4';q.ex='Los escoltas privados deben efectuar un mínimo de 25 disparos en cada ejercicio obligatorio de tiro, de periodicidad trimestral.';}return q};
   if(typeof w.defTest==='function'){
@@ -915,7 +916,6 @@ function enhanceEscolta(){
    const originalRender=w.renderExam;
    w.renderExam=function(){
     originalRender.apply(this,arguments);
-    d.querySelectorAll('.xn').forEach(x=>x.remove());
     const eye=d.querySelector('.topbar .eyebrow');
     if(eye){
      const m=eye.textContent.match(/^(.*) · pregunta (\d+) de (\d+)$/i);
@@ -927,7 +927,7 @@ function enhanceEscolta(){
     }
    };
   }
-  const style=d.createElement('style');style.textContent='.exam-counter{display:block;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.02em;color:var(--muted);opacity:.82;margin-top:3px}.xn{display:none!important}';d.head.appendChild(style);
+  const style=d.createElement('style');style.textContent='.exam-counter{display:block;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.02em;color:var(--muted);opacity:.82;margin-top:3px}.xn{display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}';d.head.appendChild(style);
   const app=d.getElementById('app');
   if(app){
    const add=()=>{
