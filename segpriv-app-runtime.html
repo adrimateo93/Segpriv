@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi Aula de Seguridad</title></head>
+<body>
+<script>
+(async function(){
+  try{
+    const source=new URL('segpriv-app.html',location.href);
+    source.search=location.search;
+    source.searchParams.set('_bridge_refresh','1');
+    const response=await fetch(source.href,{cache:'no-store',credentials:'same-origin'});
+    if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
+    let html=await response.text();
+    const marker='initTools();initModal();\nroute();';
+    if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
+    const bridge=`/* Puente controlado para los módulos externos.
+       La aplicación está encapsulada en una IIFE; se exponen referencias mediante getters
+       para que los módulos de Escolta puedan leer el banco y envolver sus funciones reales. */
+    Object.defineProperties(window,{
+      ESC:{configurable:true,get:()=>ESC},
+      ESCT:{configurable:true,get:()=>ESCT},
+      TS:{configurable:true,get:()=>TS,set:value=>{TS=value}},
+      BANK:{configurable:true,get:()=>BANK},
+      GC:{configurable:true,get:()=>GC},
+      app:{configurable:true,get:()=>app},
+      TQ:{configurable:true,get:()=>TQ,set:value=>{TQ=value}},
+      testsEscolta:{configurable:true,get:()=>testsEscolta,set:value=>{testsEscolta=value}},
+      defTest:{configurable:true,get:()=>defTest,set:value=>{defTest=value}},
+      startTest:{configurable:true,get:()=>startTest,set:value=>{startTest=value}},
+      renderTest:{configurable:true,get:()=>renderTest,set:value=>{renderTest=value}},
+      renderExam:{configurable:true,get:()=>renderExam,set:value=>{renderExam=value}},
+      catName:{configurable:true,get:()=>catName},
+      weakList:{configurable:true,get:()=>weakList},
+      esc:{configurable:true,get:()=>esc}
+    });
+    window.__segprivEscoltaBridgeReady=true;
+
+    `;
+    html=html.replace(marker,bridge+marker);
+    document.open();
+    document.write(html);
+    document.close();
+  }catch(error){
+    document.open();
+    document.write('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px system-ui;padding:24px;color:#243746"><h2>No se pudo iniciar Mi Aula de Seguridad</h2><p>'+String(error.message||error).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p><p>Comprueba la conexión y vuelve a abrir la aplicación.</p></body></html>');
+    document.close();
+  }
+})();
+</script>
+</body>
+</html>
