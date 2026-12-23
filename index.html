@@ -365,6 +365,7 @@ function enhanceEscolta(){
     app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{const key=b.dataset.t.slice(4),sp=b.querySelector('span');if(sp&&counts[key]!=null)sp.textContent=counts[key]+' preguntas';});
     const p=sec.parentElement?.querySelector('.topbar .ttl p');if(p)p.textContent='79 preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
     if(grid.dataset.moreExams)return;
+    const first=grid.querySelector('[data-t="e-x"]');if(first){const title=first.querySelector('b');if(title)title.textContent='Simulacro 1';}
     grid.dataset.moreExams='1';
     ['Simulacro 2','Simulacro 3','Simulacro 4'].forEach(label=>{
      const b=d.createElement('button');b.className='tbtn';b.innerHTML='<b>'+label+'</b><span>25 preguntas · 15 min</span>';
