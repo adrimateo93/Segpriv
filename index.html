@@ -777,7 +777,83 @@ function apply(){
    reload.addEventListener("click",()=>{reload.disabled=true;reload.querySelector("span").textContent="Actualizando…";const url=new URL(window.location.href);url.searchParams.set("v",String(Date.now()));window.location.replace(url.href);});
    tools.insertBefore(reload,tools.firstChild);
   }
-  if(tools)tools.classList.add("segpriv-tools-left");
+
+  if(tools){
+   tools.classList.add("segpriv-tools-left");
+   tools.style.setProperty("display","flex","important");
+   tools.style.setProperty("visibility","visible","important");
+   tools.style.setProperty("opacity","1","important");
+  }
+  /* Mis fallos: agrupación plegada por apartado, sin alterar preguntas ni puntuaciones. */
+  const failStyle=d.getElementById("segpriv-fail-groups-style")||d.createElement("style");
+  failStyle.id="segpriv-fail-groups-style";
+  failStyle.textContent=`
+   #app .segpriv-fail-group{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-left:5px solid var(--navy)!important;border-radius:14px!important;margin:0 0 12px!important;overflow:hidden!important;box-shadow:0 3px 12px rgba(15,35,50,.07)!important}
+   #app .segpriv-fail-group>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;list-style:none!important;cursor:pointer!important;padding:15px!important;color:var(--ink)!important;font-weight:800!important;min-height:62px!important}
+   #app .segpriv-fail-group>summary::-webkit-details-marker{display:none!important}
+   #app .segpriv-fail-group>summary:after{content:"＋";font-size:20px!important;color:var(--navy)!important;flex:none!important}
+   #app .segpriv-fail-group[open]>summary:after{content:"−"}
+   #app .segpriv-fail-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:30px!important;height:28px!important;padding:0 9px!important;border-radius:20px!important;background:var(--bad-bg)!important;color:var(--bad)!important;font-size:13px!important;font-weight:850!important}
+   #app .segpriv-fail-body{padding:0 15px 15px!important;color:var(--ink)!important}
+   #app .segpriv-fail-item{padding:12px 0!important;border-top:1px solid var(--line)!important;color:var(--ink)!important}
+   #app .segpriv-fail-item b{display:block!important;color:var(--ink)!important;line-height:1.45!important}
+   #app .segpriv-fail-item p{margin:6px 0 0!important;color:var(--muted)!important;font-size:14px!important;line-height:1.5!important}
+   #app .segpriv-fail-item .segpriv-fail-right{color:var(--ok)!important;font-weight:700!important}
+   #app .segpriv-fail-empty{padding:16px!important;background:var(--surface)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+   #app .segpriv-fail-group button,#app .segpriv-fail-group a{color:var(--navy)!important}
+   :root[data-theme="dark"] #app .segpriv-fail-group{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+   :root[data-theme="dark"] #app .segpriv-fail-group>summary{color:var(--ink)!important}
+   :root[data-theme="dark"] #app .segpriv-fail-item b{color:var(--ink)!important}
+   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .segpriv-fail-group{background:var(--surface)!important;color:var(--ink)!important}}
+  `;
+  if(!failStyle.isConnected)d.head.appendChild(failStyle);
+  const w=frame.contentWindow;
+  if(w&&!w.__segprivGroupedFails){
+   w.__segprivGroupedFails=true;
+   w.fallos=function(){
+    const d=w.document,root=d.getElementById("app");
+    const wrong=w.TS&&w.TS.wrong||{};
+    const bank=[...(w.BANK||[]),...(w.GC||[])];
+    const bySection=new Map();
+    bank.forEach(q=>{
+     const n=Number(wrong[q.id]||0);
+     if(n<=0)return;
+     const key=q.cat||"otros",label=w.catName? w.catName(key):key;
+     if(!bySection.has(key))bySection.set(key,{label,items:[],count:0});
+     const g=bySection.get(key);g.items.push({q,n});g.count+=n;
+    });
+    const sections=[...bySection.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label,"es"));
+    let html="";
+    if(sections.length){
+     html+='<div class="ttl"><h2>Errores de test</h2><p>Fallos agrupados por apartado. Abre solo el grupo que quieras consultar.</p></div><div class="exflow" style="margin-top:14px">';
+     sections.forEach(([key,g])=>{
+      html+='<details class="segpriv-fail-group"><summary><span>'+w.esc(g.label)+'</span><span class="segpriv-fail-count">'+g.count+'</span></summary><div class="segpriv-fail-body">';
+      g.items.sort((a,b)=>b.n-a.n).forEach(({q,n})=>{
+       html+='<div class="segpriv-fail-item"><b>'+w.esc(q.q)+'</b><p class="segpriv-fail-right">Respuesta correcta: '+w.esc(q.opts&&q.opts[0]||"")+'</p><p>Fallada '+n+(n===1?' vez':' veces')+'</p></div>';
+      });
+      html+='</div></details>';
+     });
+     html+='</div>';
+    }
+    const weak=w.weakList?w.weakList():[];
+    const byLevel=new Map();
+    weak.forEach(x=>{const key=x.L.id;if(!byLevel.has(key))byLevel.set(key,{title:x.L.title,items:[]});byLevel.get(key).items.push(x)});
+    if(byLevel.size){
+     html+='<div class="ttl" style="margin-top:22px"><h2>Errores de láminas</h2><p>Agrupados por lámina o apartado.</p></div><div class="exflow" style="margin-top:14px">';
+     [...byLevel.entries()].forEach(([key,g])=>{
+      html+='<details class="segpriv-fail-group"><summary><span>'+w.esc(g.title)+'</span><span class="segpriv-fail-count">'+g.items.length+'</span></summary><div class="segpriv-fail-body">';
+      g.items.forEach(x=>{html+='<div class="segpriv-fail-item"><b>'+w.esc(x.s.name)+'</b><p>'+w.esc(x.s.d||"")+'</p><p>Errores pendientes: '+x.v+'</p></div>'});
+      html+='<a class="btn" href="#'+encodeURIComponent(key)+'">Abrir este apartado</a></div></details>';
+     });
+     html+='</div>';
+    }
+    if(!html)html='<div class="segpriv-fail-empty">Todavía no tienes fallos guardados. Cuando completes un test o una lámina, aparecerán aquí agrupados por apartado.</div>';
+    root.innerHTML='<div class="ttl"><h2>Mis fallos</h2><p>Consulta los errores por bloques, sin desplegarlos todos de golpe.</p></div>'+html;
+    w.document.title="Mis fallos · Mi Aula de Seguridad";
+   };
+   if((w.location.hash||"").replace("#","")==="fallos")w.fallos();
+  }
+
   d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
