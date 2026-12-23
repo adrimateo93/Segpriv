@@ -497,6 +497,13 @@ h1,h2,h3,.ttl h2,.group>h2,.eyebrow{color:var(--ink)!important}
 }
 
 `;
+
+/* Restaurar logotipo original y dejar únicamente el nombre de la aplicación */
+#segpriv-brandmark{display:block!important;width:76px!important;height:76px!important;flex:0 0 76px!important;object-fit:contain!important;background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#segpriv-security-mark,#segpriv-subtitle{display:none!important}
+.hero h1{margin:0!important}
+@media(max-width:600px){#segpriv-brandmark{width:62px!important;height:62px!important;flex-basis:62px!important}.hero{gap:12px!important}}
+
 function apply(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
@@ -515,23 +522,20 @@ function apply(){
   const heading=d.querySelector(".hero h1");
   if(heading){
    heading.textContent="Mi Aula de Seguridad";
-   let subtitle=d.getElementById("segpriv-subtitle");
-   if(!subtitle){
-    subtitle=d.createElement("p");subtitle.id="segpriv-subtitle";
-    subtitle.textContent="Formación para vigilantes de seguridad y sus especialidades";
-    heading.insertAdjacentElement("afterend",subtitle);
-   }
+   const subtitle=d.getElementById("segpriv-subtitle");
+   if(subtitle)subtitle.remove();
   }
   d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
   if(hero){
-   const oldMark=d.getElementById("segpriv-brandmark");
-   if(oldMark)oldMark.remove();
-   if(!d.getElementById("segpriv-security-mark")){
-    const mark=d.createElement("div");mark.id="segpriv-security-mark";mark.setAttribute("role","img");mark.setAttribute("aria-label","Emblema de seguridad");
-    mark.innerHTML='<svg viewBox="0 0 72 76" aria-hidden="true"><path d="M9 65V31c0-15 12-27 27-27s27 12 27 27v34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".38"/><path d="M19 65V35c0-10 7-18 17-18s17 8 17 18v30" fill="currentColor" opacity=".10"/><path d="M25 35c0-7 5-12 11-12s11 5 11 12v4H25z" fill="currentColor" opacity=".88"/><path d="M21 37h30l-3-7H24z" fill="currentColor"/><path d="M35 23v-5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 65V52c0-8 6-14 14-14s14 6 14 14v13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M29 47l7 5 7-5M36 52v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".75"/><path d="M8 65h56" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-    hero.insertBefore(mark,hero.firstChild);
+   const mark=d.getElementById("segpriv-security-mark");
+   if(mark)mark.remove();
+   let logo=d.getElementById("segpriv-brandmark");
+   if(!logo){
+    logo=d.createElement("img");logo.id="segpriv-brandmark";logo.className="brandmark";
+    logo.src="segpriv-logo.png";logo.alt="Logotipo de Mi Aula de Seguridad";
+    hero.insertBefore(logo,hero.firstChild);
    }
   }
  }catch(e){}
