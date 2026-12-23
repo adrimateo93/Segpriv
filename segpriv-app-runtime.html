@@ -37,6 +37,7 @@
 
     `;
     html=html.replace(marker,bridge+marker);
+    html=html.replace('</body>','<script>parent.document.getElementById(\"app\").dispatchEvent(new Event(\"load\"));<\\/script></body>');
     document.open();
     document.write(html);
     document.close();
