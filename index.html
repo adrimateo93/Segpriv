@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#263d50">
-<title>Segpriv</title>
+<meta name="theme-color" content="#102f4c">
+<meta name="apple-mobile-web-app-title" content="Mi Aula de Seguridad">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="segpriv-logo.png?v=1">
+<link rel="icon" type="image/png" href="segpriv-logo.png?v=1">
+<title>Mi Aula de Seguridad</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8edf2}
 iframe{display:block;width:100%;height:100%;height:100dvh;border:0;background:#e8edf2}
@@ -128,6 +132,8 @@ button,.btn,.back,.seg button,.big-btn,.tbtn,.chip,.opt2,.solmenu button{color:v
 .slot.rev{background:var(--slot-rev)!important;color:#fff!important}
 .def,.tour,.row.sel .num,.row.over .cell,.row.sel .cell,.fcard.flip{background:var(--brass-bg)!important;border-color:var(--navy)!important;color:var(--ink)!important}
 .bar i,.gbar i,.tprog i{background:var(--navy)!important}
+.brandmark{width:88px!important;height:88px!important;object-fit:contain!important;flex:0 0 88px!important;border-radius:14px!important;background:#fff!important;padding:4px!important;box-shadow:0 3px 12px rgba(8,30,50,.18)!important}
+@media(max-width:600px){.brandmark{width:68px!important;height:68px!important;flex-basis:68px!important}}
 
 `;
 function apply(){
@@ -136,6 +142,10 @@ function apply(){
   let s=d.getElementById('segpriv-accessibility');
   if(!s){s=d.createElement('style');s.id='segpriv-accessibility';d.body.appendChild(s)}
   s.textContent=css;
+  const hero=d.querySelector(".hero");
+  if(hero&&!d.getElementById("segpriv-brandmark")){
+   const logo=d.createElement("img");logo.id="segpriv-brandmark";logo.className="brandmark";logo.src="segpriv-logo.png?v=1";logo.alt="Mi Aula de Seguridad";logo.decoding="async";hero.insertBefore(logo,hero.firstChild);
+  }
  }catch(e){}
 }
 frame.addEventListener('load',apply);
