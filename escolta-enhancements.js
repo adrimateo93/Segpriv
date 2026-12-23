@@ -445,7 +445,7 @@ try {
   };
   Object.entries(fixedTests).forEach(([cat,rows])=>{
     rows.forEach((row,i)=>{
-      const [q,original,correctIndex]=[row[0],row.slice(1,4),row[4]];
+      const q=row[0],original=row[1],correctIndex=row[2];
       const correct=original[correctIndex];
       const opts=[correct,...original.filter((_,j)=>j!==correctIndex)];
       const id='esc-'+cat.slice(-2)+'-'+String(i+1).padStart(2,'0');
