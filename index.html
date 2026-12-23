@@ -1153,6 +1153,11 @@ function installHomeVisualUpgrade(){
     :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#203b3a}
     :root[data-theme="dark"] #app .big4>button[data-m="estudio"]{--tile-tint:#26384b}
     :root[data-theme="dark"] #app .big4>button[data-m="fallos"]{--tile-tint:#432f30}
+    #app .segpriv-home-brand{display:flex;align-items:center;justify-content:center;gap:13px;margin:10px auto 18px;padding:12px 14px;max-width:440px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);box-shadow:0 5px 16px rgba(13,36,54,.08)}
+    #app .segpriv-home-brand img{display:block;width:64px;height:64px;object-fit:contain;flex:0 0 64px;border-radius:13px;background:#fff;padding:3px}
+    #app .segpriv-home-brand strong{display:block;color:var(--ink);font:800 18px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}
+    #app .segpriv-home-brand small{display:block;margin-top:5px;color:var(--muted);font:600 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+    @media(max-width:380px){#app .segpriv-home-brand{gap:10px;padding:10px}#app .segpriv-home-brand img{width:54px;height:54px;flex-basis:54px}#app .segpriv-home-brand strong{font-size:16px}}
     #app .ttl h2,#app .group>h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.035em!important;font-weight:800!important}
     #app .ttl p,#app .gdesc{line-height:1.55!important;letter-spacing:.005em!important}
     #app .card h3,#app .exst b{letter-spacing:-.018em!important}
@@ -1170,6 +1175,11 @@ function installHomeVisualUpgrade(){
   };
   const apply=()=>{
    const grid=app.querySelector('.big4');if(!grid)return;
+   if(!grid.parentNode.querySelector(':scope > .segpriv-home-brand')){
+    const brand=d.createElement('div');brand.className='segpriv-home-brand';
+    brand.innerHTML='<img src="segpriv-logo.png?v=3" alt="Logotipo de Mi Aula de Seguridad"><div><strong>Mi Aula de Seguridad</strong><small>Formación para Seguridad Privada</small></div>';
+    grid.parentNode.insertBefore(brand,grid);
+   }
    grid.querySelectorAll('button[data-m]').forEach(b=>{
     const key=b.dataset.m,sp=b.querySelector('span');
     if(sp&&icons[key]&&sp.dataset.proIcon!=='1'){sp.innerHTML=icons[key];sp.dataset.proIcon='1';}
