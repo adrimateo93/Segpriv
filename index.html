@@ -1071,10 +1071,34 @@ function loadEscoltaEnhancements(){
   if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
   w.__escoltaEnhancementsLoading=true;
   const script=d.createElement('script');
-  script.src=new URL('escolta-enhancements.js?v=1',document.baseURI).href;
+  script.src=new URL('escolta-enhancements.js?v=2',document.baseURI).href;
   script.onload=()=>{
    w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
    const app=d.getElementById('app');
+   /* Selección defensiva: evita bloqueos por bancos incompletos o preguntas sin clave. */
+   if(typeof w.defTest==='function'&&!w.__safeEscoltaDefTest){
+    const originalDefTest=w.defTest;
+    w.defTest=function(id){
+     if(String(id).startsWith('e-')){
+      const valid=q=>q&&q.id&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
+      if(id==='e-x'){
+       const pool=(w.__ESC||[]).filter(valid);
+       const items=pool.slice();
+       for(let n=items.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[items[n],items[j]]=[items[j],items[n]];}
+       const chosen=items.slice(0,25);
+       return{id,title:'Simulacro escolta privado',n:chosen.length,items:chosen,exam:1,esc:1,mins:15};
+      }
+      const result=originalDefTest.apply(this,arguments);
+      if(result&&Array.isArray(result.items)){
+       result.items=result.items.filter(valid);
+       result.n=result.items.length;
+      }
+      return result;
+     }
+     return originalDefTest.apply(this,arguments);
+    };
+    w.__safeEscoltaDefTest=true;
+   }
    const refreshCounts=()=>{
     if(!app)return;
     const clean=(w.__ESC||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
@@ -1166,7 +1190,7 @@ function installVersionUpdates(){
   };
   if(!w.__versionUpdatesInstalled){w.addEventListener('hashchange',show);w.__versionUpdatesInstalled=true;}
   new MutationObserver(()=>{if(w.location.hash!=='#novedades')addMenu()}).observe(app,{childList:true,subtree:true});
-  addMenu();show();announceRelease();
+  addMenu();show();
  }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
 }
 
@@ -1292,8 +1316,8 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();enhanceEscolta();loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
+frame.addEventListener('load',function(){apply();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
 if('serviceWorker' in navigator){
