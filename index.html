@@ -973,7 +973,7 @@ function enhanceEscolta(){
 }
 
 
-async async function applySecurityBackground(){
+async function applySecurityBackground(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
   const [light,dark]=await Promise.all([
@@ -1083,7 +1083,7 @@ function observeBranding(){
  }
 }
 frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();renameWeaponsSection();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();}
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();renameWeaponsSection();}
 })();
 </script>
 </body>
