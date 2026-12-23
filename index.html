@@ -1009,6 +1009,52 @@ async function applySecurityBackground(){
   console.info('[Mi Aula] Fondos de seguridad cargados correctamente');
  }catch(e){console.error('[Mi Aula] Error cargando los fondos de seguridad',e)}
 }
+
+function installVersionUpdates(){
+ try{
+  const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
+  if(!w||!d||!app)return;
+  if(bar&&!bar.querySelector('a[href="#novedades"]')){
+   const a=d.createElement('a');a.href='#novedades';a.innerHTML='<span>ⓘ</span>Novedades';a.setAttribute('aria-label','Novedades de versión');bar.appendChild(a);
+  }
+  const addMenu=()=>{
+   const grid=app.querySelector('.big4');
+   if(!grid||grid.querySelector('[data-version-updates]'))return;
+   const b=d.createElement('button');b.type='button';b.dataset.versionUpdates='1';b.innerHTML='<span>ⓘ</span>Novedades de versión';
+   b.addEventListener('click',()=>{w.location.hash='novedades'});grid.appendChild(b);
+  };
+  const show=()=>{
+   if(w.location.hash!=='#novedades')return;
+   app.innerHTML=`
+    <div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades de versión</h2><p>Correcciones y mejoras incorporadas a la aplicación.</p></div></div>
+    <section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de cambios</b><p>Resumen de las mejoras incorporadas a la aplicación.</p></div></section>
+    <div class="nv-list">
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora visual</span><time>23 dic 2026</time></div><h3>Fondos adaptados a cada tema</h3><ul><li>Preparación de un fondo de seguridad para el tema claro.</li><li>Preparación de un fondo coordinado para el tema oscuro.</li><li>Ajustes para alternar entre ambos fondos automáticamente.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Simulacros de escolta</h3><ul><li>Mejorado el contraste de los números de navegación en el tema oscuro.</li><li>Ajustada la visibilidad de los controles de preguntas.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Cabecera e identidad visual</h3><ul><li>Restauración de elementos de marca y presentación.</li><li>Correcciones para conservar visible el botón de actualizar.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora funcional</span><time>23 dic 2026</time></div><h3>Mis fallos</h3><ul><li>Organización de los errores por test o apartado.</li><li>Acceso más claro a las preguntas falladas.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Estabilidad</span><time>23 dic 2026</time></div><h3>Funcionamiento general</h3><ul><li>Aislamiento de mejoras opcionales para reducir conflictos con el resto de la aplicación.</li><li>Ajustes de navegación y observadores de interfaz.</li></ul></article>
+    </div><p class="nv-foot">El historial se actualizará con las próximas versiones.</p>
+    <style>
+    .nv-intro{display:flex;align-items:center;gap:14px;padding:16px;margin:12px 0 18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
+    .nv-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--navy);color:var(--bg);font-size:25px;font-weight:800}
+    .nv-intro b{font-size:17px;color:var(--ink)}.nv-intro p{margin:3px 0 0;color:var(--muted);font-size:14px}
+    .nv-list{display:grid;gap:13px}.nv-card{padding:17px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:13px}
+    .nv-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .nv-type{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--brass-ink);background:var(--brass-bg);padding:5px 8px;border-radius:6px}
+    .nv-meta time{font:500 12px var(--mono);color:var(--muted)}
+    .nv-card h3{font-size:21px;line-height:1.15;color:var(--ink);margin:2px 0 9px}
+    .nv-card ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:6px;font-size:15px}
+    .nv-foot{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 12px}
+    @media(max-width:600px){#bar a{font-size:10px;padding-left:1px;padding-right:1px}#bar span{font-size:17px}}
+    </style>`;
+   app.querySelector('#nvback').onclick=()=>{w.location.hash=''};
+  };
+  if(!w.__versionUpdatesInstalled){w.addEventListener('hashchange',show);w.__versionUpdatesInstalled=true;}
+  new MutationObserver(()=>{if(w.location.hash!=='#novedades')addMenu()}).observe(app,{childList:true,subtree:true});
+  addMenu();show();
+ }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
+}
 function observeBranding(){
  ensureBranding();
  const d=frame.contentDocument,app=d&&d.getElementById("app");
@@ -1018,8 +1064,8 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();}
+frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();}
 })();
 </script>
 </body>
