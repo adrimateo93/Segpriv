@@ -35,12 +35,6 @@
     });
     window.__segprivEscoltaBridgeReady=true;
 
-    /* Primera entrada sin ruta: abrir Inicio (#laminas), no el menú secundario. */
-    if(!location.hash){
-      try{history.replaceState(null,'',location.pathname+location.search+'#laminas');}
-      catch(e){location.hash='laminas';}
-    }
-
     `;
     html=html.replace(marker,bridge+marker);
     html=html.replace('</body>','<script>parent.document.getElementById(\"app\").dispatchEvent(new parent.Event(\"load\"));<\/script></body>');
