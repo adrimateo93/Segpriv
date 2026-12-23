@@ -590,8 +590,10 @@ try {
   }));
   console.info('[Escolta] Auditoría aplicada. Preguntas válidas en banco:',ESC.length);
   window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length + videoQuestions2.length + videoQuestions3.length}}));
+  const validCategoryQuestion=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
+  const categoryPool=[...new Map([...ESC,...(Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[])].filter(validCategoryQuestion).map(q=>[q.id,q])).values()];
   const escoltaCategoryCounts=Object.create(null);
-  ESC.forEach(q=>{if(q&&q.cat)escoltaCategoryCounts[q.cat]=(escoltaCategoryCounts[q.cat]||0)+1;});
+  categoryPool.forEach(q=>{escoltaCategoryCounts[q.cat]=(escoltaCategoryCounts[q.cat]||0)+1;});
   window.__escoltaCategoryCounts=escoltaCategoryCounts;
   window.__ESC=ESC;
   console.info('[Escolta] Banco actualizado:', ESC.length, 'preguntas. Recuento por categorías:',escoltaCategoryCounts);
