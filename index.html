@@ -782,6 +782,7 @@ function apply(){
    tools.style.setProperty("visibility","visible","important");
    tools.style.setProperty("opacity","1","important");
   }
+  try{
   /* Mis fallos: agrupación plegada por apartado, sin alterar preguntas ni puntuaciones. */
   const failStyle=d.getElementById("segpriv-fail-groups-style")||d.createElement("style");
   failStyle.id="segpriv-fail-groups-style";
@@ -853,6 +854,7 @@ function apply(){
    }.toString()+')()');
   }
 
+  }catch(e){console.error("[Mi Aula] No se pudo preparar Mis fallos",e)}
   d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
@@ -869,7 +871,7 @@ function apply(){
     else subtitle.textContent="Formación para Seguridad Privada";
    }
   }
- }catch(e){}
+ }catch(e){console.error("[Mi Aula] Error en una mejora aislada",e)}
 }
 
 function enhanceEscolta(){
