@@ -1198,6 +1198,14 @@ function observeBranding(){
 }
 frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
 if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
+
+/* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
+if('serviceWorker' in navigator){
+ const swUrl=new URL('sw.js',document.baseURI);
+ navigator.serviceWorker.register(swUrl.href,{scope:'./',updateViaCache:'none'})
+  .then(registration=>registration.update().catch(error=>console.warn('[Mi Aula] No se pudo comprobar la actualización del service worker',error)))
+  .catch(error=>console.warn('[Mi Aula] No se pudo activar la actualización automática',error));
+}
 })();
 </script>
 </body>
