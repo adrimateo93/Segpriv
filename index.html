@@ -362,7 +362,7 @@ function enhanceEscolta(){
     const sec=[...app.querySelectorAll('.tsec')].find(x=>(x.querySelector('h2')?.textContent||'').includes('Simulacro de examen'));
     const grid=sec?.querySelector('.tgrid');if(!grid)return;
     const counts={esc_leg:22,esc_niv:7,esc_pie:11,esc_edi:8,esc_veh:12,esc_inf:7,esc_arm:12};
-    grid.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{const key=b.dataset.t.slice(4),sp=b.querySelector('span');if(sp&&counts[key]!=null)sp.textContent=counts[key]+' preguntas';});
+    app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{const key=b.dataset.t.slice(4),sp=b.querySelector('span');if(sp&&counts[key]!=null)sp.textContent=counts[key]+' preguntas';});
     const p=sec.parentElement?.querySelector('.topbar .ttl p');if(p)p.textContent='79 preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
     if(grid.dataset.moreExams)return;
     grid.dataset.moreExams='1';
