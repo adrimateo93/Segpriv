@@ -160,7 +160,7 @@ try {
   /* Auditoría de calidad: se eliminan preguntas basadas únicamente en vídeos,
      PDF, recuerdos o posiciones tácticas no universales. */
   const auditRemove = new Set([
-    'esc-M23','esc-M24','esc-V44',
+    'esc-M23','esc-M24','esc-V32','esc-V44',
     'esc-1-24','esc-1-28','esc-1-30','esc-1-32','esc-1-33','esc-1-34','esc-1-35','esc-1-37','esc-1-38',
     'esc-1-40','esc-1-41','esc-1-43','esc-1-44','esc-1-46','esc-1-47','esc-1-48','esc-1-49','esc-1-51',
     'esc-1-52','esc-1-53','esc-1-54','esc-1-55','esc-1-58','esc-1-59','esc-1-60','esc-1-65','esc-1-69',
