@@ -1077,7 +1077,7 @@ function loadEscoltaEnhancements(){
    const app=d.getElementById('app');
    const refreshCounts=()=>{
     if(!app)return;
-    const clean=(w.ESC||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
+    const clean=(w.__ESC||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
     const legacy=w.__segprivEscoltaExtras||[];
     const cats=['esc_leg','esc_niv','esc_pie','esc_edi','esc_veh','esc_inf','esc_arm'];
     app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{
@@ -1270,7 +1270,7 @@ function observeBranding(){
  }
 }
 frame.addEventListener('load',function(){apply();enhanceEscolta();loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
 if('serviceWorker' in navigator){
