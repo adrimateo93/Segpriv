@@ -1065,6 +1065,63 @@ async function applySecurityBackground(){
   }
   console.info('[Mi Aula] Fondos de pantalla disponibles:',{claro:!!light,oscuro:!!dark});
 }
+function installEscoltaRuntimeGuard(){
+ try{
+  const d=frame.contentDocument,w=frame.contentWindow;
+  if(!d||!w||w.__escoltaRuntimeGuard)return;
+  const script=d.createElement('script');
+  script.textContent=`(function(){
+   try{
+    if(window.__escoltaRuntimeGuard)return;
+    /* Normaliza los datos guardados antes de abrir cualquier modalidad de Escolta. */
+    if(typeof TS==='undefined'||!TS||typeof TS!=='object'||Array.isArray(TS))TS={};
+    if(!TS.res||typeof TS.res!=='object'||Array.isArray(TS.res))TS.res={};
+    if(!TS.wrong||typeof TS.wrong!=='object'||Array.isArray(TS.wrong))TS.wrong={};
+    if(!TS.seen||typeof TS.seen!=='object'||Array.isArray(TS.seen))TS.seen={};
+    if(!Array.isArray(TS.days))TS.days=[];
+    if(!Array.isArray(ESC)||typeof ESCT!=='object')throw new Error('Banco de Escolta no disponible');
+    const valid=q=>!!(q&&typeof q.id==='string'&&q.id&&typeof q.cat==='string'&&ESCT[q.cat]&&typeof q.q==='string'&&q.q.trim()&&Array.isArray(q.opts)&&q.opts.length>=2&&q.opts.every(o=>typeof o==='string'&&o.trim())&&typeof q.ex==='string'&&q.ex.trim()&&typeof q.ref==='string'&&q.ref.trim()&&!q.ref.includes('(sin clave)'));
+    const mix=a=>{const z=a.slice();for(let i=z.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[z[i],z[j]]=[z[j],z[i]]}return z};
+    const safeDefTest=defTest;
+    defTest=function(id){
+     if(typeof id==='string'&&id.startsWith('e-')){
+      const p=id.split('-'),pool=ESC.filter(valid);
+      if(p[1]==='x'){
+       const by=Object.keys(ESCT).map(cat=>mix(pool.filter(q=>q.cat===cat))),items=[];
+       for(let n=0;items.length<25&&n<pool.length;n++)by.forEach(a=>{if(a[n]&&items.length<25)items.push(a[n])});
+       return{id,title:'Simulacro escolta privado',n:items.length,items:mix(items),exam:1,esc:1,mins:15};
+      }
+      const selected=p[1]==='w'?pool.filter(q=>Number(TS.wrong[q.id])>0):pool.filter(q=>q.cat===p[2]);
+      return{id,title:p[1]==='w'?'Mis fallos · escolta':(ESCT[p[2]]||'Escolta privado'),n:selected.length,items:mix(selected),esc:1};
+     }
+     return safeDefTest.apply(this,arguments);
+    };
+    const safeTestsEscolta=testsEscolta;
+    testsEscolta=function(){
+     try{return safeTestsEscolta.apply(this,arguments)}
+     catch(e){console.error('[Escolta] Error al abrir el catálogo',e);app.innerHTML='<section class="qcard"><h2>No se pudo abrir Escolta Privado</h2><p>Se han recuperado los datos de test. Vuelve a pulsar para intentarlo de nuevo.</p><button class="btn main" onclick="location.hash=\\'tests\\'">Volver a Test</button></section>'}
+    };
+    const safeStartTest=startTest;
+    startTest=function(id){
+     try{
+      const data=defTest(id);
+      if(!data||!Array.isArray(data.items)||!data.items.length){
+       if(typeof id==='string'&&id.startsWith('e-'))app.innerHTML='<section class="qcard"><h2>Este test no tiene preguntas disponibles</h2><p>Vuelve a Escolta Privado y selecciona otra categoría.</p><button class="btn main" onclick="location.hash=\\'tests-escolta\\'">Volver a Escolta Privado</button></section>';
+       return;
+      }
+      return safeStartTest.apply(this,arguments);
+     }catch(e){console.error('[Escolta] Error al iniciar el test '+id,e);app.innerHTML='<section class="qcard"><h2>Se ha producido un error al abrir el test</h2><p>La aplicación sigue disponible. Vuelve a Escolta Privado e inténtalo de nuevo.</p><button class="btn main" onclick="location.hash=\\'tests-escolta\\'">Volver a Escolta Privado</button></section>'}
+    };
+    window.__safeEscoltaDefTest=true;
+    window.__escoltaRuntimeGuard=true;
+    console.info('[Mi Aula] Protección de apertura de Escolta instalada.');
+   }catch(e){console.error('[Mi Aula] No se pudo instalar la protección de Escolta',e)}
+  })();`;
+  d.body.appendChild(script);
+  w.__escoltaRuntimeGuard=true;
+ }catch(e){console.error('[Mi Aula] Error instalando la protección de Escolta',e)}
+}
+
 function loadEscoltaEnhancements(){
  try{
   const w=frame.contentWindow,d=frame.contentDocument;
@@ -1316,8 +1373,8 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
+frame.addEventListener('load',function(){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
 if('serviceWorker' in navigator){
