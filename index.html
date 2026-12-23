@@ -809,49 +809,49 @@ function apply(){
   if(!failStyle.isConnected)d.head.appendChild(failStyle);
   const w=frame.contentWindow;
   if(w&&!w.__segprivGroupedFails){
-   w.__segprivGroupedFails=true;
-   w.fallos=function(){
-    const d=w.document,root=d.getElementById("app");
-    const wrong=w.TS&&w.TS.wrong||{};
-    const bank=[...(w.BANK||[]),...(w.GC||[])];
-    const bySection=new Map();
-    bank.forEach(q=>{
-     const n=Number(wrong[q.id]||0);
-     if(n<=0)return;
-     const key=q.cat||"otros",label=w.catName? w.catName(key):key;
-     if(!bySection.has(key))bySection.set(key,{label,items:[],count:0});
-     const g=bySection.get(key);g.items.push({q,n});g.count+=n;
-    });
-    const sections=[...bySection.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label,"es"));
-    let html="";
-    if(sections.length){
-     html+='<div class="ttl"><h2>Errores de test</h2><p>Fallos agrupados por apartado. Abre solo el grupo que quieras consultar.</p></div><div class="exflow" style="margin-top:14px">';
-     sections.forEach(([key,g])=>{
-      html+='<details class="segpriv-fail-group"><summary><span>'+w.esc(g.label)+'</span><span class="segpriv-fail-count">'+g.count+'</span></summary><div class="segpriv-fail-body">';
-      g.items.sort((a,b)=>b.n-a.n).forEach(({q,n})=>{
-       html+='<div class="segpriv-fail-item"><b>'+w.esc(q.q)+'</b><p class="segpriv-fail-right">Respuesta correcta: '+w.esc(q.opts&&q.opts[0]||"")+'</p><p>Fallada '+n+(n===1?' vez':' veces')+'</p></div>';
+   /* Ejecutar dentro del contexto de la app para acceder a sus datos léxicos TS/BANK/GC. */
+   w.eval('('+function(){
+    if(window.__segprivGroupedFails)return;
+    window.__segprivGroupedFails=true;
+    window.fallos=function(){
+     const root=document.getElementById("app"),wrong=TS.wrong||{};
+     const bank=[...BANK,...GC],bySection=new Map();
+     bank.forEach(q=>{
+      const n=Number(wrong[q.id]||0);if(n<=0)return;
+      const key=q.cat||"otros",label=catName(key);
+      if(!bySection.has(key))bySection.set(key,{label,items:[],count:0});
+      const g=bySection.get(key);g.items.push({q,n});g.count+=n;
+     });
+     const sections=[...bySection.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label,"es"));
+     let html="";
+     if(sections.length){
+      html+='<div class="ttl"><h2>Errores de test</h2><p>Fallos agrupados por apartado. Abre solo el grupo que quieras consultar.</p></div><div class="exflow" style="margin-top:14px">';
+      sections.forEach(([key,g])=>{
+       html+='<details class="segpriv-fail-group"><summary><span>'+esc(g.label)+'</span><span class="segpriv-fail-count">'+g.count+'</span></summary><div class="segpriv-fail-body">';
+       g.items.sort((a,b)=>b.n-a.n).forEach(({q,n})=>{
+        html+='<div class="segpriv-fail-item"><b>'+esc(q.q)+'</b><p class="segpriv-fail-right">Respuesta correcta: '+esc(q.opts&&q.opts[0]||"")+'</p><p>Fallada '+n+(n===1?' vez':' veces')+'</p></div>';
+       });
+       html+='</div></details>';
       });
-      html+='</div></details>';
-     });
-     html+='</div>';
-    }
-    const weak=w.weakList?w.weakList():[];
-    const byLevel=new Map();
-    weak.forEach(x=>{const key=x.L.id;if(!byLevel.has(key))byLevel.set(key,{title:x.L.title,items:[]});byLevel.get(key).items.push(x)});
-    if(byLevel.size){
-     html+='<div class="ttl" style="margin-top:22px"><h2>Errores de láminas</h2><p>Agrupados por lámina o apartado.</p></div><div class="exflow" style="margin-top:14px">';
-     [...byLevel.entries()].forEach(([key,g])=>{
-      html+='<details class="segpriv-fail-group"><summary><span>'+w.esc(g.title)+'</span><span class="segpriv-fail-count">'+g.items.length+'</span></summary><div class="segpriv-fail-body">';
-      g.items.forEach(x=>{html+='<div class="segpriv-fail-item"><b>'+w.esc(x.s.name)+'</b><p>'+w.esc(x.s.d||"")+'</p><p>Errores pendientes: '+x.v+'</p></div>'});
-      html+='<a class="btn" href="#'+encodeURIComponent(key)+'">Abrir este apartado</a></div></details>';
-     });
-     html+='</div>';
-    }
-    if(!html)html='<div class="segpriv-fail-empty">Todavía no tienes fallos guardados. Cuando completes un test o una lámina, aparecerán aquí agrupados por apartado.</div>';
-    root.innerHTML='<div class="ttl"><h2>Mis fallos</h2><p>Consulta los errores por bloques, sin desplegarlos todos de golpe.</p></div>'+html;
-    w.document.title="Mis fallos · Mi Aula de Seguridad";
-   };
-   if((w.location.hash||"").replace("#","")==="fallos")w.fallos();
+      html+='</div>';
+     }
+     const weakItems=weakList(),byLevel=new Map();
+     weakItems.forEach(x=>{const key=x.L.id;if(!byLevel.has(key))byLevel.set(key,{title:x.L.title,items:[]});byLevel.get(key).items.push(x)});
+     if(byLevel.size){
+      html+='<div class="ttl" style="margin-top:22px"><h2>Errores de láminas</h2><p>Agrupados por lámina o apartado.</p></div><div class="exflow" style="margin-top:14px">';
+      [...byLevel.entries()].forEach(([key,g])=>{
+       html+='<details class="segpriv-fail-group"><summary><span>'+esc(g.title)+'</span><span class="segpriv-fail-count">'+g.items.length+'</span></summary><div class="segpriv-fail-body">';
+       g.items.forEach(x=>{html+='<div class="segpriv-fail-item"><b>'+esc(x.s.name)+'</b><p>'+esc(x.s.d||"")+'</p><p>Errores pendientes: '+x.v+'</p></div>'});
+       html+='<a class="btn" href="#'+encodeURIComponent(key)+'">Abrir este apartado</a></div></details>';
+      });
+      html+='</div>';
+     }
+     if(!html)html='<div class="segpriv-fail-empty">Todavía no tienes fallos guardados. Cuando completes un test o una lámina, aparecerán aquí agrupados por apartado.</div>';
+     root.innerHTML='<div class="ttl"><h2>Mis fallos</h2><p>Consulta los errores por bloques, sin desplegarlos todos de golpe.</p></div>'+html;
+     document.title="Mis fallos · Mi Aula de Seguridad";
+    };
+    if((location.hash||"").replace("#","")==="fallos")window.fallos();
+   }.toString()+')()');
   }
 
   d.title="Mi Aula de Seguridad";
