@@ -1235,6 +1235,124 @@ function loadEscoltaEnhancements(){
     };
     w.__escoltaExtraTestsInstalled=true;
    }
+
+   /* Selector de modalidad común para todos los tests del aula. */
+   if(!w.__allTestModesInstalled&&typeof w.startTest==='function'&&typeof w.defTest==='function'){
+    const baseStart=w.startTest,baseDef=w.defTest;
+    w.defTest=function(id){
+     const result=baseDef.apply(this,arguments);
+     if(!result)return result;
+     const mode=w.__testModeChoice;
+     if(mode==='exam'){
+      result.exam=1;
+      if(!result.mins)result.mins=Math.max(10,Math.min(60,result.items.length));
+      if(!result.esc&&!Array.isArray(result.blocks)){result.__genericExamNoBlocks=true;result.blocks=[result.items.length+1,0];}
+     }else if(mode==='instant'){
+      result.exam=0;
+      if(result.__genericExamNoBlocks){delete result.blocks;delete result.__genericExamNoBlocks;}
+     }
+     return result;
+    };
+    w.startTest=function(id){
+     const old=d.getElementById('test-mode-overlay');if(old)old.remove();
+     const overlay=d.createElement('div');overlay.id='test-mode-overlay';
+     overlay.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="test-mode-title"><div class="tm-kicker">ELIGE CÓMO PRACTICAR</div><h2 id="test-mode-title">Modo de realización</h2><p>Elige el formato antes de comenzar. Puedes cambiarlo en cada intento.</p><button type="button" class="tm-choice" data-mode="exam"><strong>Modo examen</strong><span>Sin pistas ni correcciones durante la prueba. Tiempo limitado y revisión al entregar.</span></button><button type="button" class="tm-choice" data-mode="instant"><strong>Corrección instantánea</strong><span>Verás al momento si has acertado, la respuesta correcta y su explicación.</span></button><button type="button" class="tm-cancel">Cancelar</button></section>';
+     d.body.appendChild(overlay);
+     overlay.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+      w.__testModeChoice=btn.dataset.mode;overlay.remove();
+      try{baseStart(id)}finally{w.__testModeChoice=null;}
+     }));
+     overlay.querySelector('.tm-cancel').onclick=()=>overlay.remove();
+    };
+    if(typeof w.renderExam==='function'){
+     const baseExam=w.renderExam;
+     w.renderExam=function(){
+      const out=baseExam.apply(this,arguments);
+      try{
+       const nav=app.querySelectorAll('.xn');
+       nav.forEach(btn=>{
+        const index=Number(btn.dataset.g),item=w.TQ&&w.TQ.d.items[index];
+        btn.classList.toggle('xn-current',index===w.TQ.i);
+        btn.classList.toggle('xn-answered',!!(item&&item.pick!=null&&index!==w.TQ.i));
+        btn.classList.toggle('xn-unanswered',!!(item&&item.pick==null&&index!==w.TQ.i));
+       });
+       if(w.TQ&&w.TQ.d.__genericExamNoBlocks){const h=app.querySelector('.ttl h2');if(h)h.textContent='Pregunta general';}
+      }catch(e){console.warn('[Tests] No se pudo actualizar el navegador de preguntas',e)}
+      return out;
+     };
+    }
+    if(typeof w.renderTest==='function'){
+     const baseRender=w.renderTest;
+     w.renderTest=function(){
+      if(w.TQ&&w.TQ.done&&w.TQ.d&&w.TQ.d.__genericExamNoBlocks){delete w.TQ.d.blocks;delete w.TQ.d.__genericExamNoBlocks;}
+      return baseRender.apply(this,arguments);
+     };
+    }
+    const style=d.createElement('style');style.id='all-test-modes-style';
+    style.textContent=
+     '#test-mode-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:18px;background:rgba(5,13,20,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-family:inherit;color:var(--ink)}'+
+     '#test-mode-overlay section{width:min(100%,440px);padding:23px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 20px 70px rgba(0,0,0,.4)}'+
+     '#test-mode-overlay .tm-kicker{font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--brass-ink);margin-bottom:8px}'+
+     '#test-mode-overlay h2{margin:0 0 7px;font-size:23px}#test-mode-overlay p{font-size:14px;line-height:1.45;color:var(--muted);margin:0 0 16px}'+
+     '#test-mode-overlay button{width:100%;text-align:left;border-radius:12px;cursor:pointer;font:inherit}'+
+     '#test-mode-overlay .tm-choice{display:block;padding:14px;margin:9px 0;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}'+
+     '#test-mode-overlay .tm-choice strong{display:block;font-size:15px;margin-bottom:4px}#test-mode-overlay .tm-choice span{display:block;font-size:12px;line-height:1.4;color:var(--muted)}'+
+     '#test-mode-overlay .tm-choice:active{border-color:var(--navy);background:var(--brass-bg)}'+
+     '#test-mode-overlay .tm-cancel{border:0;background:transparent;color:var(--muted);text-align:center;padding:10px;margin-top:3px}'+
+     '.xn{min-width:38px!important;min-height:38px!important;border-radius:9px!important;font-weight:850!important;font-size:13px!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}'+
+     '.xn.xn-current{background:#164e78!important;color:#fff!important;border:2px solid #0b3554!important}'+
+     '.xn.xn-answered{background:#d9f0e2!important;color:#12452b!important;border:1px solid #247449!important}'+
+     '.xn.xn-unanswered{background:#fff!important;color:#263746!important;border:1px solid #657786!important}'+
+     ':root[data-theme="dark"] .xn.xn-answered{background:#24543b!important;color:#fff!important;border-color:#77c99a!important}'+
+     ':root[data-theme="dark"] .xn.xn-unanswered{background:#263744!important;color:#f4f7fa!important;border-color:#9aafbf!important}'+
+     '.tsec{margin:12px 0!important;padding:14px!important;border-radius:15px!important}'+
+     '.tsec .tgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important;gap:9px!important}'+
+     '.tsec .tbtn{min-height:66px!important;padding:11px 13px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;border-radius:12px!important}'+
+     '.tsec .tbtn b{font-size:15px!important;font-weight:850!important;color:var(--ink)!important}'+
+     '.tsec .tbtn span{font-size:12px!important;line-height:1.35!important;color:var(--muted)!important}';
+    d.head.appendChild(style);
+    /* Reordena y compacta los bloques de Escolta, eliminando botones duplicados. */
+    if(typeof w.testsEscolta==='function'){
+     const baseEscolta=w.testsEscolta;
+     const reorganize=()=>{
+      const sections=[...app.querySelectorAll('.tsec')];if(!sections.length)return;
+      const sim=sections.find(x=>(x.querySelector('h2')?.textContent||'').includes('Simulacro'));
+      const common=sections.find(x=>(x.querySelector('h2')?.textContent||'').includes('Preguntas comunes'));
+      if(sim){
+       const grid=sim.querySelector('.tgrid');
+       if(grid){
+        const all=[...app.querySelectorAll('[data-t],[data-extra-test]')].filter(x=>/^e-x(?:2|3|4)?$/.test(x.dataset.t||x.dataset.extraTest||''));
+        const byId=new Map();
+        all.forEach(btn=>{const key=btn.dataset.t||btn.dataset.extraTest;if(!byId.has(key))byId.set(key,btn)});
+        ['e-x','e-x2','e-x3','e-x4'].forEach((key,n)=>{
+         if(!byId.has(key)){
+          const btn=d.createElement('button');btn.className='tbtn';btn.dataset.extraTest=key;
+          btn.innerHTML='<b>Simulacro '+(n+1)+'</b><span>25 preguntas · 15 min</span>';
+          btn.onclick=()=>w.startTest(key);byId.set(key,btn);
+         }
+        });
+        grid.innerHTML='';
+        ['e-x','e-x2','e-x3','e-x4'].forEach(key=>{
+         const btn=byId.get(key);btn.className='tbtn';btn.dataset.extraTest=key;
+         btn.querySelector('b').textContent='Simulacro '+(Number(key.slice(3)||0)+1);
+         btn.querySelector('span').textContent='25 preguntas · 15 min';
+         btn.onclick=()=>w.startTest(key);grid.appendChild(btn);
+        });
+       }
+       sim.querySelector('h2').textContent='Simulacros de examen';
+       const p=sim.querySelector('p');if(p)p.textContent='Elige uno de los cuatro simulacros. Cada intento genera una selección aleatoria del banco completo.';
+      }
+      if(common&&sim&&common!==sim)sim.insertAdjacentElement('afterend',common);
+      const ordered=[...app.querySelectorAll('.tsec')];
+      const categories=ordered.find(x=>(x.querySelector('h2')?.textContent||'').includes('categor'));
+      const fails=ordered.find(x=>(x.querySelector('h2')?.textContent||'').includes('fallos'));
+      if(common&&categories)common.insertAdjacentElement('afterend',categories);
+      if(fails)app.querySelector('.tsec:last-of-type')?.insertAdjacentElement('afterend',fails);
+     };
+     w.testsEscolta=function(){baseEscolta.apply(this,arguments);setTimeout(reorganize,0);};
+    }
+    w.__allTestModesInstalled=true;
+   }
    console.info('[Mi Aula] Mejoras de preguntas de escolta cargadas.');
   };
   script.onerror=()=>{w.__escoltaEnhancementsLoading=false;console.error('[Mi Aula] No se pudo cargar escolta-enhancements.js');};
@@ -1247,7 +1365,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.9';
+  const RELEASE_VERSION='2026.12.23.10';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1267,7 +1385,7 @@ function installVersionUpdates(){
       <p class="nv-release-kicker">NUEVA VERSIÓN · ${RELEASE_VERSION}</p>
       <h2 id="nv-release-title">Hay novedades en Mi Aula de Seguridad</h2>
       <p class="nv-release-copy">Hemos actualizado el aula. Estas son las mejoras principales de esta versión:</p>
-      <ul><li>Escolta Privado: nuevos simulacros aleatorios con todo el banco de preguntas.</li><li>Nuevo test de preguntas comunes, seleccionado a partir de los vídeos facilitados y contrastado cuando existe base normativa.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Corrección de la cabecera duplicada y revisión general de navegación y tests.</li></ul>
+      <ul><li>Escolta Privado: nuevos simulacros aleatorios con todo el banco de preguntas.</li><li>Todos los tests permiten elegir modo examen o corrección instantánea.</li><li>Mejora de contraste y organización de simulacros y preguntas.</li><li>Revisión de preguntas ambiguas para evitar enseñar criterios operativos como reglas universales.</li><li>Corrección de la cabecera duplicada y revisión general de navegación y tests.</li></ul>
       <button type="button" class="nv-release-primary" id="nv-release-open">Ver novedades</button>
       <button type="button" class="nv-release-later" id="nv-release-close">Continuar al aula</button>
      </section>`;
