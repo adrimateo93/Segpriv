@@ -211,10 +211,19 @@ function apply(){
   const d=frame.contentDocument;if(!d||!d.body)return;
   let s=d.getElementById('segpriv-accessibility');
   if(!s){s=d.createElement('style');s.id='segpriv-accessibility';d.body.appendChild(s)}
-  s.textContent=css;
+  s.textContent=css + "\\n#segpriv-subtitle{margin:6px 0 0!important;font-size:14px!important;line-height:1.35!important;font-weight:600!important;letter-spacing:.01em!important;opacity:.92!important;color:inherit!important}\\n@media(min-width:600px){#segpriv-subtitle{font-size:15px!important}}";
   d.title="Mi Aula de Seguridad";
   const heading=d.querySelector(".hero h1");
-  if(heading && /licencia/i.test(heading.textContent)) heading.textContent="Mi Aula de Seguridad";
+  if(heading){
+   heading.textContent="Mi Aula de Seguridad";
+   let subtitle=d.getElementById("segpriv-subtitle");
+   if(!subtitle){
+    subtitle=d.createElement("p");subtitle.id="segpriv-subtitle";
+    subtitle.textContent="Formación para vigilantes de seguridad y sus especialidades";
+    heading.insertAdjacentElement("afterend",subtitle);
+   }
+  }
+  d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
   if(hero&&!d.getElementById("segpriv-brandmark")){
