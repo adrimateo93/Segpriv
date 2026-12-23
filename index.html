@@ -212,6 +212,10 @@ function apply(){
   let s=d.getElementById('segpriv-accessibility');
   if(!s){s=d.createElement('style');s.id='segpriv-accessibility';d.body.appendChild(s)}
   s.textContent=css;
+  d.title="Mi Aula de Seguridad";
+  const heading=d.querySelector(".hero h1");
+  if(heading && /licencia/i.test(heading.textContent)) heading.textContent="Mi Aula de Seguridad";
+  frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
   if(hero&&!d.getElementById("segpriv-brandmark")){
    const logo=d.createElement("img");logo.id="segpriv-brandmark";logo.className="brandmark";logo.src="segpriv-logo.png?v=1";logo.alt="Mi Aula de Seguridad";logo.decoding="async";hero.insertBefore(logo,hero.firstChild);
