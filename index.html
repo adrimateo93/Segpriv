@@ -172,6 +172,39 @@ button,.btn,.back,.seg button,.big-btn,.tbtn,.chip,.opt2,.solmenu button{color:v
  body:has(.qcard.big) #xs:focus-visible{outline:3px solid #d4b47e!important;outline-offset:3px!important}
 }
 
+
+/* Ajuste final: controles en extremos opuestos y a la misma altura */
+@media(max-width:600px){
+ body:has(.qcard.big){padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+ body:has(.qcard.big) .qcard.big{padding-bottom:140px!important}
+ body:has(.qcard.big) #bk,
+ body:has(.qcard.big) #tn,
+ body:has(.qcard.big) #xs,
+ body:has(.qcard.big) #qnx{
+  position:fixed!important;z-index:10020!important;
+  top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+  transform:none!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:50px!important;height:auto!important;width:auto!important;
+  max-width:42vw!important;box-sizing:border-box!important;
+  padding:11px 14px!important;border-radius:14px!important;
+  font-size:15px!important;font-weight:800!important;line-height:1.2!important;
+  white-space:normal!important;box-shadow:0 5px 16px rgba(8,24,36,.30)!important
+ }
+ body:has(.qcard.big) #bk{
+  left:14px!important;right:auto!important;
+  background:#405f75!important;color:#fff!important;border:2px solid #7892a4!important
+ }
+ body:has(.qcard.big) #tn,
+ body:has(.qcard.big) #xs,
+ body:has(.qcard.big) #qnx{
+  left:auto!important;right:14px!important;
+  background:#46677f!important;color:#fff!important;border:2px solid #7892a4!important
+ }
+ body:has(.qcard.big) #tn:disabled,
+ body:has(.qcard.big) #xs:disabled{opacity:.55!important}
+}
+
 `;
 function apply(){
  try{
