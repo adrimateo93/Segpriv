@@ -977,23 +977,37 @@ async function applySecurityBackground(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
   const [light,dark]=await Promise.all([
-   fetch('fondo-claro.webp.b64?v=1').then(r=>{if(!r.ok)throw Error('light background');return r.text()}),
-   fetch('fondo-oscuro.webp.b64?v=1').then(r=>{if(!r.ok)throw Error('dark background');return r.text()})
+   fetch(new URL('fondo-claro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo claro: HTTP '+r.status);return r.text()}),
+   fetch(new URL('fondo-oscuro.webp.b64?v=2',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo oscuro: HTTP '+r.status);return r.text()})
   ]);
-  const style=d.createElement('style');
+  const clean=x=>x.replace(/^data:image\\/webp;base64,/,'').replace(/\\s/g,'');
+  const lightData='url("data:image/webp;base64,'+clean(light)+'")';
+  const darkData='url("data:image/webp;base64,'+clean(dark)+'")';
+  const style=d.getElementById('segpriv-security-background')||d.createElement('style');
   style.id='segpriv-security-background';
-  style.textContent='html,body{background-color:var(--bg)!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;background-attachment:fixed!important}body{background-image:var(--segpriv-security-bg)!important}';
-  d.head.appendChild(style);
+  style.textContent=`
+   html,body{background-image:none!important}
+   body{position:relative!important;isolation:isolate!important}
+   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:var(--segpriv-security-bg)!important;background-repeat:no-repeat!important;
+    background-position:center center!important;background-size:cover!important;opacity:.19}
+   body>*{position:relative;z-index:1}
+   :root[data-theme="dark"] body::before{opacity:.16}
+  `;
+  if(!style.isConnected)d.head.appendChild(style);
   const media=window.matchMedia('(prefers-color-scheme: dark)');
   const update=()=>{
    const explicit=d.documentElement.getAttribute('data-theme');
    const isDark=explicit==='dark'||(explicit!=='light'&&media.matches);
-   d.documentElement.style.setProperty('--segpriv-security-bg','url("data:image/webp;base64,'+(isDark?dark.trim():light.trim())+'")');
+   d.documentElement.style.setProperty('--segpriv-security-bg',isDark?darkData:lightData);
   };
   update();
-  new MutationObserver(update).observe(d.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const observer=new MutationObserver(update);
+  observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  observer.observe(d.body,{attributes:true,attributeFilter:['class']});
   media.addEventListener?.('change',update);
- }catch(e){console.error('[Mi Aula] No se pudo cargar el fondo de seguridad',e)}
+  console.info('[Mi Aula] Fondos de seguridad cargados correctamente');
+ }catch(e){console.error('[Mi Aula] Error cargando los fondos de seguridad',e)}
 }
 function observeBranding(){
  ensureBranding();
