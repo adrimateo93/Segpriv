@@ -1065,6 +1065,37 @@ async function applySecurityBackground(){
   }
   console.info('[Mi Aula] Fondos de pantalla disponibles:',{claro:!!light,oscuro:!!dark});
 }
+function loadEscoltaEnhancements(){
+ try{
+  const w=frame.contentWindow,d=frame.contentDocument;
+  if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
+  w.__escoltaEnhancementsLoading=true;
+  const script=d.createElement('script');
+  script.src=new URL('escolta-enhancements.js?v=1',document.baseURI).href;
+  script.onload=()=>{
+   w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
+   const app=d.getElementById('app');
+   const refreshCounts=()=>{
+    if(!app)return;
+    const clean=(w.ESC||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
+    const legacy=w.__segprivEscoltaExtras||[];
+    const cats=['esc_leg','esc_niv','esc_pie','esc_edi','esc_veh','esc_inf','esc_arm'];
+    app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{
+     const cat=b.dataset.t.slice(4),sp=b.querySelector('span');
+     if(sp&&cats.includes(cat))sp.textContent=(clean.filter(q=>q.cat===cat).length+legacy.filter(q=>q.cat===cat).length)+' preguntas';
+    });
+    const total=clean.length+legacy.length;
+    const p=app.querySelector('.topbar .ttl p');
+    if(p&&/preguntas activas/.test(p.textContent))p.textContent=total+' preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
+   };
+   if(app){new MutationObserver(refreshCounts).observe(app,{childList:true,subtree:true});refreshCounts();}
+   console.info('[Mi Aula] Mejoras de preguntas de escolta cargadas.');
+  };
+  script.onerror=()=>{w.__escoltaEnhancementsLoading=false;console.error('[Mi Aula] No se pudo cargar escolta-enhancements.js');};
+  d.body.appendChild(script);
+ }catch(e){console.error('[Mi Aula] Error cargando las preguntas revisadas',e)}
+}
+
 function installVersionUpdates(){
  try{
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
@@ -1238,7 +1269,7 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
+frame.addEventListener('load',function(){apply();enhanceEscolta();loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
 if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
