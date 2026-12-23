@@ -496,13 +496,15 @@ h1,h2,h3,.ttl h2,.group>h2,.eyebrow{color:var(--ink)!important}
  #segpriv-subtitle{font-size:12.5px!important}
 }
 
-`;
-
-/* Restaurar logotipo original y dejar únicamente el nombre de la aplicación */
-#segpriv-brandmark{display:block!important;width:76px!important;height:76px!important;flex:0 0 76px!important;object-fit:contain!important;background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-#segpriv-security-mark,#segpriv-subtitle{display:none!important}
+/* Emblema circular discreto: silueta de profesional de seguridad */
+#segpriv-security-mark{display:flex!important;align-items:center!important;justify-content:center!important;width:76px!important;height:76px!important;flex:0 0 76px!important;color:#c5d8e4!important;background:transparent!important;border:0!important;border-radius:50%!important;padding:0!important;box-shadow:none!important}
+#segpriv-security-mark svg{display:block!important;width:100%!important;height:100%!important}
+#segpriv-brandmark{display:none!important}
+#segpriv-subtitle{display:none!important}
 .hero h1{margin:0!important}
-@media(max-width:600px){#segpriv-brandmark{width:62px!important;height:62px!important;flex-basis:62px!important}.hero{gap:12px!important}}
+@media(max-width:600px){#segpriv-security-mark{width:62px!important;height:62px!important;flex-basis:62px!important}.hero{gap:12px!important}}
+
+`;
 
 function apply(){
  try{
@@ -529,14 +531,13 @@ function apply(){
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
   if(hero){
-   const mark=d.getElementById("segpriv-security-mark");
-   if(mark)mark.remove();
-   let logo=d.getElementById("segpriv-brandmark");
-   if(!logo){
-    logo=d.createElement("img");logo.id="segpriv-brandmark";logo.className="brandmark";
-    logo.src="segpriv-logo.png";logo.alt="Logotipo de Mi Aula de Seguridad";
-    hero.insertBefore(logo,hero.firstChild);
+   let mark=d.getElementById("segpriv-security-mark");
+   if(!mark){
+    mark=d.createElement("div");mark.id="segpriv-security-mark";mark.setAttribute("role","img");mark.setAttribute("aria-label","Silueta circular de un profesional de seguridad");
+    mark.innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".58"/><circle cx="40" cy="29" r="10" fill="currentColor" opacity=".9"/><path d="M22 62c1.5-12 8.5-19 18-19s16.5 7 18 19" fill="currentColor" opacity=".78"/><path d="M29 19c3-7 9-10 16-8 5 1 8 5 9 10-7-2-16-2-25-2Z" fill="currentColor"/><path d="M55 49l8 3v7c0 5-3 9-8 12-5-3-8-7-8-12v-7l8-3Z" fill="#203b50" stroke="currentColor" stroke-width="1.5"/><path d="m51.5 59 2.5 2.5 5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    hero.insertBefore(mark,hero.firstChild);
    }
+   const logo=d.getElementById("segpriv-brandmark");if(logo)logo.remove();
   }
  }catch(e){}
 }
