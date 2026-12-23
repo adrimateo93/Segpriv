@@ -1092,7 +1092,7 @@ function installEscoltaRuntimeGuard(){
        for(let n=0;items.length<25&&n<pool.length;n++)by.forEach(a=>{if(a[n]&&items.length<25)items.push(a[n])});
        return{id,title:'Simulacro escolta privado',n:items.length,items:mix(items),exam:1,esc:1,mins:15};
       }
-      const selected=p[1]==='w'?pool.filter(q=>Number(TS.wrong[q.id])>0):pool.filter(q=>q.cat===p[2]);
+      const selected=p[1]==='w'?pool.filter(q=>Number(TS.wrong[q.id])>0):pool.filter(q=>q.cat===p[2]&&!/^esc-G\d{2}$/.test(q.id));
       return{id,title:p[1]==='w'?'Mis fallos · escolta':(ESCT[p[2]]||'Escolta privado'),n:selected.length,items:mix(selected),esc:1};
      }
      return safeDefTest.apply(this,arguments);
@@ -1152,7 +1152,7 @@ function loadEscoltaEnhancements(){
   if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
   w.__escoltaEnhancementsLoading=true;
   const script=d.createElement('script');
-  script.src=new URL('escolta-enhancements.js?v=13',document.baseURI).href;
+  script.src=new URL('escolta-enhancements.js?v=14',document.baseURI).href;
   script.onload=()=>{
    w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
    const app=d.getElementById('app');
@@ -1220,11 +1220,11 @@ function loadEscoltaEnhancements(){
       const chosen=shuffleList((w.__ESC||[]).filter(validCommon)).slice(0,25);
       return{id:key,title:'Preguntas comunes de examen',n:chosen.length,items:chosen,exam:1,esc:1,mins:15};
      }
-     if(/^e-g[1-4]$/.test(key)){
-      const group=Number(key.slice(-1)),start=(group-1)*20,end=Math.min(start+20,71);
+     if(/^e-g(?:[1-9]|10)$/.test(key)){
+      const group=Number(key.slice(3));
       const pool=(w.__ESC||[]).filter(q=>q&&/^esc-G\d{2}$/.test(String(q.id))&&Array.isArray(q.opts)&&q.ex&&q.ref);
-      const items=pool.filter(q=>{const n=Number(String(q.id).slice(-2));return n>=start+1&&n<=end;});
-      return{id:key,title:'Test general de Escolta Privado '+group+' · '+items.length+' preguntas',n:items.length,items:shuffleList(items),exam:1,esc:1,mins:items.length===11?12:20};
+      const items=shuffleList(pool).slice(0,20);
+      return{id:key,title:'Test general de Escolta Privado '+group,n:items.length,items,exam:1,esc:1,mins:20};
      }
      if(key==='e-repaso20'){
       const pool=(w.__ESC||[]).filter(q=>q&&String(q.id).startsWith('esc-R')&&Array.isArray(q.opts)&&q.opts.length===3&&q.ex&&q.ref);
@@ -1238,13 +1238,10 @@ function loadEscoltaEnhancements(){
      const first=app&&app.querySelector('.tsec');
      if(!first||app.querySelector('[data-video-common-tests]'))return;
      const extra=d.createElement('section');extra.className='tsec';extra.dataset.videoCommonTests='1';
-     extra.innerHTML='<h2>Más simulacros con todo el banco</h2><p>25 preguntas aleatorias de todas las preguntas activas del banco, 15 minutos y corrección al finalizar. Cada intento genera una combinación nueva.</p><div class="tgrid"><button class="tbtn" data-extra-test="e-x2"><b>Simulacro 2</b><span>Banco completo · 25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x3"><b>Simulacro 3</b><span>Banco completo · 25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x4"><b>Simulacro 4</b><span>Banco completo · 25 preguntas · 15 min</span></button></div>';
-     const revised=d.createElement('section');revised.className='tsec';revised.dataset.videoCommonTests='1';
-     revised.innerHTML='<h2>Tests generales corregidos · 71 preguntas</h2><p>Se han incorporado las 71 preguntas que has enviado, revisadas y distribuidas en cuatro bloques. El orden de las preguntas cambia en cada intento. Al finalizar se muestra la corrección.</p><p class="exnote">Las preguntas legales se han contrastado con la normativa cuando procede. Las cuestiones técnicas o de organización sin una respuesta universal se han reformulado para evitar enseñar como obligatoria una maniobra, distancia o posición que depende del servicio. El material docente no oficial se identifica en sus explicaciones.</p><div class="tgrid"><button class="tbtn" data-extra-test="e-g1"><b>Test general 1</b><span>Preguntas 1–20 · 20 min</span></button><button class="tbtn" data-extra-test="e-g2"><b>Test general 2</b><span>Preguntas 21–40 · 20 min</span></button><button class="tbtn" data-extra-test="e-g3"><b>Test general 3</b><span>Preguntas 41–60 · 20 min</span></button><button class="tbtn" data-extra-test="e-g4"><b>Test general 4</b><span>Preguntas 61–71 · 12 min</span></button></div>';
-     first.parentNode.insertBefore(revised,extra.nextSibling);
-     const common=d.createElement('section');common.className='tsec';common.dataset.videoCommonTests='1';
-     common.innerHTML='<h2>Preguntas comunes de examen</h2><p>Selección de preguntas y conceptos que se repiten en los vídeos facilitados: funciones y límites legales, identificación profesional, arma reglamentaria, ejercicios de tiro, balística y protección. 25 preguntas · 15 minutos.</p><p class="exnote">Selección de estudio elaborada a partir de los vídeos y contrastada cuando existe base normativa. No es un cuestionario oficial publicado ni garantiza las preguntas de una convocatoria.</p><div class="tgrid"><button class="tbtn" data-extra-test="e-common"><b>Iniciar preguntas comunes</b><span>25 preguntas recurrentes · 15 min</span></button></div>';
-     first.parentNode.insertBefore(extra,first.nextSibling);extra.parentNode.insertBefore(common,extra.nextSibling);
+     extra.innerHTML='<h2>Tests de Escolta Privado</h2><div class="egroup"><h3>Simulacros</h3><div class="tgrid"><button class="tbtn" data-extra-test="e-x2"><b>Simulacro 2</b><span>25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x3"><b>Simulacro 3</b><span>25 preguntas · 15 min</span></button><button class="tbtn" data-extra-test="e-x4"><b>Simulacro 4</b><span>25 preguntas · 15 min</span></button></div></div><div class="egroup"><h3>Tests generales</h3><div class="tgrid">'+Array.from({length:10},(_,i)=>'<button class="tbtn" data-extra-test="e-g'+(i+1)+'"><b>Test general '+(i+1)+'</b><span>20 preguntas · 20 min</span></button>').join('')+'</div><p class="egnote">Cada test genera una combinación de 20 preguntas del banco general de 71. Puede haber preguntas repetidas entre distintos tests.</p></div><div class="egroup"><h3>Preguntas comunes</h3><div class="tgrid"><button class="tbtn" data-extra-test="e-common"><b>Preguntas comunes de examen</b><span>25 preguntas · 15 min</span></button></div></div>';
+     const compactStyle=d.createElement('style');compactStyle.textContent='.egroup{margin:12px 0 0!important;padding:0!important}.egroup h3{font-size:14px!important;margin:0 0 7px!important}.egnote{font-size:11px!important;line-height:1.35!important;margin:6px 0 0!important;color:var(--muted)}[data-video-common-tests="1"]{margin:12px 0!important;padding:12px!important}[data-video-common-tests="1"]>h2{font-size:17px!important;margin:0 0 8px!important}[data-video-common-tests="1"] .tgrid{gap:7px!important}';
+     d.head.appendChild(compactStyle);
+     first.parentNode.insertBefore(extra,first.nextSibling);
      app.querySelectorAll('[data-extra-test]').forEach(b=>b.onclick=()=>w.startTest(b.dataset.extraTest));
     };
     w.__escoltaExtraTestsInstalled=true;
