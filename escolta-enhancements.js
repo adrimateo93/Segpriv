@@ -438,6 +438,11 @@ try {
       ["¿Qué debe permitir el informe de evaluación final?",["Comprobar conocimientos y detectar aspectos que necesitan refuerzo","Identificar públicamente a quien comete errores","Sustituir la habilitación administrativa"],0]
     ]
   };
+  const testExplanations = {
+    esc_t2:'El análisis de riesgos identifica activos, amenazas y vulnerabilidades, y valora probabilidad, impacto y medidas. Son criterios técnicos de gestión del riesgo: no atribuyen al escolta facultades distintas de las previstas legalmente.',
+    esc_t3:'La respuesta se encuadra en los contenidos de protección estática y dinámica, planificación de itinerarios, vehículos, coordinación y evacuación del programa oficial. Su aplicación debe respetar la normativa sectorial y de circulación.',
+    esc_t4:'La respuesta refleja los principios de observación objetiva, comunicación y actuación ante emergencias; en armamento se aplican las normas de seguridad, custodia y conservación. Deben respetarse la Ley 5/2014, el Reglamento de Seguridad Privada y la normativa de armas en lo que corresponda.'
+  };
   const testRefs = {
     esc_t2:'Programa oficial de formación de Escolta Privado, Resolución de 12 de noviembre de 2012, y principios generales de evaluación y gestión de riesgos. Los conceptos de probabilidad, impacto y riesgo residual son criterios técnicos de análisis, no definiciones literales de una facultad legal.',
     esc_t3:'Programa oficial de formación de Escolta Privado, Resolución de 12 de noviembre de 2012, materias de protección estática, protección dinámica, vehículos, itinerarios, coordinación y evacuación. Normativa de circulación y protección de datos cuando corresponde.',
@@ -451,7 +456,7 @@ try {
       const id='esc-'+cat.slice(-2)+'-'+String(i+1).padStart(2,'0');
       if(!ESC.some(x=>x.id===id))ESC.push({
         id,cat,q,opts,
-        ex:'La opción correcta expresa el criterio formativo aplicable a este supuesto. Debe interpretarse junto con la evaluación del riesgo, las funciones legalmente atribuidas al escolta y los procedimientos del servicio; no habilita actuaciones fuera de la normativa.',
+        ex:'La respuesta correcta es «'+correct+'». '+testExplanations[cat],
         ref:testRefs[cat]
       });
     });
