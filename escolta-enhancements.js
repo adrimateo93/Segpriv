@@ -102,6 +102,18 @@ try {
     if (!ESC.some(x => x.id === id)) ESC.push({id,cat:cat === "esc-V04-cat" ? "esc_edi" : cat,q,opts,ex,ref});
   });
 
+
+  /* Preguntas adicionales del segundo fragmento de vídeo. Se conservan como material docente no oficial. */
+  const videoQuestions2 = [
+    ["esc-V19","esc_edi","¿Cómo se denomina la situación en la que un vehículo bloquea al vehículo protegido por delante y otro por detrás?",["Cierre en paréntesis","Cierre en embudo","Cierre en diagonal"],"El fragmento describe dos vehículos que cierran la marcha del vehículo protegido, uno por delante y otro por detrás, y denomina esa disposición «cierre en paréntesis». Se mantiene como terminología del material docente del vídeo.","Vídeo de preparación de Escolta Privado, fragmento facilitado por el usuario (material docente no oficial)."],
+    ["esc-V20","esc_edi","Según la clasificación de puestos de seguridad explicada en el vídeo, ¿cuáles son sus tres tipos?",["Puestos de vigilancia, de inspección y especiales","Puestos fijos, móviles y mixtos","Puestos interiores, exteriores y perimetrales"],"El vídeo enumera los puestos de vigilancia, inspección y especiales. La pregunta se conserva como clasificación del material docente, pendiente de cotejo con el manual concreto del curso.","Vídeo de preparación de Escolta Privado, fragmento facilitado por el usuario (material docente no oficial)."],
+    ["esc-V21","esc_inf","¿Cómo se denomina la tendencia a observar o interpretar un fenómeno o información de manera que se aleja de la realidad o de la neutralidad?",["Sesgo","Indicio","Inferencia"],"Un sesgo es una inclinación o distorsión sistemática que puede afectar a la percepción, selección o interpretación de la información.","Vídeo de preparación de Escolta Privado, fragmento facilitado por el usuario; concepto general de sesgo."],
+    ["esc-V22","esc_arm","¿A qué categoría del Reglamento de Armas pertenece la pistola semiautomática reglamentaria del escolta privado?",["Primera categoría","Segunda categoría","Tercera categoría"],"Las pistolas y revólveres están incluidos en la 1.ª categoría del Reglamento de Armas. La Orden INT/318/2011 establece para el escolta la pistola semiautomática del calibre 9 mm Parabellum.","Reglamento de Armas, RD 137/1993, art. 3 y anexo de categorías; Orden INT/318/2011, art. 27."]
+  ];
+  videoQuestions2.forEach(([id,cat,q,opts,ex,ref]) => {
+    if (!ESC.some(x => x.id === id)) ESC.push({id,cat,q,opts,ex,ref});
+  });
+
   window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length}}));
   console.info('[Escolta] Banco actualizado:', ESC.length, 'preguntas.');
 } catch (e) { console.error('[Escolta] No se pudo aplicar la actualización del banco:', e); }
