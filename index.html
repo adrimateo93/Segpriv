@@ -368,6 +368,63 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:600px){#bar a{height:58px!important;min-height:58px!important;padding:4px 2px 3px!important;font-size:10.5px!important}#bar a span{width:28px!important;height:28px!important;-webkit-mask-size:28px 28px!important;mask-size:28px 28px!important}}
 
 
+/* Rediseño visual: fondo neutro cálido y navegación inferior más visible */
+:root,:root[data-theme="light"]{
+ --bg:#f1eee8!important;
+ --surface:#fbfaf7!important;
+ --surface2:#e7e2d9!important;
+ --ink:#263746!important;
+ --muted:#52616d!important;
+ --line:#c9c3b9!important;
+ --navy:#34566f!important;
+ --brass:#8a704b!important;
+ --brass-ink:#655137!important;
+ --brass-bg:#e9e1d4!important;
+ --plate:#f7f4ee!important;
+ --slot:#34566f!important;
+ --slot-fill:#587b91!important;
+ --slot-rev:#788994!important;
+}
+html,body{background:var(--bg)!important}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+#bar{
+ box-sizing:border-box!important;
+ height:calc(60px + env(safe-area-inset-bottom,0px))!important;
+ min-height:calc(60px + env(safe-area-inset-bottom,0px))!important;
+ bottom:0!important;
+ padding:0 0 env(safe-area-inset-bottom,0px)!important;
+ background:var(--surface)!important;
+ border-top:1px solid var(--line)!important;
+ box-shadow:0 -3px 12px rgba(28,39,48,.10)!important;
+}
+#bar a{
+ box-sizing:border-box!important;
+ height:60px!important;min-height:60px!important;
+ padding:3px 2px 2px!important;
+ gap:2px!important;
+ font-size:11.5px!important;
+ font-weight:750!important;
+ line-height:1.1!important;
+}
+#bar a span{
+ width:32px!important;height:32px!important;
+ -webkit-mask-size:32px 32px!important;
+ mask-size:32px 32px!important;
+}
+#bar a[aria-current="page"]{
+ color:#244d68!important;
+ background:var(--surface2)!important;
+ border-radius:12px!important;
+}
+#bar a:active{background:var(--surface2)!important}
+@media(max-width:600px){
+ body:not(:has(.qcard.big)){padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+ #bar{height:calc(60px + env(safe-area-inset-bottom,0px))!important;min-height:calc(60px + env(safe-area-inset-bottom,0px))!important}
+ #bar a{height:60px!important;min-height:60px!important;font-size:11px!important}
+ #bar a span{width:32px!important;height:32px!important;-webkit-mask-size:32px 32px!important;mask-size:32px 32px!important}
+}
+
+
 
 `;
 function apply(){
