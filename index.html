@@ -948,7 +948,7 @@ function enhanceEscolta(){
    };
    new MutationObserver(add).observe(app,{childList:true,subtree:true});add();
   }
- }catch(e){}
+ }catch(e){console.error("[Mi Aula] Error al preparar mejoras de escolta",e)}
 }
 
 frame.addEventListener('load',function(){apply();enhanceEscolta();});
