@@ -1217,18 +1217,29 @@ function loadEscoltaEnhancements(){
    }
    const refreshCounts=()=>{
     if(!app)return;
+    const valid=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
     const bank=Array.isArray(w.__ESC)?w.__ESC:[];
     const legacy=Array.isArray(w.__segprivEscoltaExtras)?w.__segprivEscoltaExtras:[];
-    const rows=[...new Map([...bank,...legacy].filter(q=>q&&q.id).map(q=>[q.id,q])).values()];
-    const cats=['esc_leg','esc_niv','esc_pie','esc_edi','esc_veh','esc_inf','esc_arm','esc_t2','esc_t3','esc_t4','esc_adv1'];
+    const rows=[...new Map([...bank,...legacy].filter(valid).map(q=>[q.id,q])).values()];
+    const counts=Object.create(null);
+    rows.forEach(q=>{counts[q.cat]=(counts[q.cat]||0)+1;});
+    const published=w.__escoltaCategoryCounts;
     app.querySelectorAll('[data-t^="e-c-"]').forEach(b=>{
-     const cat=b.dataset.t.slice(4),sp=b.querySelector('span');
-     if(sp&&cats.includes(cat)){const count=rows.filter(q=>q.cat===cat).length;const value=count+' preguntas';if(sp.textContent!==value)sp.textContent=value;}
+     const cat=b.dataset.t.replace(/^e-c-/,'');
+     const sp=b.querySelector('span');
+     const count=published&&Number.isFinite(published[cat])?published[cat]:counts[cat];
+     // Nunca sustituir un recuento válido por un cero debido a una carga incompleta.
+     if(sp&&Number.isFinite(count)&&count>0){const value=count+' preguntas';if(sp.textContent!==value)sp.textContent=value;}
     });
     const p=app.querySelector('.topbar .ttl p');
-    if(p&&/preguntas activas/.test(p.textContent))p.textContent=rows.length+' preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
+    if(p&&/preguntas activas/.test(p.textContent)&&rows.length>0)p.textContent=rows.length+' preguntas activas. Nota = (aciertos − errores/2) × 10 / preguntas. En blanco no resta. Apto con 5.';
    };
-   if(app){new MutationObserver(refreshCounts).observe(app,{childList:true,subtree:true});refreshCounts();}
+   if(app){
+    new MutationObserver(refreshCounts).observe(app,{childList:true,subtree:true});
+    w.addEventListener('escolta-bank-updated',refreshCounts);
+    w.addEventListener('escolta-category-counts-updated',refreshCounts);
+    refreshCounts();
+   }
    /* Nuevos simulacros de banco completo y bloque de preguntas recurrentes de los vídeos. */
    if(typeof w.testsEscolta==='function'&&!w.__escoltaExtraTestsInstalled){
     const originalTestsEscolta=w.testsEscolta;
