@@ -580,8 +580,14 @@ try {
     if(!ESC.some(x=>x.id===id))ESC.push({id,cat:'esc_adv1',q:row[0],opts,ex:advancedExplanations[i],ref:advancedRef});
   });
 
+  /* Fotografía del banco completo cargado antes de aplicar filtros de disponibilidad.
+     Se usa exclusivamente para contabilizar todas las preguntas subidas, sin alterar el banco activo. */
+  const uploadedValid=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref;
+  const uploadedSnapshot=[...new Map(ESC.filter(uploadedValid).map(q=>[q.id,q])).values()];
+  window.__escoltaUploadedQuestions=uploadedSnapshot;
+
   /* Las preguntas antiguas del banco general que no superan el criterio documental
-     se excluyen. El resto queda con una explicación y referencia trazables. */
+     se excluyen del banco activo. El recuento conserva el inventario completo cargado. */
   ESC.splice(0,ESC.length,...ESC.filter(q=>{
     if(auditRemove.has(q.id))return false;
     if(/^esc-G\d{2}$/.test(q.id)&&!generalKeep.has(q.id)&&!/^esc-G(?:7[2-9]|8\d|9[0-5])$/.test(q.id))return false;
@@ -591,7 +597,7 @@ try {
   console.info('[Escolta] Auditoría aplicada. Preguntas válidas en banco:',ESC.length);
   window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length + videoQuestions2.length + videoQuestions3.length}}));
   const validCategoryQuestion=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
-  const categoryPool=[...new Map([...ESC,...(Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[])].filter(validCategoryQuestion).map(q=>[q.id,q])).values()];
+  const categoryPool=[...new Map([...(Array.isArray(window.__escoltaUploadedQuestions)?window.__escoltaUploadedQuestions:ESC),...(Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[])].filter(validCategoryQuestion).map(q=>[q.id,q])).values()];
   const escoltaCategoryCounts=Object.create(null);
   categoryPool.forEach(q=>{escoltaCategoryCounts[q.cat]=(escoltaCategoryCounts[q.cat]||0)+1;});
   window.__escoltaCategoryCounts=escoltaCategoryCounts;
