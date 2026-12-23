@@ -18,6 +18,33 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(21,94,104,.09),transparen
 .lph{background:var(--surface2)}.lph .im{background:var(--surface);border-radius:12px}.ltabw{box-shadow:0 3px 12px rgba(20,48,62,.05)}.ltab th{background:#155e68}
 #bk,#fb{background:#124b59;border-color:#124b59}#bk:hover,#fb:hover{background:#176b73;border-color:#d39a38}
 button:focus-visible,input:focus-visible{outline-color:var(--brass)}
+
+/* Legibilidad reforzada: fondos neutros y texto de alto contraste */
+:root:root{--bg:#f2f5f8;--surface:#ffffff;--surface2:#e9eff4;--ink:#172532;--muted:#526574;--line:#c8d3dc;--navy:#155e68;--brass:#a66b12;--brass-ink:#744607;--brass-bg:#fff0cf;--plate:#f8fafc;--slot:#155e68;--slot-fill:#237d88;--slot-rev:#647887;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme="light"]){--bg:#101820;--surface:#1b2832;--surface2:#263641;--ink:#f2f6f8;--muted:#c0cdd5;--line:#40515c;--navy:#8ed6dc;--brass:#f0c36d;--brass-ink:#ffdc98;--brass-bg:#44351d;--plate:#17242d;--slot:#8ed6dc;--slot-fill:#3a9aa3;--slot-rev:#9aabb5;color-scheme:dark}}
+:root:root[data-theme="dark"]{--bg:#101820;--surface:#1b2832;--surface2:#263641;--ink:#f2f6f8;--muted:#c0cdd5;--line:#40515c;--navy:#8ed6dc;--brass:#f0c36d;--brass-ink:#ffdc98;--brass-bg:#44351d;--plate:#17242d;--slot:#8ed6dc;--slot-fill:#3a9aa3;--slot-rev:#9aabb5;color-scheme:dark}
+body,body *{text-shadow:none}
+body{color:var(--ink)!important;background:var(--bg)!important}
+h1,h2,h3,h4,b,strong,label,.ttl,.ttl h2,.eyebrow,.qd,.qs,.hint,.hintf,.ft,.texp,.tref,.tag{color:var(--ink)}
+p,small,.muted,.ttl p,.qs,.hint,.hintf{color:var(--muted)}
+.qcard{background:var(--surface2)!important;border:2px solid var(--navy)!important;border-radius:14px!important;padding:18px!important;color:var(--ink)!important}
+.qd{font-size:clamp(18px,4vw,22px)!important;line-height:1.55!important;font-weight:700!important;color:var(--ink)!important}
+.qs{font-size:15px!important;line-height:1.5!important}
+.opts{gap:12px!important}
+.opt2{background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:15px 16px!important;font-size:17px!important;line-height:1.45!important;font-weight:600!important;min-height:54px}
+.opt2:hover:not(:disabled){background:var(--brass-bg)!important;border-color:var(--brass)!important;color:var(--ink)!important}
+.opt2.ok{background:var(--ok-bg)!important;color:var(--ink)!important;border-color:var(--ok)!important}
+.opt2.bad{background:var(--bad-bg)!important;color:var(--ink)!important;border-color:var(--bad)!important}
+.msg,.qres,.qfail,.panel,.def,.actions,.texp,.tref{color:var(--ink)}
+input,select,textarea{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+button{color:inherit}
+.topbar{gap:14px!important;margin-bottom:18px!important}
+#bk{background:#155e68!important;color:#fff!important;border:2px solid #155e68!important;border-radius:12px!important;min-height:48px!important;padding:11px 17px!important;font-size:16px!important;box-shadow:0 3px 9px rgba(10,55,65,.2)!important;flex:0 0 auto}
+#bk:active{transform:scale(.98)}
+/* Evita que el botón flotante de volver tape las respuestas o el botón siguiente */
+#fb{display:none!important}
+@media(max-width:520px){.qcard{padding:15px!important}.opt2{font-size:16px!important;padding:14px!important}.topbar{align-items:flex-start!important}#bk{min-height:46px!important}}
+
 /* Navegación inferior: pegada al borde físico de la pantalla */
 html,body{min-height:100%;background:var(--bg)}
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
