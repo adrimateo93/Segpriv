@@ -1394,7 +1394,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.15';
+  const RELEASE_VERSION='2026.12.23.16';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1582,7 +1582,7 @@ function loadAtlasVisual(){
   if(!w||!d||w.__atlasVisualLoading||typeof w.installAtlasVisual==='function')return;
   w.__atlasVisualLoading=true;
   const script=d.createElement('script');
-  script.src='atlas-visual.js?v=3';
+  script.src='atlas-visual.js?v=4';
   script.onload=()=>{w.__atlasVisualLoading=false;if(typeof w.installAtlasVisual==='function')w.installAtlasVisual(frame);};
   script.onerror=()=>{w.__atlasVisualLoading=false;console.error('[Mi Aula] No se pudo cargar Atlas visual');};
   d.body.appendChild(script);
