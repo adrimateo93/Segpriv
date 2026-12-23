@@ -1055,6 +1055,19 @@ function installVersionUpdates(){
   addMenu();show();
  }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
 }
+function renameWeaponsSection(){
+ try{
+  const d=frame.contentDocument,bar=d&&d.getElementById('bar');
+  if(!bar)return;
+  const link=bar.querySelector('a[href="#laminas"]');
+  if(link){
+   const span=link.querySelector('span');
+   link.textContent='Armamento';
+   if(span)link.prepend(span);
+   link.setAttribute('aria-label','Armamento');
+  }
+ }catch(e){console.error('[Mi Aula] Error actualizando el nombre de Armamento',e)}
+}
 function observeBranding(){
  ensureBranding();
  const d=frame.contentDocument,app=d&&d.getElementById("app");
@@ -1064,7 +1077,7 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();});
+frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();renameWeaponsSection();});
 if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();installVersionUpdates();}
 })();
 </script>
