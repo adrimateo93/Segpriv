@@ -1083,6 +1083,11 @@ function renameWeaponsSection(){
    const applyLabel=()=>{
     const link=bar.querySelector('a[href="#laminas"]');
     if(!link)return;
+    if(link.textContent.trim().endsWith('Armamento')){
+     link.setAttribute('aria-label','Armamento');
+     link.setAttribute('title','Armamento');
+     return;
+    }
     const icon=link.querySelector('span');
     link.textContent='';
     if(icon)link.appendChild(icon);
