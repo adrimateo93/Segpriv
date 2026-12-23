@@ -973,7 +973,7 @@ function enhanceEscolta(){
 }
 
 
-async function applySecurityBackground(){
+async async function applySecurityBackground(){
  try{
   const d=frame.contentDocument;if(!d||!d.body)return;
   const [light,dark]=await Promise.all([
