@@ -30,5 +30,5 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
 
 @media(max-width:520px){body{padding-top:12px}.hero{border-radius:0 0 16px 16px;margin-left:-16px;margin-right:-16px;padding:20px 18px}.group{padding:14px;border-radius:13px}.card{border-radius:11px}}
 `;
-document.getElementById('app').addEventListener('load',function(){try{const d=this.contentDocument;if(!d)return;let s=d.getElementById('segpriv-polish');if(!s){s=d.createElement('style');s.id='segpriv-polish';d.head.appendChild(s)}s.textContent=polish}catch(e){}});
+document.getElementById('app').addEventListener('load',function(){try{const d=this.contentDocument;if(!d)return;let s=d.getElementById('segpriv-polish');if(!s){s=d.createElement('style');s.id='segpriv-polish';d.body.appendChild(s)}s.textContent=polish}catch(e){}});
 </script></body></html>
