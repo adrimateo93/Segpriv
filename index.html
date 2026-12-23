@@ -980,49 +980,59 @@ function enhanceEscolta(){
 
 
 async function applySecurityBackground(){
- try{
-  const d=frame.contentDocument;if(!d||!d.body)return;
-  const [light,dark]=await Promise.all([
-   fetch(new URL('fondo-claro.webp.b64?v=3',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo claro: HTTP '+r.status);return r.text()}),
-   fetch(new URL('fondo-oscuro.webp.b64?v=3',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Fondo oscuro: HTTP '+r.status);return r.text()})
+  const d=frame.contentDocument;
+  if(!d||!d.body)return;
+  const base=new URL('./',window.location.href);
+  const loadAsset=async(name)=>{
+   const url=new URL(name+'?v=4&refresh='+encodeURIComponent(refreshToken),base);
+   const response=await fetch(url.href,{cache:'no-store',credentials:'same-origin'});
+   if(!response.ok)throw Error(name+': HTTP '+response.status);
+   const value=(await response.text()).trim();
+   if(!value||!/^[A-Za-z0-9+/=]+$/.test(value))throw Error(name+': contenido Base64 no válido');
+   return 'url("data:image/webp;base64,'+value+'")';
+  };
+  const results=await Promise.allSettled([
+   loadAsset('fondo-claro.webp.b64'),
+   loadAsset('fondo-oscuro.webp.b64')
   ]);
-  const clean=x=>x.trim();
-  const lightData='url("data:image/webp;base64,'+clean(light)+'")';
-  const darkData='url("data:image/webp;base64,'+clean(dark)+'")';
+  const light=results[0].status==='fulfilled'?results[0].value:null;
+  const dark=results[1].status==='fulfilled'?results[1].value:null;
+  results.forEach((result,index)=>{if(result.status==='rejected')console.error('[Mi Aula] No se pudo cargar el fondo '+(index===0?'claro':'oscuro'),result.reason)});
+  if(!light&&!dark)return;
   const style=d.getElementById('segpriv-security-background')||d.createElement('style');
   style.id='segpriv-security-background';
   style.textContent=`
-   html{min-height:100%;background:var(--bg)!important}
-   body{
-    min-height:100vh!important;
+   html,body{
+    min-height:100%!important;
     background-color:var(--bg)!important;
     background-image:var(--segpriv-security-bg)!important;
     background-position:center top!important;
     background-size:cover!important;
     background-repeat:no-repeat!important;
-    background-attachment:fixed!important;
+    background-attachment:scroll!important;
    }
-   #app{background:transparent!important}
+   body{min-height:100vh!important}
+   #app,.wrap{background-color:transparent!important;background-image:none!important}
   `;
-  if(!style.isConnected)d.head.appendChild(style);
+  /* Se inserta al final del body para prevalecer sobre la hoja #skin original. */
+  style.remove();
+  d.body.appendChild(style);
   const media=window.matchMedia('(prefers-color-scheme: dark)');
   const update=()=>{
    const explicit=d.documentElement.getAttribute('data-theme');
    const isDark=explicit==='dark'||(explicit!=='light'&&media.matches);
-   d.documentElement.style.setProperty('--segpriv-security-bg',isDark?darkData:lightData);
+   const chosen=isDark?(dark||light):(light||dark);
+   if(chosen)d.documentElement.style.setProperty('--segpriv-security-bg',chosen);
   };
   update();
   if(!d.documentElement.dataset.segprivBgObserver){
    const observer=new MutationObserver(update);
    observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-   observer.observe(d.body,{attributes:true,attributeFilter:['class']});
    media.addEventListener?.('change',update);
    d.documentElement.dataset.segprivBgObserver='1';
   }
-  console.info('[Mi Aula] Fondos de pantalla de seguridad cargados');
- }catch(e){console.error('[Mi Aula] Error cargando los fondos de pantalla',e)}
+  console.info('[Mi Aula] Fondos de pantalla disponibles:',{claro:!!light,oscuro:!!dark});
 }
-
 function installVersionUpdates(){
  try{
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
@@ -1040,7 +1050,7 @@ function installVersionUpdates(){
     <div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades de versión</h2><p>Correcciones y mejoras incorporadas a la aplicación.</p></div></div>
     <section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de cambios</b><p>Resumen de las mejoras incorporadas a la aplicación.</p></div></section>
     <div class="nv-list">
-     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora visual</span><time>23 dic 2026</time></div><h3>Fondos adaptados a cada tema</h3><ul><li>Preparación de un fondo de seguridad para el tema claro.</li><li>Preparación de un fondo coordinado para el tema oscuro.</li><li>Ajustes para alternar entre ambos fondos automáticamente.</li></ul></article>
+     <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora visual</span><time>23 dic 2026</time></div><h3>Fondos adaptados a cada tema</h3><ul><li>Fondo de seguridad aplicado al tema claro.</li><li>Fondo coordinado aplicado al tema oscuro.</li><li>Cambio automático según el tema seleccionado.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Simulacros de escolta</h3><ul><li>Mejorado el contraste de los números de navegación en el tema oscuro.</li><li>Ajustada la visibilidad de los controles de preguntas.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Cabecera e identidad visual</h3><ul><li>Restauración de elementos de marca y presentación.</li><li>Correcciones para conservar visible el botón de actualizar.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora funcional</span><time>23 dic 2026</time></div><h3>Mis fallos</h3><ul><li>Organización de los errores por test o apartado.</li><li>Acceso más claro a las preguntas falladas.</li></ul></article>
@@ -1067,17 +1077,25 @@ function installVersionUpdates(){
  }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
 }
 function renameWeaponsSection(){
- try{
-  const d=frame.contentDocument,bar=d&&d.getElementById('bar');
-  if(!bar)return;
-  const link=bar.querySelector('a[href="#laminas"]');
-  if(link){
-   const span=link.querySelector('span');
-   link.textContent='Armamento';
-   if(span)link.prepend(span);
-   link.setAttribute('aria-label','Armamento');
-  }
- }catch(e){console.error('[Mi Aula] Error actualizando el nombre de Armamento',e)}
+  try{
+   const d=frame.contentDocument,bar=d&&d.getElementById('bar');
+   if(!bar)return;
+   const applyLabel=()=>{
+    const link=bar.querySelector('a[href="#laminas"]');
+    if(!link)return;
+    const icon=link.querySelector('span');
+    link.textContent='';
+    if(icon)link.appendChild(icon);
+    link.appendChild(d.createTextNode('Armamento'));
+    link.setAttribute('aria-label','Armamento');
+    link.setAttribute('title','Armamento');
+   };
+   applyLabel();
+   if(!bar.dataset.armamentoLabelObserver){
+    new MutationObserver(applyLabel).observe(bar,{childList:true,subtree:true,characterData:true});
+    bar.dataset.armamentoLabelObserver='1';
+   }
+  }catch(e){console.error('[Mi Aula] Error actualizando la categoría Armamento',e)}
 }
 function observeBranding(){
  ensureBranding();
