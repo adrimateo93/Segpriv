@@ -319,6 +319,25 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
  #bar a span{width:22px!important;height:22px!important}
 }
 
+/* Corrección prioritaria de la barra inferior: elimina el hueco extra */
+@media(max-width:600px){
+ body:not(:has(.qcard.big)){padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+ #bar{
+  box-sizing:border-box!important;
+  height:calc(58px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(58px + env(safe-area-inset-bottom,0px))!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+  margin:0!important;
+ }
+ #bar a{box-sizing:border-box!important;height:58px!important;min-height:58px!important}
+}
+@media(min-width:601px){
+ body{padding-bottom:58px!important}
+ #bar{box-sizing:border-box!important;height:58px!important;min-height:58px!important;padding:0!important}
+ #bar a{box-sizing:border-box!important;height:58px!important;min-height:58px!important}
+}
+
+
 `;
 function apply(){
  try{
