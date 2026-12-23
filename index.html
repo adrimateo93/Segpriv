@@ -1249,7 +1249,8 @@ function loadEscoltaEnhancements(){
       if(!result.esc&&!Array.isArray(result.blocks)){result.__genericExamNoBlocks=true;result.blocks=[result.items.length+1,0];}
      }else if(mode==='instant'){
       result.exam=0;
-      if(result.__genericExamNoBlocks){delete result.blocks;delete result.__genericExamNoBlocks;}
+      if(result.blocks)delete result.blocks;
+      if(result.__genericExamNoBlocks)delete result.__genericExamNoBlocks;
      }
      return result;
     };
