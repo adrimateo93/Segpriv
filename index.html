@@ -135,6 +135,43 @@ button,.btn,.back,.seg button,.big-btn,.tbtn,.chip,.opt2,.solmenu button{color:v
 .brandmark{width:88px!important;height:88px!important;object-fit:contain!important;flex:0 0 88px!important;border-radius:14px!important;background:#fff!important;padding:4px!important;box-shadow:0 3px 12px rgba(8,30,50,.18)!important}
 @media(max-width:600px){.brandmark{width:68px!important;height:68px!important;flex-basis:68px!important}}
 
+
+/* Navegación móvil de test: usar los ID reales de cada modalidad */
+@media(max-width:600px){
+ body:has(.qcard.big){padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
+ body:has(.qcard.big) .qcard.big{padding-bottom:112px!important}
+ body:has(.qcard.big) #bk,
+ body:has(.qcard.big) #tn,
+ body:has(.qcard.big) #qnx,
+ body:has(.qcard.big) #xs{
+  position:fixed!important;z-index:10001!important;
+  bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:50px!important;width:auto!important;max-width:43vw!important;
+  padding:11px 15px!important;border-radius:14px!important;
+  font-size:15px!important;font-weight:800!important;
+  box-shadow:0 5px 16px rgba(8,24,36,.30)!important;
+  white-space:normal!important;line-height:1.2!important
+ }
+ body:has(.qcard.big) #bk{
+  left:12px!important;right:auto!important;
+  background:#405f75!important;color:#fff!important;border:2px solid #7892a4!important
+ }
+ body:has(.qcard.big) #tn,
+ body:has(.qcard.big) #qnx,
+ body:has(.qcard.big) #xs{
+  right:12px!important;left:auto!important;
+  background:#46677f!important;color:#fff!important;border:2px solid #7892a4!important
+ }
+ body:has(.qcard.big) #tn:disabled,
+ body:has(.qcard.big) #qnx:disabled,
+ body:has(.qcard.big) #xs:disabled{opacity:.55!important}
+ body:has(.qcard.big) #bk:focus-visible,
+ body:has(.qcard.big) #tn:focus-visible,
+ body:has(.qcard.big) #qnx:focus-visible,
+ body:has(.qcard.big) #xs:focus-visible{outline:3px solid #d4b47e!important;outline-offset:3px!important}
+}
+
 `;
 function apply(){
  try{
