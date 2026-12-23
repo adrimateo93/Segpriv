@@ -1394,7 +1394,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.16';
+  const RELEASE_VERSION='2026.12.23.17';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1441,7 +1441,7 @@ function installVersionUpdates(){
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora funcional</span><time>23 dic 2026</time></div><h3>Mis fallos</h3><ul><li>Organización de los errores por test o apartado.</li><li>Acceso más claro a las preguntas falladas.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección</span><time>23 dic 2026</time></div><h3>Cabecera principal</h3><ul><li>Eliminado el segundo bloque que repetía «Mi Aula de Seguridad».</li><li>El nombre y subtítulo quedan únicamente en la cabecera superior, junto al logotipo.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Estabilidad</span><time>23 dic 2026</time></div><h3>Funcionamiento general</h3><ul><li>Aislamiento de mejoras opcionales para reducir conflictos con el resto de la aplicación.</li><li>Ajustes de navegación y observadores de interfaz.</li></ul></article>
-    </div><article class="nv-card"><div class="nv-meta"><span class="nv-type">Nuevo apartado</span><time>23 dic 2026</time></div><h3>Atlas visual</h3><ul><li>Infografías y esquemas de protección y seguridad en el armamento.</li><li>Sistemas de seguridad, CCTV y control de accesos.</li><li>Comparativas y mapas conceptuales de legislación y artículos.</li><li>Casos prácticos con preguntas y explicación de las respuestas.</li><li>Filtros por materia y buscador.</li></ul></article><p class="nv-foot">El historial se actualizará con las próximas versiones.</p>
+    </div><p class="nv-foot">El historial se actualizará con las próximas versiones.</p>
     <style>
     .nv-intro{display:flex;align-items:center;gap:14px;padding:16px;margin:12px 0 18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
     .nv-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--navy);color:var(--bg);font-size:25px;font-weight:800}
@@ -1576,18 +1576,7 @@ function renameWeaponsSection(){
    }
   }catch(e){console.error('[Mi Aula] Error actualizando la categoría Armamento',e)}
 }
-function loadAtlasVisual(){
- try{
-  const w=frame.contentWindow,d=frame.contentDocument;
-  if(!w||!d||w.__atlasVisualLoading||typeof w.installAtlasVisual==='function')return;
-  w.__atlasVisualLoading=true;
-  const script=d.createElement('script');
-  script.src='atlas-visual.js?v=4';
-  script.onload=()=>{w.__atlasVisualLoading=false;if(typeof w.installAtlasVisual==='function')w.installAtlasVisual(frame);};
-  script.onerror=()=>{w.__atlasVisualLoading=false;console.error('[Mi Aula] No se pudo cargar Atlas visual');};
-  d.body.appendChild(script);
- }catch(e){console.error('[Mi Aula] Error cargando Atlas visual',e)}
-}
+
 function observeBranding(){
  ensureBranding();
  const d=frame.contentDocument,app=d&&d.getElementById("app");
@@ -1597,7 +1586,7 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();loadAtlasVisual();renameWeaponsSection();});
+frame.addEventListener('load',function(){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();renameWeaponsSection();});
 if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();loadAtlasVisual();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
