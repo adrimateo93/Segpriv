@@ -1187,7 +1187,7 @@ function loadEscoltaEnhancements(){
   if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
   w.__escoltaEnhancementsLoading=true;
   const script=d.createElement('script');
-  script.src=new URL('escolta-enhancements.js?v=32',document.baseURI).href;
+  script.src=new URL('escolta-enhancements.js?v=33',document.baseURI).href;
   script.onload=()=>{
    w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
    const app=d.getElementById('app');
@@ -1414,7 +1414,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.23.30';
+  const RELEASE_VERSION='2026.12.23.31';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1628,8 +1628,8 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();installRemovePdfSection();renameWeaponsSection();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();installRemovePdfSection();renameWeaponsSection();}
+frame.addEventListener('load',function(){const d=frame.contentDocument;if(!d||!d.getElementById('app'))return;apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();installRemovePdfSection();renameWeaponsSection();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'&&frame.contentDocument.getElementById('app')){apply();installEscoltaRuntimeGuard();/* Banco gestionado por el módulo único escolta-enhancements.js. */loadEscoltaEnhancements();observeBranding();applySecurityBackground();installVersionUpdates();installHomeVisualUpgrade();installRemovePdfSection();renameWeaponsSection();}
 
 /* Actualización automática para Safari y el modo instalado en pantalla de inicio. */
 if('serviceWorker' in navigator){
