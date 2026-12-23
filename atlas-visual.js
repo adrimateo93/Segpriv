@@ -7,47 +7,47 @@ function boot(frame){
   if(!d||!w||!app||w.__segprivAtlasBooted)return;
   w.__segprivAtlasBooted=true;
   const css=d.createElement('style');css.id='segpriv-atlas-css';
-  css.textContent=\`
-   #\${ROOT}{position:fixed;inset:0;z-index:2147481000;overflow:auto;overscroll-behavior:contain;background:var(--bg,#e8edf2);color:var(--ink,#233746);font-family:inherit;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(22px + env(safe-area-inset-bottom,0px))}
-   #\${ROOT} *{box-sizing:border-box}#\${ROOT} .shell{width:min(100%,960px);margin:auto}
-   #\${ROOT} .top{display:flex;align-items:center;gap:12px;margin:0 0 15px}
-   #\${ROOT} .back{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:22px}
-   #\${ROOT} .kicker{font-size:10px;letter-spacing:.15em;font-weight:850;color:var(--brass-ink);margin:0 0 4px}
-   #\${ROOT} h1{font-size:clamp(25px,6vw,35px);line-height:1.08;letter-spacing:-.035em;margin:0;color:var(--ink)}
-   #\${ROOT} .lead{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 17px}
-   #\${ROOT} .search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;margin:0 0 12px}
-   #\${ROOT} .filters{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:thin}
-   #\${ROOT} .filter{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:9px 13px;font-size:12px;font-weight:800}
-   #\${ROOT} .filter[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-   #\${ROOT} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-   #\${ROOT} .card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 5px 16px rgba(10,30,45,.07)}
-   #\${ROOT} .card[hidden]{display:none}
-   #\${ROOT} .art{display:grid;place-items:center;min-height:155px;padding:12px;background:linear-gradient(145deg,var(--surface2),var(--surface))}
-   #\${ROOT} .art svg{display:block;width:100%;height:auto;max-height:175px}
-   #\${ROOT} .copy{padding:14px}
-   #\${ROOT} .tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:850;color:var(--brass-ink);background:var(--brass-bg);padding:5px 7px;border-radius:6px;margin-bottom:8px}
-   #\${ROOT} h2{font-size:17px;line-height:1.2;margin:0 0 7px;color:var(--ink)}
-   #\${ROOT} .copy p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
-   #\${ROOT} .open{width:100%;margin-top:11px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-weight:800}
-   #\${ROOT} .note{margin:16px 0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:12px;background:var(--surface);font-size:12px;line-height:1.5;color:var(--muted)}
-   #\${ROOT} .note b{color:var(--ink)}
-   #\${ROOT} .detail{position:fixed;inset:0;z-index:2;background:rgba(4,12,20,.78);display:grid;place-items:end center;padding:12px}
-   #\${ROOT} .detail[hidden]{display:none}
-   #\${ROOT} .panel{width:min(100%,760px);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:18px}
-   #\${ROOT} .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-   #\${ROOT} .close{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-size:22px}
-   #\${ROOT} .panel-art{padding:12px;margin:12px 0;background:var(--surface2);border-radius:14px}
-   #\${ROOT} .panel-art svg{width:100%;height:auto;max-height:240px;display:block}
-   #\${ROOT} .panel p,#\${ROOT} .panel li{font-size:14px;line-height:1.55;color:var(--muted)}
-   #\${ROOT} .panel h3{font-size:15px;margin:16px 0 7px;color:var(--ink)}
-   #\${ROOT} .quiz{padding:14px;margin-top:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
-   #\${ROOT} .quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:650}
-   #\${ROOT} .quiz button:disabled{opacity:1}
-   #\${ROOT} .feedback{font-size:13px;font-weight:750;margin-top:9px;color:var(--ink)}
-   #\${ROOT} .source{font-size:11px!important;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
-   @media(max-width:540px){#\${ROOT} .grid{grid-template-columns:1fr}#\${ROOT} .card{display:grid;grid-template-columns:108px minmax(0,1fr)}#\${ROOT} .art{min-height:100%;padding:8px}#\${ROOT} .art svg{max-height:125px}#\${ROOT} .copy{padding:12px}#\${ROOT} .panel{max-height:91dvh}}
-   @media(prefers-reduced-motion:reduce){#\${ROOT} *{transition:none!important}}
-  \`;
+  css.textContent=`
+   #${ROOT}{position:fixed;inset:0;z-index:2147481000;overflow:auto;overscroll-behavior:contain;background:var(--bg,#e8edf2);color:var(--ink,#233746);font-family:inherit;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(22px + env(safe-area-inset-bottom,0px))}
+   #${ROOT} *{box-sizing:border-box}#${ROOT} .shell{width:min(100%,960px);margin:auto}
+   #${ROOT} .top{display:flex;align-items:center;gap:12px;margin:0 0 15px}
+   #${ROOT} .back{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:22px}
+   #${ROOT} .kicker{font-size:10px;letter-spacing:.15em;font-weight:850;color:var(--brass-ink);margin:0 0 4px}
+   #${ROOT} h1{font-size:clamp(25px,6vw,35px);line-height:1.08;letter-spacing:-.035em;margin:0;color:var(--ink)}
+   #${ROOT} .lead{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 17px}
+   #${ROOT} .search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;margin:0 0 12px}
+   #${ROOT} .filters{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:thin}
+   #${ROOT} .filter{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:9px 13px;font-size:12px;font-weight:800}
+   #${ROOT} .filter[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+   #${ROOT} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+   #${ROOT} .card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 5px 16px rgba(10,30,45,.07)}
+   #${ROOT} .card[hidden]{display:none}
+   #${ROOT} .art{display:grid;place-items:center;min-height:155px;padding:12px;background:linear-gradient(145deg,var(--surface2),var(--surface))}
+   #${ROOT} .art svg{display:block;width:100%;height:auto;max-height:175px}
+   #${ROOT} .copy{padding:14px}
+   #${ROOT} .tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:850;color:var(--brass-ink);background:var(--brass-bg);padding:5px 7px;border-radius:6px;margin-bottom:8px}
+   #${ROOT} h2{font-size:17px;line-height:1.2;margin:0 0 7px;color:var(--ink)}
+   #${ROOT} .copy p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+   #${ROOT} .open{width:100%;margin-top:11px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-weight:800}
+   #${ROOT} .note{margin:16px 0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:12px;background:var(--surface);font-size:12px;line-height:1.5;color:var(--muted)}
+   #${ROOT} .note b{color:var(--ink)}
+   #${ROOT} .detail{position:fixed;inset:0;z-index:2;background:rgba(4,12,20,.78);display:grid;place-items:end center;padding:12px}
+   #${ROOT} .detail[hidden]{display:none}
+   #${ROOT} .panel{width:min(100%,760px);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:18px}
+   #${ROOT} .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+   #${ROOT} .close{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-size:22px}
+   #${ROOT} .panel-art{padding:12px;margin:12px 0;background:var(--surface2);border-radius:14px}
+   #${ROOT} .panel-art svg{width:100%;height:auto;max-height:240px;display:block}
+   #${ROOT} .panel p,#${ROOT} .panel li{font-size:14px;line-height:1.55;color:var(--muted)}
+   #${ROOT} .panel h3{font-size:15px;margin:16px 0 7px;color:var(--ink)}
+   #${ROOT} .quiz{padding:14px;margin-top:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+   #${ROOT} .quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:650}
+   #${ROOT} .quiz button:disabled{opacity:1}
+   #${ROOT} .feedback{font-size:13px;font-weight:750;margin-top:9px;color:var(--ink)}
+   #${ROOT} .source{font-size:11px!important;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+   @media(max-width:540px){#${ROOT} .grid{grid-template-columns:1fr}#${ROOT} .card{display:grid;grid-template-columns:108px minmax(0,1fr)}#${ROOT} .art{min-height:100%;padding:8px}#${ROOT} .art svg{max-height:125px}#${ROOT} .copy{padding:12px}#${ROOT} .panel{max-height:91dvh}}
+   @media(prefers-reduced-motion:reduce){#${ROOT} *{transition:none!important}}
+  `;
   d.head.appendChild(css);
   const items=[
    {id:'layers',cat:'Protección',tag:'Esquema',title:'Protección por capas',desc:'Representación conceptual de zonas, perímetro y núcleo protegido.',body:'La protección se planifica por capas: entorno, perímetro, zona controlada y área protegida. Cada capa debe tener una finalidad, responsables y procedimientos de comunicación.',points:['Definir el bien o persona que se protege.','Identificar límites, accesos y zonas sensibles.','Coordinar detección, comunicación y respuesta.','Revisar el plan ante cambios del entorno.'],src:'Material didáctico conceptual. La configuración real depende del análisis de riesgos y del plan autorizado.',q:'¿Qué principio representa mejor la protección por capas?',opts:['Confiar toda la seguridad a un único control','Distribuir medidas complementarias en distintas zonas','Eliminar todos los accesos'],correct:1,why:'Las capas son medidas complementarias; ninguna sustituye por sí sola al conjunto.'},
