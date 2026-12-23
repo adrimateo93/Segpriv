@@ -31,13 +31,14 @@
       renderExam:{configurable:true,get:()=>renderExam,set:value=>{renderExam=value}},
       catName:{configurable:true,get:()=>catName},
       weakList:{configurable:true,get:()=>weakList},
-      esc:{configurable:true,get:()=>esc}
+      esc:{configurable:true,get:()=>esc},
+      route:{configurable:true,get:()=>route}
     });
     window.__segprivEscoltaBridgeReady=true;
 
     `;
     html=html.replace(marker,bridge+marker);
-    html=html.replace('</body>','<script>parent.document.getElementById(\"app\").dispatchEvent(new parent.Event(\"load\"));<\/script></body>');
+    html=html.replace('</body>','<script>parent.document.getElementById(\"app\").dispatchEvent(new parent.Event(\"load\"));setTimeout(function(){try{if(!location.hash&&typeof window.route===\"function\")window.route();}catch(e){console.error(\"[Mi Aula] No se pudo completar el inicio\",e)}},0);<\/script></body>');
     document.open();
     document.write(html);
     document.close();
