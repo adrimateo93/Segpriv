@@ -299,7 +299,80 @@ function apply(){
   }
  }catch(e){}
 }
-frame.addEventListener('load',apply);
+
+function enhanceEscolta(){
+ try{
+  const w=frame.contentWindow,d=frame.contentDocument;
+  if(!w||!d||!d.body||w.__segprivEscoltaPatch)return;
+  w.__segprivEscoltaPatch=true;
+  const extras=[
+   {id:'esc-2026-01',cat:'esc_leg',q:'Según las bases de la convocatoria de 2026, ¿qué edad mínima general se exige para aspirar a la habilitación de escolta privado?',opts:['Ser mayor de edad','Tener al menos 21 años','Tener al menos 25 años'],ref:'BOE-A-2026-813, base 1.2.a',ex:'La convocatoria exige ser mayor de edad; no establece 21 ni 25 años como edad mínima general.'},
+   {id:'esc-2026-02',cat:'esc_leg',q:'¿Qué titulación mínima se exige en la convocatoria de 2026 para aspirar a escolta privado?',opts:['Graduado en ESO, Técnico, equivalentes a efectos profesionales o superiores','Bachillerato o título universitario','Únicamente un título universitario'],ref:'BOE-A-2026-813, base 1.2.c',ex:'La base 1.2.c recoge Graduado en ESO, Técnico, equivalentes a efectos profesionales o superiores.'},
+   {id:'esc-2026-03',cat:'esc_leg',q:'¿Qué estatura mínima exige la convocatoria de 2026 para los hombres aspirantes a escolta privado?',opts:['1,70 metros','1,75 metros','1,65 metros'],ref:'BOE-A-2026-813, base 1.3',ex:'La base 1.3 fija 1,70 m para hombres y 1,65 m para mujeres.'},
+   {id:'esc-2026-04',cat:'esc_leg',q:'¿Qué estatura mínima exige la convocatoria de 2026 para las mujeres aspirantes a escolta privado?',opts:['1,65 metros','1,60 metros','1,70 metros'],ref:'BOE-A-2026-813, base 1.3',ex:'La base 1.3 fija 1,65 m para mujeres y 1,70 m para hombres.'},
+   {id:'esc-2026-05',cat:'esc_leg',q:'En la convocatoria de 2026, ¿cuál es el formato del primer cuestionario para quien no está exento?',opts:['100 preguntas en 50 minutos','50 preguntas en 25 minutos','25 preguntas en 15 minutos'],ref:'BOE-A-2026-813, base 5.1.3.b',ex:'El primer cuestionario consta de 100 preguntas y 50 minutos; el segundo, específico de escolta, tiene 25 preguntas y 15 minutos.'},
+   {id:'esc-2026-06',cat:'esc_leg',q:'¿Qué puntuación mínima debe obtenerse en el cuestionario específico de escolta para aprobar?',opts:['5 puntos sobre 10','6 puntos sobre 10','7 puntos sobre 10'],ref:'BOE-A-2026-813, base 5.1.3.b',ex:'Cada cuestionario es eliminatorio y exige un mínimo de 5 puntos sobre 10.'},
+   {id:'esc-2026-07',cat:'esc_leg',q:'En un cuestionario con tres alternativas y una respuesta correcta, ¿cuánto resta cada respuesta errónea según la fórmula oficial?',opts:['La mitad del valor de un acierto','Un tercio del valor de un acierto','El mismo valor que un acierto'],ref:'BOE-A-2026-813, base 5.1.3.b',ex:'La fórmula resta E/(n−1); con tres alternativas, cada error resta medio acierto.'},
+   {id:'esc-2026-08',cat:'esc_leg',q:'¿Quién queda exento de la prueba física y del primer cuestionario para escolta privado según la convocatoria de 2026?',opts:['Quien ya tenga la habilitación de vigilante de seguridad','Quien tenga una licencia de armas tipo C','Quien haya trabajado dos años en seguridad'],ref:'BOE-A-2026-813, base 5.1.3',ex:'La convocatoria exime de la prueba física y del primer cuestionario a quienes ya sean vigilantes de seguridad; deben realizar el cuestionario específico.'},
+   {id:'esc-2026-09',cat:'esc_leg',q:'¿Cómo deben vestir los escoltas privados durante el servicio, según la Orden INT/318/2011?',opts:['De paisano','Con uniforme reglamentario visible','Con uniforme similar al de las Fuerzas y Cuerpos de Seguridad'],ref:'Orden INT/318/2011, art. 27.1',ex:'El artículo 27.1 establece que los escoltas privados vestirán de paisano.'},
+   {id:'esc-2026-10',cat:'esc_leg',q:'¿Puede la identificación profesional del escolta privado acompañarse de distintivos semejantes a los policiales?',opts:['No, no puede llevar emblemas, placas o distintivos de apariencia similar','Sí, si la empresa los autoriza','Sí, siempre que sean de color discreto'],ref:'Orden INT/318/2011, art. 27.1',ex:'La TIP no puede acompañarse de emblemas, placas o distintivos con presentación semejante a la de las Fuerzas y Cuerpos de Seguridad.'},
+   {id:'esc-2026-11',cat:'esc_arm',q:'¿Cuántos disparos como mínimo debe efectuar un escolta privado en cada ejercicio obligatorio de tiro?',opts:['25 disparos','20 disparos','30 disparos'],ref:'Orden INT/318/2011, art. 27.4',ex:'El artículo 27.4 fija un mínimo de 25 disparos en cada ejercicio obligatorio, de periodicidad trimestral.'},
+   {id:'esc-2026-12',cat:'esc_arm',q:'¿Cuándo puede portar el escolta privado su arma reglamentaria conforme al artículo 90 del Reglamento de Seguridad Privada?',opts:['Durante el ejercicio de sus funciones','En todo momento, también fuera de servicio','Únicamente durante los ejercicios de tiro'],ref:'Real Decreto 2364/1994, art. 90.3',ex:'El artículo 90.3 limita el porte al ejercicio de las funciones y regula el depósito al finalizar el servicio.'},
+   {id:'esc-2026-13',cat:'esc_arm',q:'¿Qué debe hacerse con el arma del escolta al finalizar el servicio, como regla general?',opts:['Depositarla en el armero de la empresa o en el del lugar de trabajo o residencia de la persona protegida','Entregarla al protegido para su custodia','Guardarla en el vehículo particular del escolta'],ref:'Real Decreto 2364/1994, art. 90.3',ex:'Como regla general, el arma se deposita al finalizar el servicio en el armero de la empresa o en el del lugar de trabajo o residencia de la persona protegida.'}
+  ];
+  const clean=a=>(a||[]).filter(q=>!String(q.ref||'').includes('(sin clave)'));
+  const fix=q=>{if(q&&q.id==='esc-1-73'){q.q='¿Con qué periodicidad realizan los escoltas privados los ejercicios obligatorios de tiro?';q.opts=['Trimestralmente','Semestralmente','Anualmente'];q.ref='Orden INT/318/2011, art. 27.4';q.ex='Los escoltas privados deben efectuar un mínimo de 25 disparos en cada ejercicio obligatorio de tiro, de periodicidad trimestral.';}return q};
+  if(typeof w.defTest==='function'){
+   const originalDef=w.defTest;
+   w.defTest=function(id){
+    const t=originalDef.apply(this,arguments);
+    if(!t||!t.esc)return t;
+    t.items=clean(t.items).map(fix);
+    if(t.exam){
+     const pool=t.items.concat(extras),seen=new Set(),uniq=pool.filter(q=>!seen.has(q.id)&&seen.add(q.id));
+     for(let i=uniq.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[uniq[i],uniq[j]]=[uniq[j],uniq[i]]}
+     t.items=uniq.slice(0,25);
+    }else if(String(id).startsWith('e-c-')){
+     const cat=String(id).slice(4);
+     t.items=t.items.concat(extras.filter(q=>q.cat===cat)).filter((q,i,a)=>a.findIndex(z=>z.id===q.id)===i);
+    }
+    return t;
+   };
+  }
+  if(typeof w.renderExam==='function'){
+   const originalRender=w.renderExam;
+   w.renderExam=function(){
+    originalRender.apply(this,arguments);
+    d.querySelectorAll('.xn').forEach(x=>x.remove());
+    const eye=d.querySelector('.topbar .eyebrow');
+    if(eye){
+     const m=eye.textContent.match(/^(.*) · pregunta (\\d+) de (\\d+)$/i);
+     if(m){
+      eye.textContent=m[1];
+      const counter=d.createElement('span');counter.className='exam-counter';counter.textContent='Pregunta '+m[2]+' de '+m[3];
+      eye.insertAdjacentElement('afterend',counter);
+     }
+    }
+   };
+  }
+  const style=d.createElement('style');style.textContent='.exam-counter{display:block;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.02em;color:var(--muted);opacity:.82;margin-top:3px}.xn{display:none!important}';d.head.appendChild(style);
+  const app=d.getElementById('app');
+  if(app){
+   const add=()=>{
+    const sec=[...app.querySelectorAll('.tsec')].find(x=>(x.querySelector('h2')?.textContent||'').includes('Simulacro de examen'));
+    const grid=sec?.querySelector('.tgrid');if(!grid||grid.dataset.moreExams)return;
+    grid.dataset.moreExams='1';
+    ['Simulacro 2','Simulacro 3','Simulacro 4'].forEach(label=>{
+     const b=d.createElement('button');b.className='tbtn';b.innerHTML='<b>'+label+'</b><span>25 preguntas · 15 min</span>';
+     b.addEventListener('click',()=>w.startTest('e-x'));grid.appendChild(b);
+    });
+   };
+   new MutationObserver(add).observe(app,{childList:true,subtree:true});add();
+  }
+ }catch(e){}
+}
+
+frame.addEventListener('load',function(){apply();enhanceEscolta();});
 if(frame.contentDocument&&frame.contentDocument.readyState==='complete')apply();
 })();
 </script>
