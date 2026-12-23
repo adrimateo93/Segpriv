@@ -338,6 +338,30 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 }
 
 
+/* Cabecera: emblema de seguridad discreto y botón de actualización a la izquierda */
+.segpriv-tools-left{
+ display:flex!important;
+ justify-content:flex-start!important;
+ align-items:center!important;
+ width:100%!important;
+ text-align:left!important;
+}
+#segpriv-reload{order:-1!important;margin:0 auto 0 0!important}
+#segpriv-security-mark{
+ width:68px!important;height:76px!important;flex:0 0 68px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ color:var(--navy)!important;background:transparent!important;
+ border:0!important;border-radius:0!important;padding:0!important;
+ filter:drop-shadow(0 2px 3px rgba(20,40,55,.12))!important;
+}
+#segpriv-security-mark svg{display:block!important;width:100%!important;height:100%!important}
+.hero{position:relative!important}
+@media(max-width:600px){
+ #segpriv-security-mark{width:52px!important;height:60px!important;flex-basis:52px!important}
+ #segpriv-reload{margin-left:0!important}
+}
+
+
 `;
 function apply(){
  try{
@@ -352,6 +376,7 @@ function apply(){
    reload.addEventListener("click",()=>{reload.disabled=true;reload.querySelector("span").textContent="Cargando…";const base=new URL("segpriv-app.html",location.href);base.searchParams.set("actualizar",String(Date.now()));frame.src=base.href;});
    tools.insertBefore(reload,tools.firstChild);
   }
+  if(tools)tools.classList.add("segpriv-tools-left");
   d.title="Mi Aula de Seguridad";
   const heading=d.querySelector(".hero h1");
   if(heading){
@@ -366,8 +391,14 @@ function apply(){
   d.title="Mi Aula de Seguridad";
   frame.title="Mi Aula de Seguridad";
   const hero=d.querySelector(".hero");
-  if(hero&&!d.getElementById("segpriv-brandmark")){
-   const logo=d.createElement("img");logo.id="segpriv-brandmark";logo.className="brandmark";logo.src="segpriv-logo.png?v=1";logo.alt="Mi Aula de Seguridad";logo.decoding="async";hero.insertBefore(logo,hero.firstChild);
+  if(hero){
+   const oldMark=d.getElementById("segpriv-brandmark");
+   if(oldMark)oldMark.remove();
+   if(!d.getElementById("segpriv-security-mark")){
+    const mark=d.createElement("div");mark.id="segpriv-security-mark";mark.setAttribute("role","img");mark.setAttribute("aria-label","Emblema de seguridad");
+    mark.innerHTML='<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 57 12v19c0 17-10 29-25 37C17 60 7 48 7 31V12L32 3Z" fill="currentColor" opacity=".13"/><path d="M32 5 55 13v18c0 15-9 27-23 35C18 58 9 46 9 31V13L32 5Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M21 33l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 12v6M15 18l5 2M49 18l-5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".65"/></svg>';
+    hero.insertBefore(mark,hero.firstChild);
+   }
   }
  }catch(e){}
 }
