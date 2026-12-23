@@ -972,6 +972,29 @@ function enhanceEscolta(){
  }catch(e){console.error("[Mi Aula] Error al preparar mejoras de escolta",e)}
 }
 
+
+async function applySecurityBackground(){
+ try{
+  const d=frame.contentDocument;if(!d||!d.body)return;
+  const [light,dark]=await Promise.all([
+   fetch('fondo-claro.webp.b64?v=1').then(r=>{if(!r.ok)throw Error('light background');return r.text()}),
+   fetch('fondo-oscuro.webp.b64?v=1').then(r=>{if(!r.ok)throw Error('dark background');return r.text()})
+  ]);
+  const style=d.createElement('style');
+  style.id='segpriv-security-background';
+  style.textContent='html,body{background-color:var(--bg)!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;background-attachment:fixed!important}body{background-image:var(--segpriv-security-bg)!important}';
+  d.head.appendChild(style);
+  const media=window.matchMedia('(prefers-color-scheme: dark)');
+  const update=()=>{
+   const explicit=d.documentElement.getAttribute('data-theme');
+   const isDark=explicit==='dark'||(explicit!=='light'&&media.matches);
+   d.documentElement.style.setProperty('--segpriv-security-bg','url("data:image/webp;base64,'+(isDark?dark.trim():light.trim())+'")');
+  };
+  update();
+  new MutationObserver(update).observe(d.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  media.addEventListener?.('change',update);
+ }catch(e){console.error('[Mi Aula] No se pudo cargar el fondo de seguridad',e)}
+}
 function observeBranding(){
  ensureBranding();
  const d=frame.contentDocument,app=d&&d.getElementById("app");
@@ -981,8 +1004,8 @@ function observeBranding(){
   app.dataset.segprivBrandObserver="1";
  }
 }
-frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();});
-if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();}
+frame.addEventListener('load',function(){apply();enhanceEscolta();observeBranding();applySecurityBackground();});
+if(frame.contentDocument&&frame.contentDocument.readyState==='complete'){apply();enhanceEscolta();observeBranding();applySecurityBackground();}
 })();
 </script>
 </body>
