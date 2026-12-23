@@ -735,6 +735,41 @@ function apply(){
    nav.dataset.segprivActiveInit="1";
    sync();
   }
+  /* Lectura cómoda: tipografía, interlineado, contraste y áreas táctiles. Solo presentación. */
+  let reading=d.getElementById("segpriv-reading-comfort");
+  if(!reading){reading=d.createElement("style");reading.id="segpriv-reading-comfort";d.head.appendChild(reading);}
+  reading.textContent=`
+    #app{ -webkit-text-size-adjust:100%!important;text-size-adjust:100%!important }
+    #app p{line-height:1.58!important}
+    #app .card p,#app .card .desc,#app .qs,#app .hint,#app .muted,#app .empty,#app .qfail .you{line-height:1.55!important;color:var(--muted)!important}
+    #app .qd{font-size:clamp(18px,4.2vw,21px)!important;line-height:1.62!important;font-weight:650!important;letter-spacing:.002em!important;color:var(--ink)!important}
+    #app .qcard.big .qd{font-size:clamp(19px,4.6vw,23px)!important;line-height:1.65!important}
+    #app .opt2{font-size:clamp(17px,4vw,19px)!important;line-height:1.55!important;font-weight:600!important;padding:14px 15px!important;min-height:52px!important;color:var(--ink)!important;border-width:1.5px!important;border-color:var(--navy)!important;overflow-wrap:anywhere!important}
+    #app .opt2:focus-visible,#app .opt2:active{outline:3px solid var(--brass)!important;outline-offset:2px!important}
+    #app .qcard,#app .qcard.big{padding:16px!important;gap:10px!important}
+    #app .qs{font-size:15px!important;line-height:1.55!important}
+    #app .qfail{padding:13px 15px!important}
+    #app .qfail p,#app .exans,#app .exrev li{font-size:16px!important;line-height:1.58!important}
+    #app .exqbig{font-size:clamp(20px,4.8vw,25px)!important;line-height:1.55!important;letter-spacing:0!important}
+    #app .exans{padding:13px 15px!important}
+    #app .exrev li{padding:11px 13px!important}
+    #app .fcard .ft{line-height:1.45!important;overflow-wrap:anywhere!important}
+    #app .card .tx{gap:9px!important}
+    #app .card h3,#app .group>h2,#app .ttl h2{line-height:1.3!important;text-wrap:pretty!important}
+    #app button,#app a.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    #app :focus-visible{outline:3px solid var(--brass)!important;outline-offset:3px!important}
+    :root[data-theme="dark"] #app .opt2{background:#203545!important;color:#f1f5f8!important;border-color:#a9c2d3!important}
+    :root[data-theme="dark"] #app .opt2.ok{background:var(--ok-bg)!important;color:var(--ink)!important}
+    :root[data-theme="dark"] #app .opt2.bad{background:var(--bad-bg)!important;color:var(--ink)!important}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .opt2{background:#203545!important;color:#f1f5f8!important;border-color:#a9c2d3!important}}
+    @media(max-width:600px){
+      #app .qd{font-size:18px!important;line-height:1.65!important}
+      #app .qcard.big .qd{font-size:19px!important;line-height:1.65!important}
+      #app .opt2{font-size:17px!important;line-height:1.55!important;padding:14px!important;min-height:54px!important}
+      #app p{line-height:1.62!important}
+    }
+    @media(prefers-reduced-motion:reduce){#app *{scroll-behavior:auto!important}}
+  `;
   const tools=d.getElementById("tools");
   if(tools&&!d.getElementById("segpriv-reload")){
    const reload=d.createElement("button");reload.type="button";reload.id="segpriv-reload";reload.setAttribute("aria-label","Recargar aplicación y comprobar actualizaciones");
