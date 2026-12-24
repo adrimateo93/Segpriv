@@ -74,6 +74,57 @@
     const newDefinition="if(p[0]==='c'){const c=p[1],k=+p[2],pool=catQ(c),items=pool.slice(k*20,k*20+20);if(!CATS[c]||!items.length)return null;return{id,title:CATS[c][0]+' · test '+(k+1),n:items.length,items}}";
     if(!html.includes(oldCategory)||!html.includes(oldDefinition))throw new Error('No se pudo aplicar la corrección de tests por categorías: el código fuente ha cambiado.');
     html=html.replace(oldCategory,newCategory).replace(oldDefinition,newDefinition);
+
+    /* Revisión jurídica: correcciones puntuales contrastadas con normativa BOE vigente. */
+    const legalQuestionPatch = String.raw\`
+      const patchQ=(pool,id,values)=>{const q=pool.find(x=>x&&x.id===id);if(q)Object.assign(q,values)};
+      patchQ(BANK,'documentacion-01',{
+        q:'Para la tenencia y uso de un arma de fuego de las categorías 1.ª, 2.ª o 3.ª, ¿qué documentación corresponde?',
+        opts:['La licencia de armas correspondiente y la guía de pertenencia de cada arma','La guía de circulación, la guía de pertenencia y la licencia en todos los casos','La guía de circulación y un certificado médico','La tarjeta federativa y la licencia de caza'],
+        ex:'El artículo 96.2 del Reglamento de Armas exige licencia para la tenencia y uso de armas de las categorías 1.ª, 2.ª y 3.ª. Cada arma de esas categorías se documenta además con su guía de pertenencia. La guía de circulación ampara determinados traslados cuando el arma no viaja acompañada de su guía de pertenencia y licencia; no es un requisito general de tenencia.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 96.2 y 88.'
+      });
+      patchQ(GC,'gc4-68',{
+        opts:['Todos los documentos indicados: antecedentes penales, DNI o residencia e informe de aptitudes psicofísicas','Solo el certificado de antecedentes penales y el informe de aptitudes psicofísicas','Solo la fotocopia del DNI o tarjeta de residencia'],
+        ex:'El artículo 97.1 del Reglamento de Armas enumera tres documentos que deben acompañar la solicitud: certificado de antecedentes penales en vigor, fotocopia del DNI o tarjeta de residencia y el informe de aptitudes psicofísicas. Por tanto, la opción completa es la que reúne A y B; la clave anterior que señalaba solo A era incompleta.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 97.1.'
+      });
+      patchQ(GC,'gc5-5',{
+        q:'Según el artículo 38.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las infracciones leves?',
+        opts:['A los 6 meses.','Al año.','A los 2 años.'],
+        ex:'Las infracciones leves prescriben a los seis meses desde su comisión. Las graves prescriben al año y las muy graves a los dos años. No debe utilizarse el plazo de tres meses de la derogada Ley Orgánica 1/1992.',
+        ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 38.1.'
+      });
+      patchQ(GC,'gc5-6',{q:'Según el artículo 38.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las infracciones graves?',ex:'Las infracciones graves prescriben al año desde su comisión. Las leves prescriben a los seis meses y las muy graves a los dos años.',ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 38.1.'});
+      patchQ(GC,'gc5-7',{q:'Según el artículo 38.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las infracciones muy graves?',ex:'Las infracciones muy graves prescriben a los dos años desde su comisión. Las leves prescriben a los seis meses y las graves al año.',ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 38.1.'});
+      patchQ(GC,'gc5-8',{q:'Según el artículo 40.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las sanciones por infracciones leves?',ex:'Las sanciones impuestas por infracciones leves prescriben al año, contado desde el día siguiente a aquel en que la resolución sancionadora adquiere firmeza en vía administrativa.',ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 40.1.'});
+      patchQ(GC,'gc5-9',{q:'Según el artículo 40.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las sanciones por infracciones graves?',ex:'Las sanciones impuestas por infracciones graves prescriben a los dos años, contados desde el día siguiente a aquel en que la resolución sancionadora adquiere firmeza en vía administrativa.',ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 40.1.'});
+      patchQ(GC,'gc5-10',{
+        q:'Según el artículo 40.1 de la Ley Orgánica 4/2015, ¿cuándo prescriben las sanciones por infracciones muy graves?',
+        opts:['A los 3 años.','Al año.','A los 2 años.'],
+        ex:'Las sanciones impuestas por infracciones muy graves prescriben a los tres años, contados desde el día siguiente a aquel en que la resolución sancionadora adquiere firmeza en vía administrativa. No debe confundirse con el plazo de prescripción de la infracción, que es de dos años.',
+        ref:'Ley Orgánica 4/2015, de protección de la seguridad ciudadana, art. 40.1.'
+      });
+      patchQ(GC,'gc5-18',{ex:'El artículo 155 del Reglamento de Armas establece, para las infracciones muy graves que tipifica, multas de 30.050,61 a 601.012,10 euros. Estas cuantías pertenecen al régimen sancionador específico que sigue figurando en el Reglamento de Armas consolidado; no deben sustituirse automáticamente por las cuantías generales del artículo 39 de la Ley Orgánica 4/2015. Hay que identificar primero qué norma tipifica la conducta.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 155, en su texto consolidado.'});
+      patchQ(GC,'gc5-52',{ex:'El artículo 156 del Reglamento de Armas mantiene para las infracciones graves que tipifica la horquilla de 300,51 a 30.050,61 euros en los supuestos que describe. Es un régimen específico del Reglamento y no debe confundirse con la multa general por infracciones graves de la Ley Orgánica 4/2015.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 156, en su texto consolidado.'});
+      patchQ(GC,'gc5-62',{ex:'El artículo 157 del Reglamento de Armas establece para las infracciones leves que tipifica multas de hasta 300,51 euros. Es el régimen específico del Reglamento para esas conductas; no debe confundirse con la horquilla general de 100 a 600 euros del artículo 39 de la Ley Orgánica 4/2015.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 157, en su texto consolidado.'});
+      patchQ(GC,'gc5-16',{ex:'El artículo 155.d) del Reglamento de Armas tipifica como muy graves determinadas omisiones o insuficiencias de medidas de seguridad obligatorias en las fases profesionales de fabricación, reparación, almacenamiento, distribución y comercio de armas de defensa personal, de vigilancia y guardería o largas rayadas. No debe extrapolarse automáticamente al almacenamiento doméstico por un particular.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 155.d).'});
+      patchQ(GC,'gc5-17',{ex:'La tenencia por un particular de un arma sin la autorización o licencia exigible puede constituir infracción grave conforme al artículo 156.f) del Reglamento de Armas. «Gravísima» no es una categoría sancionadora del Reglamento; por ello, entre las opciones ofrecidas, «ninguna de las anteriores» es la que encaja si se pregunta por la clasificación grave.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 156.f).'});
+      patchQ(GC,'gc2-53',{ex:'Los puñales de cualquier clase están prohibidos por el artículo 4.1.f). Además, el artículo 5.3 prohíbe a particulares el uso de cuchillos, machetes y demás armas blancas que formen parte de armamentos aprobados por autoridades u organismos competentes. Por eso, en el supuesto descrito, ambas opciones están comprendidas en las prohibiciones.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 4.1.f) y 5.3.'});
+      patchQ(GC,'gc6-10',{
+        opts:['Sí, si va acompañada de la Guía de Pertenencia.','No','Sí, si va acompañada de la Guía de Pertenencia y Licencia correspondiente.'],
+        ex:'El artículo 26.3 del Reglamento de Armas dispone que no se admitirá un arma a reparar si no va acompañada de su guía de pertenencia. La guía de circulación la sustituye cuando el propietario reside en localidad distinta a la del armero y no la lleva personalmente. El precepto no añade la licencia como documento que deba acompañar al arma en ese traslado.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 26.3.'
+      });
+      patchQ(GC,'gc6-47',{
+        q:'Si, tras extraviarse la licencia de armas, la Intervención de Armas exige el depósito de las armas, ¿qué debe depositar el titular?',
+        ex:'El artículo 145 del Reglamento de Armas permite a la Intervención conceder una autorización temporal de uso mientras se tramita el duplicado o exigir el depósito de las armas. Si se acuerda el depósito, se entregan las armas con sus guías de pertenencia. No es una obligación automática en todos los casos de extravío.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 145.'
+      });
+      patchQ(GC,'gc2-54',{q:'Según el Reglamento de Armas estatal, ¿está prohibido con carácter general instalar una mira telescópica en un arma de la categoría 2.ª.2?',ex:'El Reglamento de Armas no establece una prohibición general de instalar miras telescópicas en las armas de la categoría 2.ª.2. Esta respuesta se limita a la normativa estatal de armas; deben respetarse además las normas autonómicas de caza y las condiciones del terreno o modalidad.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3 y 6; normativa autonómica de caza aplicable.'});
+      patchQ(GC,'gc2-55',{q:'Según el Reglamento de Armas estatal, ¿está prohibido con carácter general instalar una mira telescópica en un arma de la categoría 3.ª.2?',ex:'El Reglamento de Armas no establece una prohibición general de instalar miras telescópicas en las armas de la categoría 3.ª.2. Esta respuesta se limita a la normativa estatal de armas; deben respetarse además las normas autonómicas de caza y las condiciones del terreno o modalidad.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3 y 6; normativa autonómica de caza aplicable.'});
+    \`;
+    html=html.replace(marker,legalQuestionPatch+'\\n'+marker);
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
     const bridge=`/* Puente controlado para los módulos externos.
