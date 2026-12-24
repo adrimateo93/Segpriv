@@ -11,6 +11,8 @@
     const response=await fetch(source.href,{cache:'no-store',credentials:'same-origin'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
+    /* Eliminar ramas duplicadas de la misma ruta sin modificar el documento fuente. */
+    html=html.replace("else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();","else if(h==='examen')examen();");
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
     const bridge=`/* Puente controlado para los módulos externos.
@@ -32,7 +34,13 @@
       catName:{configurable:true,get:()=>catName},
       weakList:{configurable:true,get:()=>weakList},
       esc:{configurable:true,get:()=>esc},
-      route:{configurable:true,get:()=>route}
+      route:{configurable:true,get:()=>route},
+      ui:{configurable:true,get:()=>ui},
+      applyUI:{configurable:true,get:()=>applyUI},
+      initTools:{configurable:true,get:()=>initTools},
+      estudio:{configurable:true,get:()=>estudio,set:value=>{estudio=value}},
+      temario:{configurable:true,get:()=>temario,set:value=>{temario=value}},
+      lista:{configurable:true,get:()=>lista}
     });
     window.__segprivEscoltaBridgeReady=true;
 
