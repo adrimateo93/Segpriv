@@ -17,7 +17,7 @@
     const source=new URL('segpriv-app.html',location.href);
     source.search=location.search;
     source.searchParams.set('_bridge_refresh','1');
-    const response=await fetch(source.href,{cache:'default',credentials:'same-origin'});
+    const response=await fetch(source.href,{cache:'force-cache',credentials:'same-origin'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
     /* Eliminar ramas duplicadas de la misma ruta sin modificar el documento fuente. */
