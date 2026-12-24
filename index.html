@@ -1568,11 +1568,11 @@ function installHomeVisualUpgrade(){
    if(icon.dataset.proIcon!=='1'){icon.innerHTML=icons[key];icon.dataset.proIcon='1';}
    let heading=button.querySelector(':scope > .pro-tile-title');
    if(!heading){heading=d.createElement('span');heading.className='pro-tile-title';button.appendChild(heading);}
-   heading.textContent=title;
+   if(heading.textContent!==title)heading.textContent=title;
    let copy=button.querySelector(':scope > .pro-tile-copy');
    if(!copy){copy=d.createElement('small');copy.className='pro-tile-copy';button.appendChild(copy);}
-   copy.textContent=description||'';
-   button.setAttribute('aria-label',description?title+'. '+description:title);
+   const copyText=description||'';if(copy.textContent!==copyText)copy.textContent=copyText;
+   const ariaLabel=description?title+'. '+description:title;if(button.getAttribute('aria-label')!==ariaLabel)button.setAttribute('aria-label',ariaLabel);
   };
   const apply=()=>{
    const hero=app.querySelector('.hero'),heading=hero&&hero.querySelector('h1');
