@@ -23,7 +23,7 @@ iframe{display:block;width:100%;height:100%;height:100svh;height:100dvh;min-heig
 (function(){
 const frame=document.getElementById('app');
 /* Cada apertura solicita el documento de la aplicación sin reutilizar una copia anterior. */
-const APP_BUILD='2026.12.24.07';
+const APP_BUILD='2026.12.24.08';
 const refreshToken=new URLSearchParams(window.location.search).get('refresh')||APP_BUILD;
 const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
@@ -1049,58 +1049,49 @@ function enhanceEscolta(){
 
 
 async function applySecurityBackground(){
-  const d=frame.contentDocument;
+  const d=frame.contentDocument,w=frame.contentWindow;
   if(!d||!d.body)return;
   const base=new URL('./',window.location.href);
   const loadAsset=async(name)=>{
-   const url=new URL(name+'?v=5&refresh='+encodeURIComponent(refreshToken),base);
-   const response=await fetch(url.href,{cache:'no-store',credentials:'same-origin'});
+   const url=new URL(name+'?v=20261224-08',base);
+   const response=await fetch(url.href,{cache:'default',credentials:'same-origin'});
    if(!response.ok)throw Error(name+': HTTP '+response.status);
-   const value=(await response.text()).trim();
-   if(!value||!/^[A-Za-z0-9+/=]+$/.test(value))throw Error(name+': contenido Base64 no válido');
-   return 'url("data:image/webp;base64,'+value+'")';
+   const svg=(await response.text()).trim();
+   if(!svg.startsWith('<svg')||!svg.includes('</svg>'))throw Error(name+': SVG no válido');
+   return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
   };
-  const results=await Promise.allSettled([
-   loadAsset('fondo-claro.webp.b64'),
-   loadAsset('fondo-oscuro.webp.b64')
-  ]);
+  const results=await Promise.allSettled([loadAsset('fondo-claro.svg'),loadAsset('fondo-oscuro.svg')]);
   const light=results[0].status==='fulfilled'?results[0].value:null;
   const dark=results[1].status==='fulfilled'?results[1].value:null;
   results.forEach((result,index)=>{if(result.status==='rejected')console.error('[Mi Aula] No se pudo cargar el fondo '+(index===0?'claro':'oscuro'),result.reason)});
   if(!light&&!dark)return;
-  const style=d.getElementById('segpriv-security-background')||d.createElement('style');
-  style.id='segpriv-security-background';
+  let style=d.getElementById('segpriv-security-background');
+  if(!style){style=d.createElement('style');style.id='segpriv-security-background';}
   style.textContent=`
-   html,body{
-    min-height:100%!important;
-    background-color:var(--bg)!important;
-    background-image:var(--segpriv-security-bg)!important;
-    background-position:center top!important;
-    background-size:cover!important;
-    background-repeat:no-repeat!important;
-    background-attachment:scroll!important;
-   }
+   html,body{min-height:100%!important;background-color:var(--bg)!important;background-image:var(--segpriv-security-bg)!important;background-position:center top!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
    body{min-height:100vh!important}
    #app,.wrap{background-color:transparent!important;background-image:none!important}
+   #app:has(.hero + .big4){background:transparent!important}
+   #app .hero:has(+.big4){background-image:linear-gradient(110deg,rgba(18,39,57,.94),rgba(30,54,72,.80)),var(--segpriv-security-bg)!important;background-size:cover!important;background-position:center!important}
+   :root[data-theme="dark"] #app .hero:has(+.big4){background-image:linear-gradient(110deg,rgba(8,17,27,.94),rgba(20,35,48,.84)),var(--segpriv-security-bg)!important}
   `;
-  /* Se inserta al final del body para prevalecer sobre la hoja #skin original. */
-  style.remove();
-  d.body.appendChild(style);
-  const media=window.matchMedia('(prefers-color-scheme: dark)');
+  if(style.parentNode!==d.head)d.head.appendChild(style);
+  const media=w.matchMedia('(prefers-color-scheme: dark)');
   const update=()=>{
    const explicit=d.documentElement.getAttribute('data-theme');
    const isDark=explicit==='dark'||(explicit!=='light'&&media.matches);
    const chosen=isDark?(dark||light):(light||dark);
    if(chosen)d.documentElement.style.setProperty('--segpriv-security-bg',chosen);
+   d.documentElement.dataset.segprivTheme=isDark?'dark':'light';
   };
   update();
   if(!d.documentElement.dataset.segprivBgObserver){
-   const observer=new MutationObserver(update);
-   observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+   const observer=new w.MutationObserver(update);
+   observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-theme']});
    media.addEventListener?.('change',update);
    d.documentElement.dataset.segprivBgObserver='1';
   }
-  console.info('[Mi Aula] Fondos de pantalla disponibles:',{claro:!!light,oscuro:!!dark});
+  console.info('[Mi Aula] Fondos SVG activos:',{claro:!!light,oscuro:!!dark});
 }
 function installEscoltaRuntimeGuard(){
  try{
@@ -1527,6 +1518,19 @@ function installHomeVisualUpgrade(){
     #app .big4>button[data-version-updates]{grid-column:1/-1!important;min-height:68px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:12px 16px!important;border:1px solid color-mix(in srgb,var(--brass) 48%,var(--line))!important;border-bottom:3px solid var(--brass)!important;background:linear-gradient(110deg,var(--brass-bg) 0%,var(--surface) 82%)!important;color:var(--ink)!important;font-size:15px!important}
     #app .big4>button[data-version-updates]>span.pro-tile-icon{--tile-accent:var(--brass-ink);--tile-tint:var(--brass-bg);flex-basis:42px!important;width:42px!important;height:42px!important}
     #app .big4>button[data-version-updates] .pro-tile-copy{display:none!important}
+    /* Barra inferior: cada acceso conserva el color de su tarjeta de inicio. */
+    #bar{background:color-mix(in srgb,var(--surface) 94%,transparent)!important;border-top:1px solid var(--line)!important;backdrop-filter:blur(16px) saturate(1.25)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25)!important}
+    #bar a{position:relative!important;gap:4px!important;color:var(--muted)!important;transition:background .16s ease,color .16s ease!important}
+    #bar a:nth-child(1){--bar-accent:#52769b}
+    #bar a:nth-child(2){--bar-accent:#d69a32}
+    #bar a:nth-child(3){--bar-accent:#16a39a}
+    #bar a:nth-child(4){--bar-accent:#e16a61}
+    #bar a span{color:var(--bar-accent)!important;font-size:21px!important}
+    #bar a.on{color:var(--bar-accent)!important;background:color-mix(in srgb,var(--bar-accent) 11%,transparent)!important}
+    #bar a.on:before{content:""!important;position:absolute!important;top:0;left:25%;right:25%;height:3px;border-radius:0 0 4px 4px;background:var(--bar-accent)!important}
+    :root[data-theme="dark"] #bar{background:rgba(13,25,37,.92)!important}
+    @media(prefers-reduced-motion:reduce){#bar a{transition:none!important}}
+
     :root[data-theme="dark"] #app .big4>button{box-shadow:0 6px 18px rgba(0,0,0,.2)!important}
     :root[data-theme="dark"] #app .big4>button[data-m="laminas"]{--tile-tint:#3b3428}
     :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#203b3a}
