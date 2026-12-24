@@ -262,9 +262,11 @@
       });
       patchQ(GC,'gc5-3',{ex:'La competencia sancionadora debe determinarse conforme al artículo 159 del Reglamento de Armas y al régimen legal vigente de seguridad ciudadana. El texto reglamentario conserva referencias a órganos y normas anteriores, por lo que la opción «las dos anteriores» no debe darse por válida sin verificar la atribución competencial vigente y las modificaciones posteriores. Pregunta pendiente de corrección de clave.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159; Ley Orgánica 4/2015, art. 32. Requiere contraste competencial.'});
     `;
-    const legalMarker='initTools();initModal();\\nroute();';if(!html.includes(legalMarker))throw new Error('No se encontró el punto de aplicación de correcciones jurídicas.');html=html.replace(legalMarker,legalQuestionPatch+'\\n'+legalMarker);
+
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
+    /* Aplicar las correcciones jurídicas en el mismo punto de arranque real. */
+    html=html.replace(marker,legalQuestionPatch+'\n'+marker);
     const bridge=`/* Puente controlado para los módulos externos.
        La aplicación está encapsulada en una IIFE; se exponen referencias mediante getters
        para que los módulos de Escolta puedan leer el banco y envolver sus funciones reales. */
