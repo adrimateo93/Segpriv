@@ -673,6 +673,7 @@ try {
   const uploadedValid=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
   const uploadedSnapshot=[...new Map(ESC.filter(uploadedValid).map(q=>[q.id,q])).values()];
   window.__escoltaUploadedQuestions=uploadedSnapshot;
+  window.__escoltaUploadedCount=uploadedSnapshot.length;
 
   /* Las preguntas antiguas del banco general que no superan el criterio documental
      se excluyen del banco activo. El recuento conserva el inventario completo cargado. */
@@ -685,7 +686,7 @@ try {
   console.info('[Escolta] Auditoría aplicada. Preguntas válidas en banco:',ESC.length);
   window.dispatchEvent(new CustomEvent('escolta-bank-updated',{detail:{count:ESC.length,added:extra.length + videoQuestions.length + videoQuestions2.length + videoQuestions3.length}}));
   const validCategoryQuestion=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
-  const categoryPool=[...new Map([...(Array.isArray(window.__escoltaUploadedQuestions)?window.__escoltaUploadedQuestions:ESC),...(Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[])].filter(validCategoryQuestion).map(q=>[q.id,q])).values()];
+  const categoryPool=[...new Map([...ESC,...(Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[])].filter(validCategoryQuestion).map(q=>[q.id,q])).values()];
   const escoltaCategoryCounts=Object.create(null);
   categoryPool.forEach(q=>{escoltaCategoryCounts[q.cat]=(escoltaCategoryCounts[q.cat]||0)+1;});
   window.__escoltaCategoryCounts=escoltaCategoryCounts;
