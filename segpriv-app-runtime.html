@@ -202,6 +202,44 @@
         ex:'La Real Orden de 30 de abril de 1858 aprobó el revólver Lefaucheux, modelo 1858, de simple acción y cartucho metálico de espiga, como arma reglamentaria para oficiales. La Guardia Civil recoge esta referencia en su reseña histórica oficial.',
         ref:'Guardia Civil, Servicio de Estudios Históricos, efeméride «25 de octubre de 1860. Establecimiento de la pistola revólver sistema Lefaucheux como arma reglamentaria»; Real Orden de 30 de abril de 1858.'
       });
+
+      const rSecurity='Real Decreto 2364/1994, Reglamento de Seguridad Privada, ';
+      const stillApplicable=' (en lo que no se oponga a la Ley 5/2014)';
+      const securityRefs={
+        'seguridad_privada-04':'art. 86.1',
+        'seguridad_privada-09':'art. 90.1',
+        'seguridad_privada-11':'art. 90.4',
+        'seguridad_privada-18':'art. 61',
+        'seguridad_privada-20':'art. 61',
+        'seguridad_privada-21':'art. 81',
+        'seguridad_privada-22':'art. 81',
+        'seguridad_privada-23':'art. 81',
+        'seguridad_privada-24':'art. 81.2',
+        'seguridad_privada-26':'arts. 69, 82 y 83',
+        'seguridad_privada-29':'art. 82.2',
+        'seguridad_privada-30':'art. 82.3',
+        'seguridad_privada-32':'art. 83.1 y 83.2',
+        'seguridad_privada-33':'art. 83.3',
+        'seguridad_privada-34':'art. 64.2',
+        'seguridad_privada-35':'art. 64.1',
+        'seguridad_privada-36':'art. 70.2',
+        'seguridad_privada-37':'art. 70.2',
+        'seguridad_privada-41':'art. 65.1',
+        'seguridad_privada-42':'art. 64.1',
+        'seguridad_privada-43':'art. 63.1',
+        'seguridad_privada-44':'art. 62.2 y 62.3',
+        'seguridad_privada-45':'art. 84.1',
+        'seguridad_privada-46':'art. 85',
+        'seguridad_privada-47':'art. 82.2',
+        'ejercicios_tiro-01':'art. 84.1',
+        'ejercicios_tiro-02':'art. 84.1'
+      };
+      Object.entries(securityRefs).forEach(([id,article])=>patchQ(BANK,id,{ref:rSecurity+article+stillApplicable+'.'}));
+      patchQ(BANK,'seguridad_privada-01',{ref:'Orden INT/318/2011, art. 19.1.'});
+      patchQ(BANK,'seguridad_privada-02',{ref:'Orden INT/318/2011, art. 19.2.'});
+      patchQ(BANK,'seguridad_privada-03',{ref:'Orden INT/318/2011, art. 26.1.'});
+      patchQ(BANK,'seguridad_privada-05',{ref:'Orden INT/318/2011, art. 26.2.'});
+      patchQ(BANK,'seguridad_privada-08',{ref:'Orden INT/318/2011, art. 27.2.'});
       patchQ(GC,'gc5-3',{
         q:'En materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas, ¿quién es competente para imponer sanciones graves o leves conforme al artículo 159.2 del Reglamento de Armas?',
         opts:['La Dirección General de la Guardia Civil.','El Alcalde del municipio donde se encuentre el establecimiento.','El Delegado del Gobierno de la provincia en todos los casos.'],
