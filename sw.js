@@ -20,12 +20,11 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     try {
-      // Evita tanto la caché HTTP local como una URL de documento reutilizada.
-      const freshUrl = new URL(request.url);
-      freshUrl.searchParams.set('_app_refresh', String(Date.now()));
-      return await fetch(freshUrl.href, {
+      // Conserva la caché HTTP para no volver a descargar el documento completo
+      // en cada apertura. Las publicaciones nuevas usan un identificador de versión.
+      return await fetch(request, {
         method: 'GET',
-        cache: 'no-store',
+        cache: 'default',
         credentials: 'same-origin',
         redirect: 'follow'
       });
