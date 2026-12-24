@@ -155,6 +155,28 @@
       patchQ(GC,'gc3-47',{opts:['Categoría 4.ª: tarjeta de armas y no pasa revista periódica','Cada 3 años','Cada 5 años'],ex:'Si la carabina de gas comprimido no supera 24,2 julios y no está asimilada a escopeta, corresponde a la categoría 4.ª. Se documenta mediante tarjeta de armas y no mediante guía de pertenencia; por ello no se somete a la revista quinquenal del artículo 90, que se aplica a armas que precisan guía de pertenencia.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3.4, 54 y 90.1.'});
       patchQ(GC,'gc6-43',{ex:'El artículo 93.1 del Reglamento de Armas dispone que, tras el fallecimiento del titular, las armas depositadas quedan durante un año a disposición de los herederos para que puedan adquirirlas legalmente. El depósito debe efectuarse dentro de los seis meses siguientes al fallecimiento; son dos plazos distintos.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 93.1 y 93.2.'});
 
+
+      patchQ(GC,'gc5-12',{
+        q:'¿Cuándo impide el principio non bis in idem imponer una sanción penal y otra administrativa por los mismos hechos?',
+        opts:['Cuando existe identidad de sujeto, hecho y fundamento.','Siempre que un mismo hecho pueda tener cualquier consecuencia administrativa y penal.','Nunca, porque las sanciones administrativas son siempre compatibles con las penales.'],
+        ex:'No pueden sancionarse penal y administrativamente los mismos hechos cuando concurre identidad de sujeto, hecho y fundamento. Si los hechos pueden ser delito, la Administración debe remitir las actuaciones a la autoridad judicial y abstenerse de continuar el procedimiento sancionador en los términos legales.',
+        ref:'Ley Orgánica 4/2015, arts. 31.1 y 45.1.'
+      });
+      patchQ(GC,'gc5-65',{ex:'No. El artículo 4.1.a) prohíbe modificar sustancialmente las características de fabricación u origen de un arma de fuego sin la autorización reglamentaria. Además, el artículo 5.1.c) prohíbe a particulares la tenencia y uso de armas de fuego largas de cañones recortados. La modificación no puede realizarse por iniciativa propia en el domicilio.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 4.1.a) y 5.1.c).'});
+      patchQ(GC,'gc7-4',{ex:'Para ser titular de reproducciones o réplicas antiguas como coleccionista, debe reconocerse esa condición y las armas deben inscribirse en el libro-registro previsto en el artículo 107. La Orden exige, como regla, al menos dos reproducciones o el compromiso de adquirir la segunda en el año siguiente, además de acreditar interés real en el coleccionismo. Si se pretende usarlas, se necesita una autorización especial adicional.',ref:'Orden INT/2202/2014, arts. 3, 4 y 5; Real Decreto 137/1993, Reglamento de Armas, art. 107.'});
+      patchQ(GC,'gc7-11',{
+        q:'¿Qué tipo de munición pueden comprar y utilizar los titulares de reproducciones o réplicas de armas de fuego antiguas?',
+        opts:['Munición con pólvora negra y del mismo calibre que la empleada en el arma original.','Cualquier cartucho moderno del mismo calibre.','Munición con pólvora sin humo, siempre que sea de calibre equivalente.'],
+        ex:'La Orden INT/2202/2014 no fija un cupo anual de 100, 150 o 200 cartuchos. Su artículo 11 limita la compra y el uso al tipo de munición empleado en el arma original: pólvora negra y el calibre correspondiente.',
+        ref:'Orden INT/2202/2014, art. 11.'
+      });
+      patchQ(GC,'gc7-12',{
+        q:'¿Establece la Orden INT/2202/2014 un máximo numérico de cartuchos que pueden tener en depósito los titulares de reproducciones antiguas?',
+        opts:['No fija un máximo numérico; limita la munición a pólvora negra y al calibre del arma original.','Fija un máximo de 200 cartuchos para armas largas.','Fija un máximo de 1.000 cartuchos para armas largas.'],
+        ex:'La Orden INT/2202/2014 no establece un cupo numérico de depósito. Su artículo 11 determina el tipo de munición que puede comprarse y utilizarse: pólvora negra y del calibre del arma original. Por ello, las cifras numéricas de la pregunta anterior no estaban respaldadas por ese precepto.',
+        ref:'Orden INT/2202/2014, art. 11.'
+      });
+      patchQ(GC,'gc7-21',{ex:'La definición reglamentaria de coleccionista incluye a quien reúne y conserva armas, componentes esenciales o municiones con fines históricos, culturales, científicos, técnicos, educativos o de conservación del patrimonio. No obstante, para ejercer como coleccionista a efectos del Reglamento es necesaria la autorización o reconocimiento de la autoridad competente.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 2.23; Orden INT/2202/2014, arts. 3 y 4.'});
       patchQ(GC,'gc5-3',{
         q:'En materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas, ¿quién es competente para imponer sanciones graves o leves conforme al artículo 159.2 del Reglamento de Armas?',
         opts:['La Dirección General de la Guardia Civil.','El Alcalde del municipio donde se encuentre el establecimiento.','El Delegado del Gobierno de la provincia en todos los casos.'],
