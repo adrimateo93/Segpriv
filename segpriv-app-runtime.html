@@ -20,6 +20,14 @@
     const response=await fetch(source.href,{cache:'force-cache',credentials:'same-origin'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
+    /* Normaliza las rutas repetidas y reparte cada categoría en bloques disjuntos de 20. */
+    html=html.replace(/(?:else if\\(h==='examen'\\)examen\\(\\);){2,}/g,"else if(h==='examen')examen();");
+    const oldCategory="const cat=g=>Object.keys(CATS).filter(c=>CATS[c][2]===g).map(c=>{const n=catQ(c).length,v=Math.max(2,Math.ceil(n/15));return `<div class=\"tsec\"><h2>${CATS[c][0]}</h2><p>${CATS[c][1]} · ${n} preguntas</p><div class=\"tgrid\">${[...Array(v).keys()].map(k=>btn('c-'+c+'-'+k,'Test '+(k+1),'20 preguntas')).join('')}<button class=\"tbtn\" data-t=\"r-${c}\"><b>Aleatorio</b><span>20 al azar</span></button></div></div>`}).join('');";
+    const newCategory="const cat=g=>Object.keys(CATS).filter(c=>CATS[c][2]===g).map(c=>{const n=catQ(c).length,v=Math.ceil(n/20);return `<div class=\"tsec\"><h2>${CATS[c][0]}</h2><p>${CATS[c][1]} · ${n} preguntas · ${v} test sin repetir preguntas entre ellos</p><div class=\"tgrid\">${[...Array(v).keys()].map(k=>btn('c-'+c+'-'+k,'Test '+(k+1),Math.min(20,Math.max(0,n-k*20))+' preguntas')).join('')}<button class=\"tbtn\" data-t=\"r-${c}\"><b>Aleatorio</b><span>20 al azar</span></button></div></div>`}).join('');";
+    const oldDefinition="if(p[0]==='c'){const c=p[1],k=+p[2];return{id,title:CATS[c][0]+' · test '+(k+1),n:20,items:pickCycle(catQ(c),Math.min(20,catQ(c).length),k,hash(c))}}";
+    const newDefinition="if(p[0]==='c'){const c=p[1],k=+p[2],pool=catQ(c),items=pool.slice(k*20,k*20+20);if(!CATS[c]||!items.length)return null;return{id,title:CATS[c][0]+' · test '+(k+1),n:items.length,items}}";
+    if(!html.includes(oldCategory)||!html.includes(oldDefinition))throw new Error('No se pudo aplicar la corrección de tests por categorías: el código fuente ha cambiado.');
+    html=html.replace(oldCategory,newCategory).replace(oldDefinition,newDefinition);
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
     const bridge=`/* Puente controlado para los módulos externos.
