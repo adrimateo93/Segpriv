@@ -57,14 +57,14 @@
     html=html.replaceAll("TS.wrong[i]>0&&!i.startsWith('esc-')","TS.wrong[i]>0");
     const menuAnchor="const st=streak();";
     if(!html.includes(menuAnchor))throw new Error('No se encontró la pantalla de inicio para añadir el selector de perfil.');
-    html=html.replace(menuAnchor,menuAnchor+"const profileLabel=activeProfile==='1'?'Usuario 1':'Usuario 2';");
+    html=html.replace(menuAnchor,menuAnchor+"const profileLabel=activeProfile==='1'?'Adrián':'Daniel';");
     const heroAnchor="</header>\n  <div class=\"big4\">";
     const heroReplacement="</header>\n  <div class=\"profile-picker\"><span>Progreso de ${profileLabel}</span><button id=\"switch-profile\" type=\"button\">Cambiar usuario</button></div>\n  <div class=\"big4\">";
     if(!html.includes(heroAnchor))throw new Error('No se encontró el bloque visual de inicio para el selector de perfil.');
     html=html.replace(heroAnchor,heroReplacement);
     const menuBind="app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m});";
     if(!html.includes(menuBind))throw new Error('No se encontró el enlace de categorías del menú.');
-    html=html.replace(menuBind,menuBind+"const profileButton=document.getElementById('switch-profile');if(profileButton)profileButton.onclick=()=>{if(confirm('¿Cambiar a '+(activeProfile==='1'?'Usuario 2':'Usuario 1')+'? Cada usuario tendrá su propio progreso.'))window.__segprivSwitchProfile()};");
+    html=html.replace(menuBind,menuBind+"const profileButton=document.getElementById('switch-profile');if(profileButton)profileButton.onclick=()=>{if(confirm('¿Cambiar a '+(activeProfile==='1'?'Daniel':'Adrián')+'? Cada usuario tendrá su propio progreso.'))window.__segprivSwitchProfile()};");
     html=html.replace('</head>','<style>.profile-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:13px}.profile-picker b{color:var(--ink)}.profile-picker button{border:0;border-radius:9px;padding:9px 12px;background:var(--navy);color:#fff;font-weight:750;white-space:nowrap}</style></head>');
     /* Normaliza las rutas repetidas y reparte cada categoría en bloques disjuntos de 20. */
     html=html.replace(/(?:else if\\(h==='examen'\\)examen\\(\\);){2,}/g,"else if(h==='examen')examen();");
