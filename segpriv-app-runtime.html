@@ -177,6 +177,31 @@
         ref:'Orden INT/2202/2014, art. 11.'
       });
       patchQ(GC,'gc7-21',{ex:'La definición reglamentaria de coleccionista incluye a quien reúne y conserva armas, componentes esenciales o municiones con fines históricos, culturales, científicos, técnicos, educativos o de conservación del patrimonio. No obstante, para ejercer como coleccionista a efectos del Reglamento es necesaria la autorización o reconocimiento de la autoridad competente.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 2.23; Orden INT/2202/2014, arts. 3 y 4.'});
+
+      patchQ(GC,'gc2-46',{
+        q:'Según la información oficial de la Guardia Civil, ¿en qué condiciones las armas de repetición que utilicen munición .308 Winchester o 7,62 × 39 pueden emplearse para caza mayor sin considerarse armas de guerra?',
+        opts:['Con munición de bala expansiva.','Con munición blindada, aunque el arma sea semiautomática.','Con autorización especial del Ministerio de Defensa en cualquier caso.'],
+        ex:'La Guardia Civil indica que no se consideran armas de guerra las armas de repetición que utilicen munición .308 Winchester de bala expansiva o 7,62 × 39 de bala expansiva para caza mayor. La pregunta anterior confundía .308 Winchester con 7,62 × 51 NATO y añadía una condición de forma imprecisa.',
+        ref:'Guardia Civil, información oficial «Armas de guerra», en aplicación del artículo 6 del Real Decreto 137/1993.'
+      });
+      patchQ(GC,'gc7-13',{
+        q:'¿En qué año comenzó a fabricarse en Frankford Arsenal el cartucho militar .50-70 con cápsula de ignición Benét de percusión central?',
+        opts:['1868 en adelante.','1550 a 1840.','1845 a 1925.'],
+        ex:'La pregunta se refiere ahora a un cartucho y sistema de cebado concretos, no al origen general de la percusión central, que es anterior. Los registros históricos de munición sitúan la fabricación del .50-70 con cápsula Benét en Frankford Arsenal desde marzo de 1868.',
+        ref:'Registros históricos de cartuchería militar estadounidense; catálogo histórico de munición .50-70 y sistema Benét.'
+      });
+      patchQ(GC,'gc7-14',{
+        q:'¿Qué ejército adquirió oficialmente por primera vez el revólver Colt Walker, modelo 1847?',
+        opts:['El Ejército de Estados Unidos.','El Ejército Español.','El Ejército Francés.'],
+        ex:'El Colt Walker, modelo estadounidense de 1847, fue el primer revólver adquirido oficialmente por el departamento de armamento del Ejército de Estados Unidos. La pregunta queda limitada a ese modelo y a su primera compra oficial, evitando una afirmación demasiado amplia sobre todos los revólveres del mundo.',
+        ref:'Smithsonian National Museum of American History, ficha de colección «Colt Walker Pistol», United States Model 1847.'
+      });
+      patchQ(GC,'gc7-15',{
+        q:'¿Qué revólver fue aprobado por Real Orden de 30 de abril de 1858 como arma reglamentaria para oficiales del Ejército español?',
+        opts:['El revólver sistema Lefaucheux, modelo 1858.','El revólver Colt.','El revólver Remington.'],
+        ex:'La Real Orden de 30 de abril de 1858 aprobó el revólver Lefaucheux, modelo 1858, de simple acción y cartucho metálico de espiga, como arma reglamentaria para oficiales. La Guardia Civil recoge esta referencia en su reseña histórica oficial.',
+        ref:'Guardia Civil, Servicio de Estudios Históricos, efeméride «25 de octubre de 1860. Establecimiento de la pistola revólver sistema Lefaucheux como arma reglamentaria»; Real Orden de 30 de abril de 1858.'
+      });
       patchQ(GC,'gc5-3',{
         q:'En materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas, ¿quién es competente para imponer sanciones graves o leves conforme al artículo 159.2 del Reglamento de Armas?',
         opts:['La Dirección General de la Guardia Civil.','El Alcalde del municipio donde se encuentre el establecimiento.','El Delegado del Gobierno de la provincia en todos los casos.'],
