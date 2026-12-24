@@ -1561,7 +1561,7 @@ function installHomeVisualUpgrade(){
    estudio:['Temario','Consulta el contenido formativo y las fichas de estudio.'],
    fallos:['Mis fallos','Vuelve a las preguntas que has contestado incorrectamente.']
   };
-  const decorate=(button,key,title,description)=>{
+  const decorate=(button,key,title,description)=>{\n   Array.from(button.childNodes).filter(node=>node.nodeType===3).forEach(node=>node.remove());
    let icon=button.querySelector(':scope > span');
    if(!icon){icon=d.createElement('span');button.insertBefore(icon,button.firstChild);}
    icon.className='pro-tile-icon';
