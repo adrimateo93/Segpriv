@@ -23,7 +23,7 @@ iframe{display:block;width:100%;height:100%;height:100svh;height:100dvh;min-heig
 (function(){
 const frame=document.getElementById('app');
 /* Cada apertura solicita el documento de la aplicación sin reutilizar una copia anterior. */
-const APP_BUILD='2026.12.24.31';
+const APP_BUILD='2026.12.24.32';
 const refreshToken=new URLSearchParams(window.location.search).get('refresh')||APP_BUILD;
 const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
@@ -59,7 +59,8 @@ function showAccessGate(){
 }
 let accessUntil=0;
 try{accessUntil=Math.max(Number(sessionStorage.getItem(ACCESS_KEY)||0),Number(localStorage.getItem(ACCESS_KEY)||0));if(accessUntil<=Date.now())localStorage.removeItem(ACCESS_KEY);}catch(e){try{accessUntil=Number(sessionStorage.getItem(ACCESS_KEY)||0)}catch(ignore){}}
-if(accessUntil>Date.now())launchApp();else showAccessGate();
+const forceAccess=new URLSearchParams(window.location.search).get('acceso')==='1';
+if(accessUntil>Date.now()&&!forceAccess)launchApp();else showAccessGate();
 const css=`
 :root{
  --bg:#e8edf2!important;--surface:#f5f7f9!important;--surface2:#dce5ec!important;
