@@ -1,4 +1,5 @@
 /* Mi Aula de Seguridad — actualización automática de documentos.
+   Update channel 2026.12.24.24: navegación siempre validada contra la red.
    No guarda copias antiguas: cada apertura consulta la versión publicada. */
 const APP_SCOPE = new URL('./', self.location.href);
 
@@ -24,7 +25,7 @@ self.addEventListener('fetch', event => {
       // en cada apertura. Las publicaciones nuevas usan un identificador de versión.
       return await fetch(request, {
         method: 'GET',
-        cache: 'default',
+        cache: 'no-store',
         credentials: 'same-origin',
         redirect: 'follow'
       });
