@@ -261,6 +261,17 @@
         ref:'Real Decreto 137/1993, Reglamento de Armas, art. 26.4.'
       });
       patchQ(GC,'gc5-3',{ex:'El artículo 159.2 del Reglamento de Armas atribuye a la Dirección General de la Guardia Civil la competencia para imponer sanciones por infracciones graves o leves en materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas. Para las infracciones muy graves, la competencia corresponde al órgano estatal superior previsto en ese apartado, a propuesta de la Guardia Civil.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159.2.'});
+/* Actualización normativa vigente desde el 19/12/2026: RD 1099/2026. */
+      patchQ(BANK,'reglamento_armas-28',{
+        q:'Con carácter general, ¿qué exige el Reglamento de Armas respecto al punzonado de las armas de fuego, teniendo en cuenta las excepciones legales?',
+        opts:['El punzonado de un Banco Oficial de Pruebas español o reconocido, salvo las exenciones previstas para armas antiguas, históricas y artísticas.','El sello de la Intervención de Armas en todas las armas, sin excepciones.','El número de licencia del titular grabado en el arma.','El precinto de la guía de circulación como sustituto del punzonado.'],
+        ex:'El artículo 28.1 exige, con carácter general, el punzonado de un Banco Oficial de Pruebas español o reconocido. El artículo 30.2, en la redacción vigente desde el 19 de diciembre de 2026, exime del estampado de punzones a las armas de fuego antiguas, históricas y artísticas. Si van a utilizarse, deben cumplir las condiciones del artículo 107.c), incluido el certificado de un banco oficial de pruebas que identifique el arma y garantice la seguridad técnica de su uso.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 28.1 y 30.2, redacción dada por Real Decreto 1099/2026, de 16 de diciembre (BOE-A-2026-26478).'
+      });
+      patchQ(BANK,'reglamento_armas-38',{
+        ex:'La libertad de adquisición y tenencia de determinadas armas blancas de la categoría 5.ª1 (art. 106) no equivale a libertad de porte. El artículo 146.1 mantiene la prohibición general de portar, exhibir y usar fuera de los ámbitos permitidos, y el artículo 146.2 considera en general ilícito llevar o usar armas en establecimientos públicos y lugares de reunión, recreo o esparcimiento, además de los supuestos relativos a condenas o sanciones por infracciones en materia de armas. El nuevo apartado 3 permite señalizar preventivamente esas prohibiciones.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 106 y 146.1 a 3, este último en la redacción dada por Real Decreto 1099/2026, de 16 de diciembre (BOE-A-2026-26478).'
+      });
     `;
 
     const marker='initTools();initModal();\nroute();';
