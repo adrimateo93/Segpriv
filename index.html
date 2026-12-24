@@ -1415,7 +1415,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app'),bar=d&&d.getElementById('bar');
   if(!w||!d||!app)return;
   // Incrementar este identificador en cada publicación que deba anunciarse.
-  const RELEASE_VERSION='2026.12.24.03';
+  const RELEASE_VERSION='2026.12.24.04';
   const RELEASE_SEEN_KEY='segpriv_seen_release_v1';
   const oldLink=bar&&bar.querySelector('a[href="#novedades"]');if(oldLink)oldLink.remove();
   const addMenu=()=>{
@@ -1453,7 +1453,7 @@ function installVersionUpdates(){
    app.innerHTML=`
     <div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades de versión</h2><p>Correcciones y mejoras incorporadas a la aplicación.</p></div></div>
     <section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de cambios</b><p>Resumen de las mejoras incorporadas a la aplicación.</p></div></section>
-    <div class="nv-list"><article class="nv-card"><div class="nv-meta"><span class="nv-type">Accesibilidad móvil y estabilidad</span><time>24 dic 2026</time></div><h3>Mejor adaptación a pantallas de iPhone</h3><ul><li>Ajustada la altura del aula a las unidades de pantalla dinámica y segura del navegador.</li><li>Mejorado el desplazamiento de la pantalla de acceso cuando aparece el teclado o el dispositivo tiene poca altura disponible.</li><li>Respetadas las zonas seguras superior e inferior y añadido foco visible al botón de acceso.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección de recuentos</span><time>24 dic 2026</time></div><h3>Recuento coherente de preguntas de Escolta Privado</h3><ul><li>El contador general y los contadores por categorías aplican el mismo criterio.</li><li>Las preguntas marcadas expresamente como «sin clave» no se cuentan como preguntas disponibles para practicar.</li><li>No se modifica el contenido de los cuestionarios ni se incorporan preguntas nuevas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Estabilidad y accesibilidad</span><time>24 dic 2026</time></div><h3>Correcciones de navegación, tema y tamaño de letra</h3><ul><li>Conexión correcta de las funciones integradas de estudio para mantener retirado el acceso al PDF externo.</li><li>Revisión de los controles de tema automático, claro y oscuro.</li><li>Revisión de los controles A− y A+ y de la conservación del tamaño elegido.</li><li>Limpieza de rutas de navegación duplicadas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Auditoría jurídica y técnica</span><time>23 dic 2026</time></div><h3>Revisión adicional del banco antiguo de Escolta Privado</h3><ul><li>Contraste de funciones, límites de actuación, incompatibilidades, habilitación y armamento con la Ley 5/2014 y normativa reglamentaria.</li><li>Contraste de la convocatoria oficial de 2026 y del programa formativo oficial.</li><li>Retiradas preguntas de mecánica o mantenimiento que dependían de un modelo de arma no identificado o de una fuente no verificable.</li><li>Reformulada la pregunta sobre observación para ajustarla al contenido literal del programa oficial.</li><li>Reformulada la pregunta sobre actividades compatibles para que coincida con el supuesto concreto del artículo 6.1.c de la Ley 5/2014.</li><li>Las cuestiones doctrinales quedan identificadas como contenidos formativos y no como obligaciones legales.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Limpieza del temario</span><time>23 dic 2026</time></div><h3>Retirada del visor de PDF externo</h3><ul><li>Eliminado el acceso «Temario en PDF» del apartado de estudio.</li><li>Retirado el acceso al visor y bloqueada su ruta directa.</li><li>Se mantienen las láminas, fichas, explicaciones y contenidos integrados en la aplicación.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Auditoría de contenidos</span><time>23 dic 2026</time></div><h3>Revisión de los cuatro tests nuevos de Escolta Privado</h3><ul><li>Verificadas las 200 preguntas incorporadas: 50 por cuestionario, con tres alternativas y una única respuesta marcada.</li><li>Comprobada la ausencia de preguntas literalmente repetidas entre estos cuatro tests y el banco base de 80 preguntas.</li><li>Revisada la correspondencia entre las claves de respuesta y las alternativas correctas.</li><li>Precisada la competencia de la Dirección General de la Policía para habilitar al personal de seguridad privada y el uso de publicaciones oficiales para comprobar la vigencia normativa.</li><li>Se mantienen diferenciadas las preguntas de contenido técnico y doctrinal de las que reproducen una regla legal.</li><li>Depuradas también preguntas repetidas o casi idénticas del banco anterior, conservando las versiones con mejor fundamentación normativa.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Nuevos cuestionarios</span><time>23 dic 2026</time></div><h3>Escolta Privado: cuatro tests independientes de 50 preguntas</h3><ul><li>Incorporados Test 2, Test 3 y Test 4, además del Test Avanzado 1 de marco jurídico y profesional.</li><li>Cada cuestionario conserva sus 50 preguntas y se presenta por separado dentro del apartado de Escolta Privado.</li><li>Se mantiene la corrección por pregunta, el registro de fallos y las explicaciones con referencias normativas o formativas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Rediseño visual</span><time>23 dic 2026</time></div><h3>Interfaz renovada de Mi Aula de Seguridad</h3><ul><li>Jerarquía visual y tipografía unificadas en las pantallas y apartados.</li><li>Tarjetas, botones, campos y bloques de contenido con espaciado, bordes y profundidad más coherentes.</li><li>Barra inferior optimizada para móvil y zonas seguras de iPhone.</li><li>Mejoras de contraste, foco visible, interacción táctil y respeto por la reducción de movimiento.</li><li>Se mantienen las funciones, el banco de preguntas, las respuestas, el acceso y la navegación existentes.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Ampliación de contenidos</span><time>23 dic 2026</time></div><h3>Escolta Privado: nuevas preguntas</h3><ul><li>15 preguntas adicionales extraídas del segundo vídeo de preparación, con respuestas contrastadas en normativa y fuentes oficiales cuando corresponde.</li><li>Preguntas de balística, armamento reglamentario, identificación profesional, custodia del arma, comunicación de servicios y límites legales del escolta.</li><li>Los recuerdos de exámenes y bancos de usuarios se identifican como fuentes no oficiales.</li></ul></article>
+    <div class="nv-list"><article class="nv-card"><div class="nv-meta"><span class="nv-type">Diseño de inicio y experiencia móvil</span><time>24 dic 2026</time></div><h3>Portada renovada de Mi Aula de Seguridad</h3><ul><li>Accesos principales con iconos, descripciones breves y jerarquía visual más clara.</li><li>Distribución adaptable: cuatro accesos en escritorio y dos columnas en móvil, con ajuste para pantallas estrechas.</li><li>Cabecera más compacta y profesional, con contraste y estilos para tema claro y oscuro.</li><li>Mejoras de interacción, foco visible y respeto por la reducción de movimiento; se conservan las rutas y acciones originales.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Accesibilidad móvil y estabilidad</span><time>24 dic 2026</time></div><h3>Mejor adaptación a pantallas de iPhone</h3><ul><li>Ajustada la altura del aula a las unidades de pantalla dinámica y segura del navegador.</li><li>Mejorado el desplazamiento de la pantalla de acceso cuando aparece el teclado o el dispositivo tiene poca altura disponible.</li><li>Respetadas las zonas seguras superior e inferior y añadido foco visible al botón de acceso.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Corrección de recuentos</span><time>24 dic 2026</time></div><h3>Recuento coherente de preguntas de Escolta Privado</h3><ul><li>El contador general y los contadores por categorías aplican el mismo criterio.</li><li>Las preguntas marcadas expresamente como «sin clave» no se cuentan como preguntas disponibles para practicar.</li><li>No se modifica el contenido de los cuestionarios ni se incorporan preguntas nuevas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Estabilidad y accesibilidad</span><time>24 dic 2026</time></div><h3>Correcciones de navegación, tema y tamaño de letra</h3><ul><li>Conexión correcta de las funciones integradas de estudio para mantener retirado el acceso al PDF externo.</li><li>Revisión de los controles de tema automático, claro y oscuro.</li><li>Revisión de los controles A− y A+ y de la conservación del tamaño elegido.</li><li>Limpieza de rutas de navegación duplicadas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Auditoría jurídica y técnica</span><time>23 dic 2026</time></div><h3>Revisión adicional del banco antiguo de Escolta Privado</h3><ul><li>Contraste de funciones, límites de actuación, incompatibilidades, habilitación y armamento con la Ley 5/2014 y normativa reglamentaria.</li><li>Contraste de la convocatoria oficial de 2026 y del programa formativo oficial.</li><li>Retiradas preguntas de mecánica o mantenimiento que dependían de un modelo de arma no identificado o de una fuente no verificable.</li><li>Reformulada la pregunta sobre observación para ajustarla al contenido literal del programa oficial.</li><li>Reformulada la pregunta sobre actividades compatibles para que coincida con el supuesto concreto del artículo 6.1.c de la Ley 5/2014.</li><li>Las cuestiones doctrinales quedan identificadas como contenidos formativos y no como obligaciones legales.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Limpieza del temario</span><time>23 dic 2026</time></div><h3>Retirada del visor de PDF externo</h3><ul><li>Eliminado el acceso «Temario en PDF» del apartado de estudio.</li><li>Retirado el acceso al visor y bloqueada su ruta directa.</li><li>Se mantienen las láminas, fichas, explicaciones y contenidos integrados en la aplicación.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Auditoría de contenidos</span><time>23 dic 2026</time></div><h3>Revisión de los cuatro tests nuevos de Escolta Privado</h3><ul><li>Verificadas las 200 preguntas incorporadas: 50 por cuestionario, con tres alternativas y una única respuesta marcada.</li><li>Comprobada la ausencia de preguntas literalmente repetidas entre estos cuatro tests y el banco base de 80 preguntas.</li><li>Revisada la correspondencia entre las claves de respuesta y las alternativas correctas.</li><li>Precisada la competencia de la Dirección General de la Policía para habilitar al personal de seguridad privada y el uso de publicaciones oficiales para comprobar la vigencia normativa.</li><li>Se mantienen diferenciadas las preguntas de contenido técnico y doctrinal de las que reproducen una regla legal.</li><li>Depuradas también preguntas repetidas o casi idénticas del banco anterior, conservando las versiones con mejor fundamentación normativa.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Nuevos cuestionarios</span><time>23 dic 2026</time></div><h3>Escolta Privado: cuatro tests independientes de 50 preguntas</h3><ul><li>Incorporados Test 2, Test 3 y Test 4, además del Test Avanzado 1 de marco jurídico y profesional.</li><li>Cada cuestionario conserva sus 50 preguntas y se presenta por separado dentro del apartado de Escolta Privado.</li><li>Se mantiene la corrección por pregunta, el registro de fallos y las explicaciones con referencias normativas o formativas.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Rediseño visual</span><time>23 dic 2026</time></div><h3>Interfaz renovada de Mi Aula de Seguridad</h3><ul><li>Jerarquía visual y tipografía unificadas en las pantallas y apartados.</li><li>Tarjetas, botones, campos y bloques de contenido con espaciado, bordes y profundidad más coherentes.</li><li>Barra inferior optimizada para móvil y zonas seguras de iPhone.</li><li>Mejoras de contraste, foco visible, interacción táctil y respeto por la reducción de movimiento.</li><li>Se mantienen las funciones, el banco de preguntas, las respuestas, el acceso y la navegación existentes.</li></ul></article><article class="nv-card"><div class="nv-meta"><span class="nv-type">Ampliación de contenidos</span><time>23 dic 2026</time></div><h3>Escolta Privado: nuevas preguntas</h3><ul><li>15 preguntas adicionales extraídas del segundo vídeo de preparación, con respuestas contrastadas en normativa y fuentes oficiales cuando corresponde.</li><li>Preguntas de balística, armamento reglamentario, identificación profesional, custodia del arma, comunicación de servicios y límites legales del escolta.</li><li>Los recuerdos de exámenes y bancos de usuarios se identifican como fuentes no oficiales.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora formativa</span><time>23 dic 2026</time></div><h3>Banco de Escolta Privado ampliado y revisado</h3><ul><li>Explicaciones razonadas incorporadas a las 80 preguntas originales.</li><li>15 nuevas preguntas de dificultad media, basadas en situaciones y aplicación de conceptos.</li><li>Reformuladas preguntas ambiguas sobre desplazamientos, vehículos y evacuación.</li><li>Preguntas complementarias y explicaciones incorporadas al banco de estudio.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora de acceso</span><time>23 dic 2026</time></div><h3>Acceso y pantalla principal</h3><ul><li>Campo de contraseña con caracteres enmascarados mediante asteriscos.</li><li>Logotipo original visible en la pantalla de acceso y en el inicio.</li><li>Corrección de la validación de la contraseña compartida.</li></ul></article>
      <article class="nv-card"><div class="nv-meta"><span class="nv-type">Mejora visual</span><time>23 dic 2026</time></div><h3>Fondos adaptados a cada tema</h3><ul><li>Fondo de seguridad aplicado al tema claro.</li><li>Fondo coordinado aplicado al tema oscuro.</li><li>Cambio automático según el tema seleccionado.</li></ul></article>
@@ -1491,34 +1491,46 @@ function installHomeVisualUpgrade(){
   if(!d.getElementById('segpriv-home-visual-upgrade')){
    const style=d.createElement('style');style.id='segpriv-home-visual-upgrade';
    style.textContent=`
-    /* Accesos principales: jerarquía visual diferenciada y coherente con la identidad corporativa */
-    #app .big4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;margin:18px 0 24px!important;max-width:none!important}
+    /* Portada del aula: jerarquía clara, accesos descriptivos y adaptación responsive. */
+    #app .hero:has(+.big4){align-items:center!important;min-height:132px!important;padding:23px!important;gap:18px!important;margin-bottom:18px!important}
+    #app .hero:has(+.big4)>div{flex:1 1 190px!important;min-width:0!important}
+    #app .hero .segpriv-home-kicker{display:inline-flex!important;align-items:center!important;gap:7px!important;margin:0 0 8px!important;color:#e5c992!important;font:800 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase!important}
+    #app .hero .segpriv-home-kicker:before{content:""!important;width:18px!important;height:2px!important;background:#d4b477!important;border-radius:2px!important}
+    #app .hero:has(+.big4) h1{font-size:clamp(27px,4.6vw,39px)!important;line-height:1.04!important;letter-spacing:-.045em!important}
+    #app .big4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:16px 0 24px!important;max-width:none!important}
     #app .big4>button{
      position:relative!important;isolation:isolate!important;overflow:hidden!important;
-     display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;
-     gap:18px!important;min-width:0!important;min-height:132px!important;padding:16px!important;
+     display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+     gap:12px!important;min-width:0!important;min-height:158px!important;padding:16px!important;
      border:1px solid var(--line)!important;border-bottom:3px solid var(--tile-accent,var(--navy))!important;
      border-radius:17px!important;background:linear-gradient(145deg,var(--surface) 0%,var(--surface2) 100%)!important;
-     color:var(--ink)!important;text-align:left!important;font:750 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+     color:var(--ink)!important;text-align:left!important;font:750 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
      letter-spacing:-.015em!important;box-shadow:0 5px 16px rgba(13,36,54,.09)!important;
      transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important
     }
-    #app .big4>button:after{content:""!important;position:absolute!important;z-index:-1!important;width:116px!important;height:116px!important;right:-43px!important;bottom:-52px!important;border:1px solid color-mix(in srgb,var(--tile-accent,var(--navy)) 25%,transparent)!important;border-radius:50%!important;box-shadow:0 0 0 13px color-mix(in srgb,var(--tile-accent,var(--navy)) 5%,transparent)!important}
-    #app .big4>button:active{transform:translateY(2px)!important;box-shadow:0 2px 8px rgba(13,36,54,.08)!important}
-    #app .big4>button>span{
+    #app .big4>button:after{content:""!important;position:absolute!important;z-index:-1!important;width:116px!important;height:116px!important;right:-43px!important;bottom:-52px!important;border:1px solid color-mix(in srgb,var(--tile-accent,var(--navy)) 25%,transparent)!important;border-radius:50%!important;box-shadow:0 0 0 13px color-mix(in srgb,var(--tile-accent,var(--navy)) 5%,transparent)!important;pointer-events:none!important}
+    #app .big4>button:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(13,36,54,.14)!important;border-color:var(--tile-accent,var(--navy))!important}
+    #app .big4>button:active{transform:translateY(1px)!important;box-shadow:0 2px 8px rgba(13,36,54,.08)!important}
+    #app .big4>button>span.pro-tile-icon{
      display:grid!important;place-items:center!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
      border-radius:13px!important;background:var(--tile-tint,#e6edf2)!important;color:var(--tile-accent,#173b57)!important;
      font-size:0!important;line-height:1!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tile-accent,#173b57) 15%,transparent)!important
     }
-    #app .big4>button>span svg{width:24px!important;height:24px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+    #app .big4>button>span.pro-tile-icon svg{width:24px!important;height:24px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+    #app .big4 .pro-tile-title{display:block!important;font-size:16px!important;font-weight:800!important;line-height:1.2!important}
+    #app .big4 .pro-tile-copy{display:block!important;max-width:28ch!important;color:var(--muted)!important;font-size:12px!important;font-weight:550!important;line-height:1.4!important;letter-spacing:0!important}
     #app .big4>button[data-m="laminas"]{--tile-accent:#a77b36;--tile-tint:#f3eadb}
     #app .big4>button[data-m="tests"]{--tile-accent:#287b78;--tile-tint:#e0efed}
     #app .big4>button[data-m="estudio"]{--tile-accent:#52769b;--tile-tint:#e5edf5}
     #app .big4>button[data-m="fallos"]{--tile-accent:#a45b55;--tile-tint:#f4e7e5}
-    #app .big4>button[data-version-updates]{grid-column:1/-1!important;min-height:76px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;
-     border:1px solid color-mix(in srgb,var(--brass) 48%,var(--line))!important;border-bottom:3px solid var(--brass)!important;
-     background:linear-gradient(110deg,var(--brass-bg) 0%,var(--surface) 82%)!important;color:var(--ink)!important;font-size:15px!important}
-    #app .big4>button[data-version-updates]>span{--tile-accent:var(--brass-ink);--tile-tint:var(--brass-bg);flex-basis:42px!important;width:42px!important;height:42px!important}
+    #app .big4>button[data-version-updates]{grid-column:1/-1!important;min-height:68px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:12px 16px!important;border:1px solid color-mix(in srgb,var(--brass) 48%,var(--line))!important;border-bottom:3px solid var(--brass)!important;background:linear-gradient(110deg,var(--brass-bg) 0%,var(--surface) 82%)!important;color:var(--ink)!important;font-size:15px!important}
+    #app .big4>button[data-version-updates]>span.pro-tile-icon{--tile-accent:var(--brass-ink);--tile-tint:var(--brass-bg);flex-basis:42px!important;width:42px!important;height:42px!important}
+    #app .big4>button[data-version-updates] .pro-tile-copy{display:none!important}
+    :root[data-theme="dark"] #app .big4>button{box-shadow:0 6px 18px rgba(0,0,0,.2)!important}
+    :root[data-theme="dark"] #app .big4>button[data-m="laminas"]{--tile-tint:#3b3428}
+    :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#203b3a}
+    :root[data-theme="dark"] #app .big4>button[data-m="estudio"]{--tile-tint:#26384b}
+    :root[data-theme="dark"] #app .big4>button[data-m="fallos"]{--tile-tint:#432f30}
     @media(prefers-color-scheme:dark){
      :root:not([data-theme="light"]) #app .big4>button{box-shadow:0 6px 18px rgba(0,0,0,.2)!important}
      :root:not([data-theme="light"]) #app .big4>button[data-m="laminas"]{--tile-tint:#3b3428}
@@ -1526,16 +1538,12 @@ function installHomeVisualUpgrade(){
      :root:not([data-theme="light"]) #app .big4>button[data-m="estudio"]{--tile-tint:#26384b}
      :root:not([data-theme="light"]) #app .big4>button[data-m="fallos"]{--tile-tint:#432f30}
     }
-    :root[data-theme="dark"] #app .big4>button{box-shadow:0 6px 18px rgba(0,0,0,.2)!important}
-    :root[data-theme="dark"] #app .big4>button[data-m="laminas"]{--tile-tint:#3b3428}
-    :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#203b3a}
-    :root[data-theme="dark"] #app .big4>button[data-m="estudio"]{--tile-tint:#26384b}
-    :root[data-theme="dark"] #app .big4>button[data-m="fallos"]{--tile-tint:#432f30}
-    /* El nombre del aula aparece una sola vez en la cabecera superior. */
     #app .ttl h2,#app .group>h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.035em!important;font-weight:800!important}
     #app .ttl p,#app .gdesc{line-height:1.55!important;letter-spacing:.005em!important}
     #app .card h3,#app .exst b{letter-spacing:-.018em!important}
-    @media(max-width:380px){#app .big4{gap:9px!important}#app .big4>button{min-height:118px!important;padding:13px!important;font-size:15px!important}}
+    @media(max-width:760px){#app .big4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}#app .big4>button{min-height:146px!important;padding:14px!important}}
+    @media(max-width:600px){#app .hero:has(+.big4){padding:15px!important;gap:12px!important;min-height:112px!important;margin-bottom:15px!important}#app .hero:has(+.big4) #segpriv-brandmark{width:60px!important;height:60px!important;flex-basis:60px!important}#app .hero:has(+.big4) h1{font-size:25px!important}#app .hero .segpriv-home-kicker{font-size:9px!important;letter-spacing:.12em!important}#app .big4{margin-top:12px!important;gap:10px!important}#app .big4>button{min-height:142px!important;padding:13px!important;gap:10px!important}#app .big4 .pro-tile-title{font-size:15px!important}#app .big4 .pro-tile-copy{font-size:11.5px!important}}
+    @media(max-width:360px){#app .big4{grid-template-columns:1fr!important}#app .big4>button{min-height:112px!important}}
     @media(prefers-reduced-motion:reduce){#app .big4>button{transition:none!important}}
    `;
    d.head.appendChild(style);
@@ -1547,21 +1555,37 @@ function installHomeVisualUpgrade(){
    fallos:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5l3 5"/><path d="m9 10 6 6m0-6-6 6"/></svg>',
    updates:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>'
   };
+  const labels={
+   laminas:['Armamento','Repasa las láminas, piezas y contenidos de la Licencia tipo C.'],
+   tests:['Tests','Practica por bloques y realiza simulacros de examen.'],
+   estudio:['Temario','Consulta el contenido formativo y las fichas de estudio.'],
+   fallos:['Mis fallos','Vuelve a las preguntas que has contestado incorrectamente.']
+  };
+  const decorate=(button,key,title,description)=>{
+   let icon=button.querySelector(':scope > span');
+   if(!icon){icon=d.createElement('span');button.insertBefore(icon,button.firstChild);}
+   icon.className='pro-tile-icon';
+   if(icon.dataset.proIcon!=='1'){icon.innerHTML=icons[key];icon.dataset.proIcon='1';}
+   let heading=button.querySelector(':scope > .pro-tile-title');
+   if(!heading){heading=d.createElement('span');heading.className='pro-tile-title';button.appendChild(heading);}
+   heading.textContent=title;
+   let copy=button.querySelector(':scope > .pro-tile-copy');
+   if(!copy){copy=d.createElement('small');copy.className='pro-tile-copy';button.appendChild(copy);}
+   copy.textContent=description||'';
+   button.setAttribute('aria-label',description?title+'. '+description:title);
+  };
   const apply=()=>{
+   const hero=app.querySelector('.hero'),heading=hero&&hero.querySelector('h1');
+   if(hero&&heading&&!hero.querySelector('.segpriv-home-kicker')){
+    const kicker=d.createElement('div');kicker.className='segpriv-home-kicker';kicker.textContent='TU ESPACIO DE FORMACIÓN';
+    heading.insertAdjacentElement('beforebegin',kicker);
+   }
    const grid=app.querySelector('.big4');if(!grid)return;
-   const duplicateBrand=grid.parentNode.querySelector(':scope > .segpriv-home-brand');
-   if(duplicateBrand)duplicateBrand.remove();
-   grid.querySelectorAll('button[data-m]').forEach(b=>{
-    const key=b.dataset.m,sp=b.querySelector('span');
-    if(sp&&icons[key]&&sp.dataset.proIcon!=='1'){sp.innerHTML=icons[key];sp.dataset.proIcon='1';}
-    if(key==='laminas'&&!b.dataset.proLabel){b.lastChild.textContent='Armamento';b.dataset.proLabel='1';}
+   grid.querySelectorAll('button[data-m]').forEach(button=>{
+    const key=button.dataset.m,item=labels[key];if(item)decorate(button,key,item[0],item[1]);
    });
    const nov=grid.querySelector('[data-version-updates]');
-   if(nov){
-    const sp=nov.querySelector('span');
-    if(sp&&sp.dataset.proIcon!=='1'){sp.innerHTML=icons.updates;sp.dataset.proIcon='1';}
-    if(!nov.dataset.proLabel){nov.lastChild.textContent='Novedades de versión';nov.dataset.proLabel='1';}
-   }
+   if(nov)decorate(nov,'updates','Novedades de versión','Consulta las últimas mejoras del aula.');
   };
   apply();
   if(!app.dataset.proHomeObserver){
