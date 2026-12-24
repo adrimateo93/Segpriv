@@ -20,6 +20,47 @@
     const response=await fetch(source.href,{cache:'force-cache',credentials:'same-origin'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
+    /* Perfiles locales independientes: el progreso anterior se conserva en Usuario 1. */
+    const profilePatch = String.raw`
+      const PROFILE_KEY='segpriv_active_profile_v1';
+      let activeProfile=localStorage.getItem(PROFILE_KEY)||'1';
+      if(activeProfile!=='1'&&activeProfile!=='2')activeProfile='1';
+      const profileKey=k=>'segpriv_profile_'+activeProfile+'_'+k;
+      (function(){
+        if(activeProfile!=='1')return;
+        ['rotula-armas-v1','rotula-armas-ui-v1','rotula-armas-w-v1','rotula-armas-t-v1','rotula-armas-f-v1','rotula-armas-test-v1'].forEach(k=>{
+          const target=profileKey(k);
+          if(localStorage.getItem(target)===null&&localStorage.getItem(k)!==null){
+            try{localStorage.setItem(target,localStorage.getItem(k))}catch(e){}
+          }
+        });
+      })();
+      function lget(k,d){try{const v=localStorage.getItem(profileKey(k));return v?JSON.parse(v):d}catch(e){return d}}
+      function lset(k,v){try{localStorage.setItem(profileKey(k),JSON.stringify(v))}catch(e){}}
+      window.__segprivActiveProfile=activeProfile;
+      window.__segprivSwitchProfile=function(){
+        const next=activeProfile==='1'?'2':'1';
+        try{localStorage.setItem(PROFILE_KEY,next);location.reload()}catch(e){alert('No se pudo cambiar de perfil en este dispositivo.')}
+      };
+    `;
+    const storageOld="function lget(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}\\nfunction lset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}";
+    if(!html.includes(storageOld))throw new Error('No se encontró el sistema de almacenamiento para separar los perfiles.');
+    html=html.replace(storageOld,profilePatch);
+    const oldBest="const KEY='rotula-armas-v1';";
+    if(!html.includes(oldBest))throw new Error('No se encontró el almacenamiento de progreso de láminas.');
+    html=html.replace(oldBest,"const KEY=profileKey('rotula-armas-v1');");
+    html=html.replaceAll("TS.wrong[i]>0&&!i.startsWith('esc-')","TS.wrong[i]>0");
+    const menuAnchor="const st=streak();";
+    if(!html.includes(menuAnchor))throw new Error('No se encontró la pantalla de inicio para añadir el selector de perfil.');
+    html=html.replace(menuAnchor,menuAnchor+"const profileLabel=activeProfile==='1'?'Usuario 1':'Usuario 2';");
+    const heroAnchor="</header>\\n  <div class=\\"big4\\">";
+    const heroReplacement="</header>\\n  <div class=\\"profile-picker\\"><span>Progreso de <b>\u0024{profileLabel}</b></span><button id=\\"switch-profile\\" type=\\"button\\">Cambiar usuario</button></div>\\n  <div class=\\"big4\\">";
+    if(!html.includes(heroAnchor))throw new Error('No se encontró el bloque visual de inicio para el selector de perfil.');
+    html=html.replace(heroAnchor,heroReplacement);
+    const menuBind="app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m});";
+    if(!html.includes(menuBind))throw new Error('No se encontró el enlace de categorías del menú.');
+    html=html.replace(menuBind,menuBind+"const profileButton=document.getElementById('switch-profile');if(profileButton)profileButton.onclick=()=>{if(confirm('¿Cambiar a '+(activeProfile==='1'?'Usuario 2':'Usuario 1')+'? Cada usuario tendrá su propio progreso.'))window.__segprivSwitchProfile()};");
+    html=html.replace('</head>','<style>.profile-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:13px}.profile-picker b{color:var(--ink)}.profile-picker button{border:0;border-radius:9px;padding:9px 12px;background:var(--navy);color:#fff;font-weight:750;white-space:nowrap}</style></head>');
     /* Normaliza las rutas repetidas y reparte cada categoría en bloques disjuntos de 20. */
     html=html.replace(/(?:else if\\(h==='examen'\\)examen\\(\\);){2,}/g,"else if(h==='examen')examen();");
     const oldCategory="const cat=g=>Object.keys(CATS).filter(c=>CATS[c][2]===g).map(c=>{const n=catQ(c).length,v=Math.max(2,Math.ceil(n/15));return `<div class=\"tsec\"><h2>${CATS[c][0]}</h2><p>${CATS[c][1]} · ${n} preguntas</p><div class=\"tgrid\">${[...Array(v).keys()].map(k=>btn('c-'+c+'-'+k,'Test '+(k+1),'20 preguntas')).join('')}<button class=\"tbtn\" data-t=\"r-${c}\"><b>Aleatorio</b><span>20 al azar</span></button></div></div>`}).join('');";
