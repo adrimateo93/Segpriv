@@ -16,7 +16,7 @@ try {
   ESC.forEach(q => { if (explanations[q.id]) q.ex = explanations[q.id]; });
   const references = {
     'esc-1-2':'Resolución de 9 de enero de 2026 (BOE-A-2026-813), anexo I, base 1.3: estatura mínima de aspirantes mujeres.',
-    'esc-1-3':'Resolución SES de 12/11/2012 (BOE-A-2012-14947), anexo I, apéndice 2, módulo jurídico, tema 2: funciones del escolta privado.',
+    'esc-1-3':'Real Decreto 2364/1994, Reglamento de Seguridad Privada, artículo 70.2: incompatibilidad de funciones del escolta con otras funciones del personal de seguridad privada, con la excepción legal de los jefes de seguridad.',
     'esc-1-4':'Ley 5/2014, de Seguridad Privada, artículo 33.2: límites de identificación, detención y restricción de circulación.',
     'esc-1-5':'Ley 5/2014, de Seguridad Privada, artículo 33.2: prohibición de interrogatorio.',
     'esc-1-6':'Real Decreto 2364/1994, Reglamento de Seguridad Privada, artículo 90.2: porte del arma con discreción y sin ostentación.',
@@ -26,7 +26,7 @@ try {
     'esc-1-21':'Ley 5/2014, de Seguridad Privada, artículo 33.2: el escolta no tiene potestad general de identificación.',
     'esc-1-73':'Orden INT/318/2011, artículo 27.4: ejercicios obligatorios de tiro de periodicidad trimestral.',
     'esc-2-65':'Ley 5/2014, de Seguridad Privada, artículo 33.2: prohibición de interrogatorio.',
-    'esc-2-89':'Ley 5/2014, de Seguridad Privada, artículos 5, 10 y 33: actividades reservadas y funciones de escolta.',
+    'esc-2-89':'Real Decreto 2364/1994, Reglamento de Seguridad Privada, artículo 27: protección de personas por escoltas integrados en empresas autorizadas y con autorización específica del servicio.',
     'esc-2-78':'Declaración Universal de Derechos Humanos, artículo 3: vida, libertad y seguridad de la persona.',
     'esc-2-61':'Ley 5/2014, de Seguridad Privada, artículo 33.3: aplicación del régimen de vigilantes salvo uniformidad.',
     'esc-B77':'Resolución de 9 de enero de 2026 (BOE-A-2026-813), anexo I, base 1.3: estatura mínima masculina de 1,70 m.',
