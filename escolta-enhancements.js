@@ -582,7 +582,7 @@ try {
 
   /* Fotografía del banco completo cargado antes de aplicar filtros de disponibilidad.
      Se usa exclusivamente para contabilizar todas las preguntas subidas, sin alterar el banco activo. */
-  const uploadedValid=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref;
+  const uploadedValid=q=>q&&q.id&&q.cat&&Array.isArray(q.opts)&&q.opts.length>=2&&q.q&&q.ex&&q.ref&&!String(q.ref).includes('(sin clave)');
   const uploadedSnapshot=[...new Map(ESC.filter(uploadedValid).map(q=>[q.id,q])).values()];
   window.__escoltaUploadedQuestions=uploadedSnapshot;
 
