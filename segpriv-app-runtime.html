@@ -67,7 +67,7 @@
     html=html.replace(menuBind,menuBind+"const profileButton=document.getElementById('switch-profile');if(profileButton)profileButton.onclick=()=>{if(confirm('¿Cambiar a '+(activeProfile==='1'?'Daniel':'Adrián')+'? Cada usuario tendrá su propio progreso.'))window.__segprivSwitchProfile()};");
     html=html.replace('</head>','<style>.profile-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:13px}.profile-picker b{color:var(--ink)}.profile-picker button{border:0;border-radius:9px;padding:9px 12px;background:var(--navy);color:#fff;font-weight:750;white-space:nowrap}</style></head>');
     /* Normaliza las rutas repetidas y reparte cada categoría en bloques disjuntos de 20. */
-    html=html.replace(/(?:else if\\(h==='examen'\\)examen\\(\\);){2,}/g,"else if(h==='examen')examen();");
+    html=html.replace(/(?:else if\(h==='examen'\)examen\(\);){2,}/g,"else if(h==='examen')examen();");
     const oldCategory="const cat=g=>Object.keys(CATS).filter(c=>CATS[c][2]===g).map(c=>{const n=catQ(c).length,v=Math.max(2,Math.ceil(n/15));return `<div class=\"tsec\"><h2>${CATS[c][0]}</h2><p>${CATS[c][1]} · ${n} preguntas</p><div class=\"tgrid\">${[...Array(v).keys()].map(k=>btn('c-'+c+'-'+k,'Test '+(k+1),'20 preguntas')).join('')}<button class=\"tbtn\" data-t=\"r-${c}\"><b>Aleatorio</b><span>20 al azar</span></button></div></div>`}).join('');";
     const newCategory="const cat=g=>Object.keys(CATS).filter(c=>CATS[c][2]===g).map(c=>{const n=catQ(c).length,v=Math.ceil(n/20);return `<div class=\"tsec\"><h2>${CATS[c][0]}</h2><p>${CATS[c][1]} · ${n} preguntas · ${v} test sin repetir preguntas entre ellos</p><div class=\"tgrid\">${[...Array(v).keys()].map(k=>btn('c-'+c+'-'+k,'Test '+(k+1),Math.min(20,Math.max(0,n-k*20))+' preguntas')).join('')}<button class=\"tbtn\" data-t=\"r-${c}\"><b>Aleatorio</b><span>20 al azar</span></button></div></div>`}).join('');";
     const oldDefinition="if(p[0]==='c'){const c=p[1],k=+p[2];return{id,title:CATS[c][0]+' · test '+(k+1),n:20,items:pickCycle(catQ(c),Math.min(20,catQ(c).length),k,hash(c))}}";
@@ -260,7 +260,7 @@
         ex:'El artículo 26.4 prohíbe que una reparación modifique las características, estructura o calibre sin conocimiento de la Intervención de Armas y aprobación, cuando proceda, del Ministerio de Defensa, previa obtención de la documentación correspondiente. Las supuestas excepciones de la pregunta anterior no aparecían literalmente en el precepto.',
         ref:'Real Decreto 137/1993, Reglamento de Armas, art. 26.4.'
       });
-      patchQ(GC,'gc5-3',{ex:'La competencia sancionadora debe determinarse conforme al artículo 159 del Reglamento de Armas y al régimen legal vigente de seguridad ciudadana. El texto reglamentario conserva referencias a órganos y normas anteriores, por lo que la opción «las dos anteriores» no debe darse por válida sin verificar la atribución competencial vigente y las modificaciones posteriores. Pregunta pendiente de corrección de clave.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159; Ley Orgánica 4/2015, art. 32. Requiere contraste competencial.'});
+      patchQ(GC,'gc5-3',{ex:'El artículo 159.2 del Reglamento de Armas atribuye a la Dirección General de la Guardia Civil la competencia para imponer sanciones por infracciones graves o leves en materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas. Para las infracciones muy graves, la competencia corresponde al órgano estatal superior previsto en ese apartado, a propuesta de la Guardia Civil.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159.2.'});
     `;
 
     const marker='initTools();initModal();\nroute();';
@@ -298,8 +298,7 @@
     /* Centro de repaso de fallos: usa el mismo registro persistente que los tests. */
     const mistakePool=()=>{
       const extra=Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[];
-      const uploaded=Array.isArray(window.__escoltaUploadedQuestions)?window.__escoltaUploadedQuestions:[];
-      const all=[...BANK,...GC,...ESC,...extra,...uploaded];
+      const all=[...BANK,...GC,...ESC,...extra];
       const seen=new Set();
       return all.filter(q=>{
         if(!q||!q.id||!q.q||!Array.isArray(q.opts)||q.opts.length<2||seen.has(q.id))return false;
