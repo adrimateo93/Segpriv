@@ -21,7 +21,7 @@
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
     /* Perfiles locales independientes: el progreso anterior se conserva en Usuario 1. */
-    const profileBootstrap = String.raw\`
+    const profileBootstrap = String.raw`
       const PROFILE_KEY='segpriv_active_profile_v1';
       let activeProfile=localStorage.getItem(PROFILE_KEY)||'1';
       if(activeProfile!=='1'&&activeProfile!=='2')activeProfile='1';
@@ -35,8 +35,8 @@
           }
         });
       })();
-    \`;
-    const profilePatch = String.raw\`
+    `;
+    const profilePatch = String.raw`
       function lget(k,d){try{const v=localStorage.getItem(profileKey(k));return v?JSON.parse(v):d}catch(e){return d}}
       function lset(k,v){try{localStorage.setItem(profileKey(k),JSON.stringify(v))}catch(e){}}
       window.__segprivActiveProfile=activeProfile;
@@ -44,7 +44,7 @@
         const next=activeProfile==='1'?'2':'1';
         try{localStorage.setItem(PROFILE_KEY,next);location.reload()}catch(e){alert('No se pudo cambiar de perfil en este dispositivo.')}
       };
-    \`;
+    `;
     const profileKeyAnchor="const KEY='rotula-armas-v1';";
     if(!html.includes(profileKeyAnchor))throw new Error('No se encontró el almacenamiento de progreso de láminas.');
     html=html.replace(profileKeyAnchor,profileBootstrap+profileKeyAnchor);
