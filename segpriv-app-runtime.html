@@ -76,7 +76,7 @@
     html=html.replace(oldCategory,newCategory).replace(oldDefinition,newDefinition);
 
     /* Revisión jurídica: correcciones puntuales contrastadas con normativa BOE vigente. */
-    const legalQuestionPatch = String.raw\`
+    const legalQuestionPatch = String.raw`
       const patchQ=(pool,id,values)=>{const q=pool.find(x=>x&&x.id===id);if(q)Object.assign(q,values)};
       patchQ(BANK,'documentacion-01',{
         q:'Para la tenencia y uso de un arma de fuego de las categorías 1.ª, 2.ª o 3.ª, ¿qué documentación corresponde?',
@@ -123,7 +123,7 @@
       });
       patchQ(GC,'gc2-54',{q:'Según el Reglamento de Armas estatal, ¿está prohibido con carácter general instalar una mira telescópica en un arma de la categoría 2.ª.2?',ex:'El Reglamento de Armas no establece una prohibición general de instalar miras telescópicas en las armas de la categoría 2.ª.2. Esta respuesta se limita a la normativa estatal de armas; deben respetarse además las normas autonómicas de caza y las condiciones del terreno o modalidad.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3 y 6; normativa autonómica de caza aplicable.'});
       patchQ(GC,'gc2-55',{q:'Según el Reglamento de Armas estatal, ¿está prohibido con carácter general instalar una mira telescópica en un arma de la categoría 3.ª.2?',ex:'El Reglamento de Armas no establece una prohibición general de instalar miras telescópicas en las armas de la categoría 3.ª.2. Esta respuesta se limita a la normativa estatal de armas; deben respetarse además las normas autonómicas de caza y las condiciones del terreno o modalidad.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3 y 6; normativa autonómica de caza aplicable.'});
-    \`;
+    `;
     html=html.replace(marker,legalQuestionPatch+'\\n'+marker);
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
