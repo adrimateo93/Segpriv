@@ -1576,7 +1576,7 @@ function installHomeVisualUpgrade(){
   };
   const apply=()=>{
    const hero=app.querySelector('.hero'),heading=hero&&hero.querySelector('h1');
-   if(hero&&heading&&!hero.querySelector('.segpriv-home-kicker')){
+   if(hero&&heading&&app.querySelector('.big4')&&!hero.querySelector('.segpriv-home-kicker')){
     const kicker=d.createElement('div');kicker.className='segpriv-home-kicker';kicker.textContent='TU ESPACIO DE FORMACIÓN';
     heading.insertAdjacentElement('beforebegin',kicker);
    }
