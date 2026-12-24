@@ -20,8 +20,6 @@
     const response=await fetch(source.href,{cache:'force-cache',credentials:'same-origin'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
-    /* Eliminar ramas duplicadas de la misma ruta sin modificar el documento fuente. */
-    html=html.replace("else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();else if(h==='examen')examen();","else if(h==='examen')examen();");
     const marker='initTools();initModal();\nroute();';
     if(!html.includes(marker))throw new Error('No se encontró el punto de integración de la aplicación.');
     const bridge=`/* Puente controlado para los módulos externos.
