@@ -23,7 +23,7 @@ iframe{display:block;width:100%;height:100%;height:100svh;height:100dvh;min-heig
 (function(){
 const frame=document.getElementById('app');
 /* Cada apertura solicita el documento de la aplicación sin reutilizar una copia anterior. */
-const APP_BUILD='2026.12.24.12';
+const APP_BUILD='2026.12.24.13';
 const refreshToken=new URLSearchParams(window.location.search).get('refresh')||APP_BUILD;
 const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
@@ -1180,7 +1180,7 @@ function loadEscoltaEnhancements(){
   if(!w||!d||!d.body||w.__escoltaEnhancementsLoaded||w.__escoltaEnhancementsLoading)return;
   w.__escoltaEnhancementsLoading=true;
   const script=d.createElement('script');
-  script.src=new URL('escolta-enhancements.js?v=37',document.baseURI).href;
+  script.src=new URL('escolta-enhancements.js?v=38',document.baseURI).href;
   script.onload=()=>{
    w.__escoltaEnhancementsLoaded=true;w.__escoltaEnhancementsLoading=false;
    const app=d.getElementById('app');
