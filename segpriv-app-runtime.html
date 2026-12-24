@@ -154,6 +154,19 @@
 
       patchQ(GC,'gc3-47',{opts:['Categoría 4.ª: tarjeta de armas y no pasa revista periódica','Cada 3 años','Cada 5 años'],ex:'Si la carabina de gas comprimido no supera 24,2 julios y no está asimilada a escopeta, corresponde a la categoría 4.ª. Se documenta mediante tarjeta de armas y no mediante guía de pertenencia; por ello no se somete a la revista quinquenal del artículo 90, que se aplica a armas que precisan guía de pertenencia.',ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 3.4, 54 y 90.1.'});
       patchQ(GC,'gc6-43',{ex:'El artículo 93.1 del Reglamento de Armas dispone que, tras el fallecimiento del titular, las armas depositadas quedan durante un año a disposición de los herederos para que puedan adquirirlas legalmente. El depósito debe efectuarse dentro de los seis meses siguientes al fallecimiento; son dos plazos distintos.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 93.1 y 93.2.'});
+
+      patchQ(GC,'gc5-3',{
+        q:'En materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio de armas, ¿quién es competente para imponer sanciones graves o leves conforme al artículo 159.2 del Reglamento de Armas?',
+        opts:['La Dirección General de la Guardia Civil.','El Alcalde del municipio donde se encuentre el establecimiento.','El Delegado del Gobierno de la provincia en todos los casos.'],
+        ex:'El artículo 159.2 atribuye a la Dirección General de la Guardia Civil la competencia para imponer sanciones por infracciones graves o leves en materia de fabricación, reparación, almacenamiento, distribución, circulación y comercio. Para las infracciones muy graves, el propio apartado atribuye la competencia a la Dirección de la Seguridad del Estado, a propuesta de la Guardia Civil. La pregunta queda limitada a ese ámbito material.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159.2.'
+      });
+      patchQ(GC,'gc6-17',{
+        q:'¿Qué exige el artículo 26.4 del Reglamento de Armas para una reparación que modifique las características, estructura o calibre del arma?',
+        opts:['Conocimiento de la Intervención de Armas y, cuando proceda, aprobación del Ministerio de Defensa y obtención de la documentación correspondiente.','Únicamente la autorización verbal del propietario.','Solo la intervención de un armero autorizado, sin comunicación administrativa.'],
+        ex:'El artículo 26.4 prohíbe que una reparación modifique las características, estructura o calibre sin conocimiento de la Intervención de Armas y aprobación, cuando proceda, del Ministerio de Defensa, previa obtención de la documentación correspondiente. Las supuestas excepciones de la pregunta anterior no aparecían literalmente en el precepto.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 26.4.'
+      });
       patchQ(GC,'gc5-3',{ex:'La competencia sancionadora debe determinarse conforme al artículo 159 del Reglamento de Armas y al régimen legal vigente de seguridad ciudadana. El texto reglamentario conserva referencias a órganos y normas anteriores, por lo que la opción «las dos anteriores» no debe darse por válida sin verificar la atribución competencial vigente y las modificaciones posteriores. Pregunta pendiente de corrección de clave.',ref:'Real Decreto 137/1993, Reglamento de Armas, art. 159; Ley Orgánica 4/2015, art. 32. Requiere contraste competencial.'});
     `;
     const legalMarker='initTools();initModal();\\nroute();';if(!html.includes(legalMarker))throw new Error('No se encontró el punto de aplicación de correcciones jurídicas.');html=html.replace(legalMarker,legalQuestionPatch+'\\n'+legalMarker);
