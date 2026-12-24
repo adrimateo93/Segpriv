@@ -58,8 +58,8 @@
     const menuAnchor="const st=streak();";
     if(!html.includes(menuAnchor))throw new Error('No se encontró la pantalla de inicio para añadir el selector de perfil.');
     html=html.replace(menuAnchor,menuAnchor+"const profileLabel=activeProfile==='1'?'Usuario 1':'Usuario 2';");
-    const heroAnchor="</header>\n  <div class=\\"big4\\">";
-    const heroReplacement="</header>\\n  <div class=\\"profile-picker\\"><span>Progreso de <b>\u0024{profileLabel}</b></span><button id=\\"switch-profile\\" type=\\"button\\">Cambiar usuario</button></div>\\n  <div class=\\"big4\\">";
+    const heroAnchor="</header>\n  <div class=\"big4\">";
+    const heroReplacement="</header>\n  <div class=\"profile-picker\"><span>Progreso de ${profileLabel}</span><button id=\"switch-profile\" type=\"button\">Cambiar usuario</button></div>\n  <div class=\"big4\">";
     if(!html.includes(heroAnchor))throw new Error('No se encontró el bloque visual de inicio para el selector de perfil.');
     html=html.replace(heroAnchor,heroReplacement);
     const menuBind="app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m});";
