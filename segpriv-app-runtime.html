@@ -42,6 +42,64 @@
       temario:{configurable:true,get:()=>temario,set:value=>{temario=value}},
       lista:{configurable:true,get:()=>lista}
     });
+
+    /* Centro de repaso de fallos: usa el mismo registro persistente que los tests. */
+    const mistakePool=()=>{
+      const extra=Array.isArray(window.__segprivEscoltaExtras)?window.__segprivEscoltaExtras:[];
+      const uploaded=Array.isArray(window.__escoltaUploadedQuestions)?window.__escoltaUploadedQuestions:[];
+      const all=[...BANK,...GC,...ESC,...extra,...uploaded];
+      const seen=new Set();
+      return all.filter(q=>{
+        if(!q||!q.id||!q.q||!Array.isArray(q.opts)||q.opts.length<2||seen.has(q.id))return false;
+        seen.add(q.id);return true;
+      });
+    };
+    const mistakeItems=()=>mistakePool().filter(q=>(Number(TS.wrong&&TS.wrong[q.id])||0)>0)
+      .sort((a,b)=>(Number(TS.wrong[b.id])||0)-(Number(TS.wrong[a.id])||0));
+    const baseDefTest=defTest;
+    defTest=function(id){
+      if(id==='r-x'||id==='r-fallos-all'||id==='r-fallos-10'||String(id).startsWith('r-fallos-cat:')||String(id).startsWith('r-fallos-one:')){
+        let items=mistakeItems(),title='Repaso de mis fallos';
+        if(String(id).startsWith('r-fallos-cat:')){
+          const cat=decodeURIComponent(String(id).slice('r-fallos-cat:'.length));
+          items=items.filter(q=>q.cat===cat);title='Repaso · '+catName(cat);
+        }else if(String(id).startsWith('r-fallos-one:')){
+          const qid=decodeURIComponent(String(id).slice('r-fallos-one:'.length));
+          items=items.filter(q=>q.id===qid).slice(0,1);title='Repaso individual';
+        }else if(id==='r-fallos-10'){
+          items=items.slice(0,10);title='Repaso rápido · 10 fallos';
+        }else title='Repaso completo · preguntas falladas';
+        items=shuffle(items);
+        return{id,title,n:items.length,items};
+      }
+      return baseDefTest.apply(this,arguments);
+    };
+    fallos=function(){
+      const pool=mistakeItems(),total=pool.length;
+      const attempts=pool.reduce((n,q)=>n+(Number(TS.wrong[q.id])||0),0);
+      const cats={};pool.forEach(q=>{const c=q.cat||'otros';cats[c]=(cats[c]||0)+1;});
+      const catHtml=Object.keys(cats).sort((a,b)=>cats[b]-cats[a]).map(c=>
+        '<button class="tbtn mistake-cat" data-fail-cat="'+esc(c)+'"><b>'+esc(catName(c))+'</b><span>'+cats[c]+' preguntas · practicar categoría</span></button>'
+      ).join('');
+      const cards=pool.slice(0,12).map(q=>
+        '<article class="qfail mistake-card"><div class="tag">'+esc(catName(q.cat))+' · '+(Number(TS.wrong[q.id])||0)+' fallos</div><b class="mistake-question">'+esc(q.q)+'</b><p class="texp"><b>Respuesta correcta:</b> '+esc(q.opts[0])+'</p><p class="texp"><b>Explicación:</b> '+esc(q.ex||'Repasa el contenido del temario correspondiente.')+'</p><div class="mistake-actions"><button class="btn main" data-fail-one="'+encodeURIComponent(q.id)+'">Practicar esta pregunta</button><button class="btn" data-fail-clear="'+encodeURIComponent(q.id)+'">Marcar como dominada</button></div></article>'
+      ).join('');
+      app.innerHTML='<div class="topbar"><button class="back" id="bk">← Menú</button><div class="ttl"><div class="eyebrow">Tu progreso</div><h2>Mis fallos</h2><p>Un espacio para recuperar, practicar y dominar las preguntas que más cuestan.</p></div></div>'+
+        '<style>.mistake-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 16px}.mistake-stat{padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}.mistake-stat strong{display:block;font-size:25px;line-height:1.15;color:var(--ink)}.mistake-stat span{display:block;margin-top:4px;font-size:11px;color:var(--muted)}.mistake-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mistake-actions button{flex:1;min-width:145px}.mistake-question{display:block;margin:7px 0;font-size:17px;line-height:1.4}.mistake-cat{margin:6px 0}.mistake-empty{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:center}.mistake-empty strong{display:block;font-size:19px;margin-bottom:6px}@media(max-width:390px){.mistake-summary{gap:6px}.mistake-stat{padding:11px 5px}.mistake-stat strong{font-size:21px}.mistake-stat span{font-size:10px}}</style>'+
+        '<section class="tsec"><h2>Resumen de repaso</h2><div class="mistake-summary"><div class="mistake-stat"><strong>'+total+'</strong><span>preguntas pendientes</span></div><div class="mistake-stat"><strong>'+attempts+'</strong><span>errores acumulados</span></div><div class="mistake-stat"><strong>'+Object.keys(cats).length+'</strong><span>categorías con fallos</span></div></div>'+
+        (total?'<div class="tgrid"><button class="tbtn" data-fail-test="10"><b>Repaso rápido</b><span>10 preguntas falladas</span></button><button class="tbtn" data-fail-test="all"><b>Test completo</b><span>Practicar las '+total+' pendientes</span></button></div>':'<div class="mistake-empty"><strong>¡Vas al día!</strong><p>No tienes preguntas pendientes. Cuando falles alguna en un test, aparecerá aquí automáticamente.</p></div>')+
+        '</section>'+
+        (total?'<section class="tsec"><h2>Practicar por categorías</h2><p>Concéntrate en el bloque donde acumulas más errores.</p><div class="tgrid">'+catHtml+'</div></section><section class="tsec"><h2>Preguntas que debes reforzar</h2><p>Mostramos primero las que más veces has fallado.</p>'+cards+(total>12?'<p class="exnote">Se muestran las 12 preguntas prioritarias. El test completo incluye las '+total+'.</p>':'')+'</section>':'');
+      document.getElementById('bk').onclick=()=>{location.hash=''};
+      app.querySelectorAll('[data-fail-test]').forEach(b=>b.onclick=()=>startTest(b.dataset.failTest==='10'?'r-fallos-10':'r-fallos-all'));
+      app.querySelectorAll('[data-fail-cat]').forEach(b=>b.onclick=()=>startTest('r-fallos-cat:'+encodeURIComponent(b.dataset.failCat)));
+      app.querySelectorAll('[data-fail-one]').forEach(b=>b.onclick=()=>startTest('r-fallos-one:'+b.dataset.failOne));
+      app.querySelectorAll('[data-fail-clear]').forEach(b=>b.onclick=()=>{
+        const id=decodeURIComponent(b.dataset.failClear);TS.wrong[id]=0;lset(TK2,TS);fallos();
+      });
+    };
+    window.__segprivMistakeUpgrade=true;
+
     window.__segprivEscoltaBridgeReady=true;
 
     `;
