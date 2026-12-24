@@ -1052,7 +1052,7 @@ async function applySecurityBackground(){
   if(!d||!d.body)return;
   const base=new URL('./',window.location.href);
   const loadAsset=async(name)=>{
-   const url=new URL(name+'?v=4&refresh='+encodeURIComponent(refreshToken),base);
+   const url=new URL(name+'?v=5&refresh='+encodeURIComponent(refreshToken),base);
    const response=await fetch(url.href,{cache:'no-store',credentials:'same-origin'});
    if(!response.ok)throw Error(name+': HTTP '+response.status);
    const value=(await response.text()).trim();
@@ -1545,6 +1545,25 @@ function installHomeVisualUpgrade(){
     @media(max-width:600px){#app .hero:has(+.big4){padding:15px!important;gap:12px!important;min-height:112px!important;margin-bottom:15px!important}#app .hero:has(+.big4) #segpriv-brandmark{width:60px!important;height:60px!important;flex-basis:60px!important}#app .hero:has(+.big4) h1{font-size:25px!important}#app .hero .segpriv-home-kicker{font-size:9px!important;letter-spacing:.12em!important}#app .big4{margin-top:12px!important;gap:10px!important}#app .big4>button{min-height:142px!important;padding:13px!important;gap:10px!important}#app .big4 .pro-tile-title{font-size:15px!important}#app .big4 .pro-tile-copy{font-size:11.5px!important}}
     @media(max-width:360px){#app .big4{grid-template-columns:1fr!important}#app .big4>button{min-height:112px!important}}
     @media(prefers-reduced-motion:reduce){#app .big4>button{transition:none!important}}
+    /* Categorías: títulos más legibles y marcadores de color más visibles. */
+    #app .big4>button{border-top:3px solid var(--tile-accent,var(--navy))!important;background:linear-gradient(145deg,var(--surface) 0%,var(--surface2) 100%)!important}
+    #app .big4>button>span.pro-tile-icon{background:var(--tile-accent,var(--navy))!important;color:#fff!important;box-shadow:0 5px 13px color-mix(in srgb,var(--tile-accent,var(--navy)) 30%,transparent),inset 0 0 0 1px rgba(255,255,255,.25)!important}
+    #app .big4>button>span.pro-tile-icon svg{stroke:#fff!important;stroke-width:2.1!important}
+    #app .big4 .pro-tile-title{font-size:19px!important;font-weight:850!important;line-height:1.18!important;letter-spacing:-.025em!important;display:flex!important;align-items:center!important;gap:9px!important}
+    #app .big4 .pro-tile-title:before{content:""!important;display:inline-block!important;flex:0 0 8px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:var(--tile-accent,var(--navy))!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--tile-accent,var(--navy)) 17%,transparent)!important}
+    #app .big4 .pro-tile-copy{font-size:13px!important;line-height:1.45!important;font-weight:600!important}
+    #app .big4>button[data-m="laminas"]{--tile-accent:#d69a32!important;--tile-tint:#f7ead2!important}
+    #app .big4>button[data-m="tests"]{--tile-accent:#16a39a!important;--tile-tint:#d8f1ee!important}
+    #app .big4>button[data-m="estudio"]{--tile-accent:#438de0!important;--tile-tint:#e0edff!important}
+    #app .big4>button[data-m="fallos"]{--tile-accent:#e16a61!important;--tile-tint:#fbe5e2!important}
+    #app .big4>button[data-version-updates] .pro-tile-title:before{background:var(--brass)!important}
+    :root[data-theme="dark"] #app .big4 .pro-tile-title{color:var(--ink)!important}
+    :root[data-theme="dark"] #app .big4>button[data-m="laminas"]{--tile-tint:#51402a!important}
+    :root[data-theme="dark"] #app .big4>button[data-m="tests"]{--tile-tint:#1d4b48!important}
+    :root[data-theme="dark"] #app .big4>button[data-m="estudio"]{--tile-tint:#29466a!important}
+    :root[data-theme="dark"] #app .big4>button[data-m="fallos"]{--tile-tint:#5b3332!important}
+    @media(max-width:600px){#app .big4 .pro-tile-title{font-size:17px!important}#app .big4 .pro-tile-copy{font-size:12px!important}}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .big4>button[data-m="laminas"]{--tile-tint:#51402a!important}:root:not([data-theme="light"]) #app .big4>button[data-m="tests"]{--tile-tint:#1d4b48!important}:root:not([data-theme="light"]) #app .big4>button[data-m="estudio"]{--tile-tint:#29466a!important}:root:not([data-theme="light"]) #app .big4>button[data-m="fallos"]{--tile-tint:#5b3332!important}}
    `;
    d.head.appendChild(style);
   }
