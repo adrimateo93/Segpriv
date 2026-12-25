@@ -29,7 +29,26 @@ const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
 const ACCESS_SALT='7UErtK6VQi7PAsnnxTTNbQ==';
 const ACCESS_HASH='uc51FBIxP0ViNzU2fQegU/O7nf+PwEKrhLbnGISAj7A=';
-function launchApp(){frame.src='segpriv-app-runtime.html?refresh='+encodeURIComponent(refreshToken);}
+let launchWatchdog=null;
+function showLaunchFailure(){
+ const d=frame.contentDocument;
+ const app=d&&d.getElementById('app');
+ if(app&&app.textContent.trim())return;
+ let panel=document.getElementById('segpriv-launch-error');
+ if(!panel){
+  panel=document.createElement('main');panel.id='segpriv-launch-error';
+  panel.innerHTML='<section><div class="mark">!</div><h1>No se pudo cargar el aula</h1><p>La aplicación no ha terminado de iniciarse. Comprueba tu conexión y vuelve a intentarlo.</p><button type="button" id="segpriv-launch-retry">Reintentar</button></section>';
+  const style=document.createElement('style');style.textContent='#segpriv-launch-error{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;box-sizing:border-box;padding:24px;background:radial-gradient(ellipse at 50% 0%,#29465d,#142638 58%,#0c1825);font:16px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#f4f7fa}#segpriv-launch-error section{width:min(100%,390px);padding:28px 24px;border:1px solid #52697a;border-radius:20px;background:#172b3b;text-align:center;box-shadow:0 20px 60px #0005}#segpriv-launch-error .mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border:2px solid #d6b77f;border-radius:50%;color:#e6c58e;font-size:26px;font-weight:800}#segpriv-launch-error h1{font-size:23px;margin:0 0 12px;color:#fff}#segpriv-launch-error p{color:#c5d1da;line-height:1.5;font-size:14px}#segpriv-launch-error button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:11px;background:#d6e0e7;color:#1c3447;font-weight:850;font-size:15px}';
+  document.head.appendChild(style);document.body.appendChild(panel);
+  panel.querySelector('#segpriv-launch-retry').onclick=()=>{panel.remove();style.remove();launchApp(true)};
+ }
+}
+function launchApp(retry=false){
+ if(launchWatchdog)clearTimeout(launchWatchdog);
+ const token=retry?APP_BUILD+'-'+Date.now():refreshToken;
+ frame.src='segpriv-app-runtime.html?refresh='+encodeURIComponent(token);
+ launchWatchdog=setTimeout(showLaunchFailure,45000);
+}
 function showAccessGate(){
  const gate=document.createElement('main');
  gate.id='segpriv-access-gate';
