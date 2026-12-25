@@ -20,6 +20,7 @@
     const response=await fetch(source.href,{cache:'no-store',credentials:'same-origin',redirect:'follow'});
     if(!response.ok)throw new Error('No se pudo cargar la aplicación ('+response.status+').');
     let html=await response.text();
+    html=html.replace('El temario en PDF no se puede ver dentro de este archivo cuando se usa sin conexión. Ábrelo aparte desde el archivo <b>Temario_Licencia_tipo_C.pdf</b> (todo lo demás funciona sin Internet).','No se ha encontrado el archivo <b>temario.pdf</b> en esta publicación. El visor necesita que se añada ese PDF al repositorio para mostrar el temario. El resto del aula sigue disponible.');
     /* Perfiles locales independientes: el progreso anterior se conserva en Usuario 1. */
     const profileBootstrap = String.raw`
       const PROFILE_KEY='segpriv_active_profile_v1';
