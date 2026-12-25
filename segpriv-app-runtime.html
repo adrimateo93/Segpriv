@@ -378,10 +378,17 @@
         '<section class="tsec"><h2>Tu test pendiente</h2><div class="mistake-summary"><div class="mistake-stat"><strong>'+total+'</strong><span>preguntas distintas falladas</span></div><div class="mistake-stat"><strong>'+attempts+'</strong><span>errores acumulados</span></div></div>'+
         (total?'<button class="mistake-start" id="start-all"><span>Iniciar test completo<small>Incluye las '+total+' preguntas pendientes · orden aleatorio</small></span><span>→</span></button><p class="mistake-note">Al responder, las preguntas acertadas reducirán su contador de fallos. Las que vuelvas a fallar permanecerán en este apartado. Al finalizar podrás repetir el test actualizado.</p>':'<div class="mistake-empty"><strong>¡No tienes fallos pendientes!</strong><p>Cuando falles una pregunta en cualquier test, se añadirá aquí automáticamente.</p></div>')+
         (total?'<div class="mistake-cat-list"><b>Materias incluidas</b>'+top+(Object.keys(cats).length>4?'<p class="mistake-note">El test también incluye '+(Object.keys(cats).length-4)+' materias más.</p>':'')+'</div>':'')+
+        '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><button id="reset-mistakes" type="button" style="width:100%;min-height:46px;border:1px solid #b94b4b;border-radius:12px;background:transparent;color:#b94b4b;font-weight:750">Reiniciar mis fallos</button><p class="mistake-note">Borra únicamente el contador de preguntas falladas. Tus estadísticas y resultados de tests se conservarán.</p></div>'+
         '</section>';
       document.getElementById('bk').onclick=()=>{location.hash=''};
       const startButton=document.getElementById('start-all');
       if(startButton)startButton.onclick=()=>startTest('r-fallos-all');
+      const resetButton=document.getElementById('reset-mistakes');
+      if(resetButton)resetButton.onclick=()=>{
+        if(!Object.values(TS.wrong||{}).some(v=>(Number(v)||0)>0))return alert('No hay fallos pendientes que reiniciar.');
+        if(!confirm('¿Seguro que quieres reiniciar todos tus fallos?\n\nSe eliminarán las preguntas pendientes de «Mis fallos» de este usuario. Esta acción no se puede deshacer.\n\nTus resultados, estadísticas y progreso de estudio se conservarán.'))return;
+        TS.wrong={};lset('rotula-armas-test-v1',TS);fallos();
+      };
     };
     window.__segprivMistakeUpgrade=true;
 
