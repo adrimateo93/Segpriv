@@ -21,8 +21,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     try {
-      // Conserva la caché HTTP para no volver a descargar el documento completo
-      // en cada apertura. Las publicaciones nuevas usan un identificador de versión.
+      // Evita reutilizar una respuesta de navegación almacenada; se consulta la versión publicada.
       return await fetch(request, {
         method: 'GET',
         cache: 'no-store',
