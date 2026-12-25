@@ -403,6 +403,11 @@
     const testOptionFeedback="data-i=\"${i}\" ${ans?'disabled':''} style=\"${ans?(o===it.x.opts[0]?'background:#c9ead7!important;border:2.5px solid #176b43!important;box-shadow:inset 5px 0 0 #176b43!important;color:#173b2a!important':(o===it.pick?'background:#f5d2d0!important;border:2.5px solid #a52c2c!important;box-shadow:inset 5px 0 0 #a52c2c!important;color:#542020!important':'')):''}\"><b>${L[i]}.";
     if(!html.includes(testOptionAnchor))throw new Error('No se encontró el bloque de opciones de los tests para aplicar el feedback visual.');
     html=html.replace(testOptionAnchor,testOptionFeedback);
+    /* Una pregunta en blanco no es un fallo: no debe entrar en Mis fallos ni sumar errores. */
+    const oldWrongCounter="d.items.forEach(it=>{const k=it.x.id;if(it.pick===it.x.opts[0]){TS.seen[k]=1;if(TS.wrong[k])TS.wrong[k]--}else TS.wrong[k]=(TS.wrong[k]||0)+1});";
+    const newWrongCounter="d.items.forEach(it=>{const k=it.x.id;if(it.pick===it.x.opts[0]){TS.seen[k]=1;if(TS.wrong[k])TS.wrong[k]--}else if(it.pick!=null){TS.wrong[k]=(TS.wrong[k]||0)+1}});";
+    if(!html.includes(oldWrongCounter))throw new Error('No se encontró el contador de fallos para excluir preguntas en blanco.');
+    html=html.replace(oldWrongCounter,newWrongCounter);
     document.open();
     document.write(html);
     document.close();
