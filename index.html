@@ -1452,7 +1452,7 @@ function installVersionUpdates(){
   const show=()=>{
    if(w.location.hash!=='#novedades')return;
    const cards=releases.map((r,i)=>'<article class="nv-card '+(i===0?'nv-card-latest':'')+'"><div class="nv-meta"><span class="nv-type">'+esc(r.type)+'</span><time>'+esc(r.date)+'</time></div><div class="nv-card-heading"><div><h3>'+esc(r.title)+'</h3><p class="nv-version">Versión '+esc(r.version)+'</p></div>'+(i===0?'<span class="nv-latest">Última</span>':'')+'</div><ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>').join('');
-   app.innerHTML='<div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades</h2><p>Mejoras, correcciones y nuevos contenidos del aula.</p></div></div><section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de versiones</b><p>'+releases.length+' publicaciones · La más reciente aparece primero.</p></div></section><div class="nv-list">'+cards+'</div><p class="nv-foot">El historial se genera desde el registro de versiones publicado.</p><style>
+   app.innerHTML=`<div class="topbar"><button class="back" id="nvback">← Menú</button><div class="ttl"><div class="eyebrow">Historial de actualizaciones</div><h2>Novedades</h2><p>Mejoras, correcciones y nuevos contenidos del aula.</p></div></div><section class="nv-intro"><div class="nv-icon">↻</div><div><b>Historial de versiones</b><p>'+releases.length+' publicaciones · La más reciente aparece primero.</p></div></section><div class="nv-list"${cards}</div><p class="nv-foot">El historial se genera desde el registro de versiones publicado.</p><style>
     #app .nv-intro{display:flex;align-items:center;gap:14px;padding:16px;margin:12px 0 19px;background:linear-gradient(120deg,var(--brass-bg),var(--surface));border:1px solid color-mix(in srgb,var(--brass) 35%,var(--line));border-radius:18px}
     #app .nv-icon{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:15px;background:var(--navy);color:var(--bg);font-size:25px;font-weight:850}
     #app .nv-intro b{font-size:16px;color:var(--ink);font-weight:850}#app .nv-intro p{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -1470,7 +1470,7 @@ function installVersionUpdates(){
     #app .nv-card li::marker{color:var(--brass-ink)}#app .nv-foot{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 12px}
     @media(max-width:600px){#app .nv-card{padding:16px;border-radius:15px}#app .nv-card h3{font-size:18px}#app .nv-card ul{font-size:13px;gap:7px}#app .nv-intro{padding:14px}}
     :root[data-theme="dark"] #app .nv-card{box-shadow:0 7px 22px rgba(0,0,0,.2)}
-   </style>';
+   </style>`;
    app.querySelector('#nvback').onclick=()=>{w.location.hash=''};
   };
   if(!w.__versionUpdatesInstalled){w.addEventListener('hashchange',show);w.__versionUpdatesInstalled=true}
