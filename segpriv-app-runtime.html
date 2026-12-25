@@ -274,6 +274,35 @@
         ex:'La libertad de adquisición y tenencia de determinadas armas blancas de la categoría 5.ª1 (art. 106) no equivale a libertad de porte. El artículo 146.1 mantiene la prohibición general de portar, exhibir y usar fuera de los ámbitos permitidos, y el artículo 146.2 considera en general ilícito llevar o usar armas en establecimientos públicos y lugares de reunión, recreo o esparcimiento, además de los supuestos relativos a condenas o sanciones por infracciones en materia de armas. El nuevo apartado 3 permite señalizar preventivamente esas prohibiciones.',
         ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 106 y 146.1 a 3, este último en la redacción dada por Real Decreto 1099/2026, de 16 de diciembre (BOE-A-2026-26478).'
       });
+      /* Ajustes de precisión tras contrastar el texto consolidado del BOE vigente a 25-12-2026. */
+      patchQ(GC,'gc2-54',{
+        q:'Según el artículo 100.6 del Reglamento de Armas, ¿quién puede adquirir, tener y usar alzas o miras telescópicas adaptables a armas de caza mayor?',
+        opts:['Únicamente quienes acrediten poseer licencia D para armas de caza mayor.','Cualquier titular de una licencia E.','Cualquier persona mayor de edad.'],
+        ex:'El artículo 100.6 establece que la adquisición, tenencia y uso de alzas o miras telescópicas adaptables a armas de caza mayor solo se permiten a quienes acrediten ante el establecimiento de venta poseer licencia D para armas de caza mayor. El establecimiento debe comunicarlo a la Intervención de Armas de la Guardia Civil.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 100.6.'
+      });
+      patchQ(GC,'gc2-55',{
+        q:'¿Se aplica el requisito específico de licencia D del artículo 100.6 a las armas de la categoría 3.ª.2?',
+        opts:['No. El artículo 100.6 regula las miras adaptables a armas de caza mayor en el marco de la categoría 2.ª.2.','Sí, a todas las armas de las categorías 2.ª y 3.ª.','Sí, exclusivamente a las armas de la categoría 3.ª.2.'],
+        ex:'El artículo 100.6 se encuentra dentro del régimen de la licencia D para armas de la categoría 2.ª.2 y se refiere a miras o artificios adaptables a armas de caza mayor. No debe extenderse automáticamente ese requisito específico a las armas de la categoría 3.ª.2.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 100.1 y 100.6 y 101.1.'
+      });
+      patchQ(GC,'gc5-18',{
+        q:'¿Qué multa prevé el artículo 155.a).1 del Reglamento de Armas para fabricar, reparar, almacenar o comerciar con armas de fuego prohibidas o armas de guerra sin la habilitación adecuada?',
+        ex:'El artículo 155.a).1 establece una multa de 30.050,61 a 601.012,10 euros, además de la incautación y, en su caso, clausura. La pregunta se limita a este supuesto concreto: otras infracciones muy graves del artículo 155 tienen cuantías distintas.',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 155.a).1.'
+      });
+      patchQ(GC,'gc5-52',{
+        q:'¿Qué multa prevé el artículo 156.a) del Reglamento de Armas para fabricar, reparar, almacenar, distribuir o comerciar sin autorización con armas blancas, de aire comprimido o de las categorías 4.ª a 7.ª?',
+        ex:'El artículo 156.a) establece una multa de 300,51 a 30.050,61 euros, además de las posibles medidas accesorias que recoge el precepto. Las restantes infracciones graves del artículo 156 pueden tener otras cuantías; por eso se concreta aquí el supuesto de la letra a).',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, art. 156.a).'
+      });
+      patchQ(GC,'gc5-62',{
+        q:'¿Qué multa establece el artículo 157.a) para las infracciones de los apartados b) a f) del artículo 156 cuando se refieren a armas blancas, de aire comprimido o de las categorías 4.ª a 7.ª?',
+        ex:'El artículo 157.a) califica esos supuestos como infracciones leves y prevé multas de hasta 300,51 euros. El propio artículo contempla cuantías distintas para otros supuestos de infracción leve, por lo que la pregunta se refiere expresamente a la letra a).',
+        ref:'Real Decreto 137/1993, Reglamento de Armas, arts. 156.b) a f) y 157.a).'
+      });
+
     `;
 
     const marker='initTools();initModal();\nroute();';
