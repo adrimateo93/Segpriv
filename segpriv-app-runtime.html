@@ -388,7 +388,7 @@
       const resetButton=document.getElementById('reset-mistakes');
       if(resetButton)resetButton.onclick=()=>{
         if(!Object.values(TS.wrong||{}).some(v=>(Number(v)||0)>0))return alert('No hay fallos pendientes que reiniciar.');
-        if(!confirm('¿Seguro que quieres reiniciar todos tus fallos?\n\nSe eliminarán las preguntas pendientes de «Mis fallos» de este usuario. Esta acción no se puede deshacer.\n\nTus resultados, estadísticas y progreso de estudio se conservarán.'))return;
+        if(!confirm('¿Seguro que quieres reiniciar todos tus fallos?\\n\\nSe eliminarán las preguntas pendientes de «Mis fallos» de este usuario. Esta acción no se puede deshacer.\\n\\nTus resultados, estadísticas y progreso de estudio se conservarán.'))return;
         TS.wrong={};lset('rotula-armas-test-v1',TS);fallos();
       };
     };
