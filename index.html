@@ -23,7 +23,7 @@ iframe{display:block;width:100%;height:100%;height:100svh;height:100dvh;min-heig
 (function(){
 const frame=document.getElementById('app');
 /* Cada apertura solicita el documento de la aplicación sin reutilizar una copia anterior. */
-const APP_BUILD='2026.12.25.04';
+const APP_BUILD='2026.12.25.05';
 const refreshToken=new URLSearchParams(window.location.search).get('refresh')||APP_BUILD;
 const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
@@ -1409,7 +1409,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app');if(!w||!d||!app)return;
   const VERSION=APP_BUILD,SEEN='segpriv_seen_release_v2';
   const releases=[
-   {date:'25 dic 2026',version:'2026.12.25.04',type:'Actualización funcional',title:'Mis fallos, perfiles y corrección de tests',items:['Un único test reúne todas las preguntas falladas y permite repetir el conjunto completo.','El repaso incorpora preguntas de Licencia tipo C, Guardia Civil y Escolta Privado.','Perfiles independientes para Adrián y Daniel, con progreso separado.','La respuesta elegida se marca inmediatamente: verde si es correcta y rojo si es incorrecta.','En los tests de Licencia tipo C los errores no restan puntuación.','Correcciones y precisiones en preguntas y explicaciones del Reglamento de Armas y del régimen sancionador.']},
+   {date:'25 dic 2026',version:'2026.12.25.05',type:'Actualización funcional',title:'Mis fallos, perfiles y corrección de tests',items:['Un único test reúne todas las preguntas falladas y permite repetir el conjunto completo.','El repaso incorpora preguntas de Licencia tipo C, Guardia Civil y Escolta Privado.','Perfiles independientes para Adrián y Daniel, con progreso separado.','La respuesta elegida se marca inmediatamente: verde si es correcta y rojo si es incorrecta.','En los tests de Licencia tipo C los errores no restan puntuación.','Correcciones y precisiones en preguntas y explicaciones del Reglamento de Armas y del régimen sancionador.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Mejora del repaso',title:'Mis fallos: práctica personalizada',items:['Resumen de preguntas pendientes y errores acumulados.','Correcciones en el registro de fallos de Escolta Privado.','El test de fallos reúne preguntas de los distintos bancos.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Estabilidad',title:'Correcciones de inicio y navegación',items:['Corregido un ciclo de actualizaciones visuales que podía bloquear la portada después del acceso.','Los títulos y descripciones solo se actualizan cuando cambia su contenido.','Limpieza de etiquetas duplicadas y rutas de navegación.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Diseño móvil',title:'Portada renovada y adaptación a iPhone',items:['Accesos principales con iconos, descripciones y jerarquía visual más clara.','Distribución adaptable a escritorio y móvil.','Cabecera compacta, contraste mejorado y respeto por las zonas seguras de iPhone.']},
@@ -1684,6 +1684,7 @@ function initializeAppFrame(){
   try{
    applySecurityBackground();
    installHomeVisualUpgrade();
+   installGlobalVisualPolish();
    installVersionUpdates();
    installRemovePdfSection();
    renameWeaponsSection();
