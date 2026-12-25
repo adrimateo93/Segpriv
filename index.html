@@ -23,7 +23,7 @@ iframe{display:block;width:100%;height:100%;height:100svh;height:100dvh;min-heig
 (function(){
 const frame=document.getElementById('app');
 /* Cada apertura solicita el documento de la aplicación sin reutilizar una copia anterior. */
-const APP_BUILD='2026.12.25.07';
+const APP_BUILD='2026.12.25.08';
 const refreshToken=new URLSearchParams(window.location.search).get('refresh')||APP_BUILD;
 const ACCESS_KEY='segpriv_access_until_v2';
 const ACCESS_TTL=12*60*60*1000;
@@ -1424,7 +1424,7 @@ function installVersionUpdates(){
   const w=frame.contentWindow,d=frame.contentDocument,app=d&&d.getElementById('app');if(!w||!d||!app)return;
   const VERSION=APP_BUILD,SEEN='segpriv_seen_release_v2';
   const releases=[
-   {date:'25 dic 2026',version:'2026.12.25.07',type:'Corrección de estabilidad',title:'Inicio estable y contador de fallos preciso',items:['Un único test reúne todas las preguntas falladas y permite repetir el conjunto completo.','El repaso incorpora preguntas de Licencia tipo C, Guardia Civil y Escolta Privado.','Perfiles independientes para Adrián y Daniel, con progreso separado.','La respuesta elegida se marca inmediatamente: verde si es correcta y rojo si es incorrecta.','En los tests de Licencia tipo C los errores no restan puntuación.','Correcciones y precisiones en preguntas y explicaciones del Reglamento de Armas y del régimen sancionador.']},
+   {date:'25 dic 2026',version:'2026.12.25.08',type:'Mejora de experiencia',title:'Novedades sin avisos al iniciar',items:['Un único test reúne todas las preguntas falladas y permite repetir el conjunto completo.','El repaso incorpora preguntas de Licencia tipo C, Guardia Civil y Escolta Privado.','Perfiles independientes para Adrián y Daniel, con progreso separado.','La respuesta elegida se marca inmediatamente: verde si es correcta y rojo si es incorrecta.','En los tests de Licencia tipo C los errores no restan puntuación.','Correcciones y precisiones en preguntas y explicaciones del Reglamento de Armas y del régimen sancionador.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Mejora del repaso',title:'Mis fallos: práctica personalizada',items:['Resumen de preguntas pendientes y errores acumulados.','Correcciones en el registro de fallos de Escolta Privado.','El test de fallos reúne preguntas de los distintos bancos.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Estabilidad',title:'Correcciones de inicio y navegación',items:['Corregido un ciclo de actualizaciones visuales que podía bloquear la portada después del acceso.','Los títulos y descripciones solo se actualizan cuando cambia su contenido.','Limpieza de etiquetas duplicadas y rutas de navegación.']},
    {date:'24 dic 2026',version:'2026.12.24',type:'Diseño móvil',title:'Portada renovada y adaptación a iPhone',items:['Accesos principales con iconos, descripciones y jerarquía visual más clara.','Distribución adaptable a escritorio y móvil.','Cabecera compacta, contraste mejorado y respeto por las zonas seguras de iPhone.']},
@@ -1436,15 +1436,6 @@ function installVersionUpdates(){
   ];
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const addMenu=()=>{const grid=app.querySelector('.big4');if(!grid)return;let b=grid.querySelector('[data-version-updates]');if(!b){b=d.createElement('button');b.type='button';b.dataset.versionUpdates='1';grid.appendChild(b)}b.onclick=()=>w.location.hash='novedades'};
-  const announce=()=>{
-   try{if(w.localStorage.getItem(SEEN)===VERSION||d.getElementById('nv-release-overlay'))return;
-    const overlay=d.createElement('div');overlay.id='nv-release-overlay';
-    overlay.innerHTML='<section class="nv-release-card" role="dialog" aria-modal="true"><div class="nv-release-mark">↻</div><p class="nv-release-kicker">NUEVA VERSIÓN · '+esc(VERSION)+'</p><h2>Hay novedades en Mi Aula de Seguridad</h2><p class="nv-release-copy">Estas son las mejoras principales de esta publicación.</p><ul>'+releases[0].items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="nv-release-primary" id="nv-open">Ver novedades</button><button class="nv-release-later" id="nv-close">Continuar al aula</button></section>';
-    const style=d.createElement('style');style.textContent='#nv-release-overlay{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(5,13,20,.8);backdrop-filter:blur(8px);font-family:inherit;color:var(--ink)}#nv-release-overlay *{box-sizing:border-box}#nv-release-overlay .nv-release-card{width:min(100%,460px);max-height:calc(100dvh - 40px);overflow:auto;padding:25px 22px 20px;border:1px solid var(--line);border-radius:23px;background:var(--surface);box-shadow:0 24px 80px #0006}#nv-release-overlay .nv-release-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--navy);color:var(--bg);font-size:27px}#nv-release-overlay .nv-release-kicker{margin:17px 0 7px;font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--brass-ink)}#nv-release-overlay h2{margin:0 0 10px;font-size:25px;line-height:1.15}#nv-release-overlay ul{padding-left:20px;margin:0 0 20px;display:grid;gap:9px;font-size:14px;line-height:1.45}#nv-release-overlay button{width:100%;min-height:47px;border-radius:13px;font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}#nv-release-overlay .nv-release-primary{border:0;background:var(--navy);color:var(--bg)}#nv-release-overlay .nv-release-later{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}';
-    const finish=()=>{try{w.localStorage.setItem(SEEN,VERSION)}catch(e){}overlay.remove();style.remove()};
-    overlay.querySelector('#nv-open').onclick=()=>{finish();w.location.hash='novedades'};overlay.querySelector('#nv-close').onclick=finish;d.head.appendChild(style);d.body.appendChild(overlay);
-   }catch(e){console.error('[Mi Aula] Aviso de novedades',e)}
-  };
   const show=()=>{
    if(w.location.hash!=='#novedades')return;
    const cards=releases.map((r,i)=>'<article class="nv-card '+(i===0?'nv-card-latest':'')+'"><div class="nv-meta"><span class="nv-type">'+esc(r.type)+'</span><time>'+esc(r.date)+'</time></div><div class="nv-card-heading"><div><h3>'+esc(r.title)+'</h3><p class="nv-version">Versión '+esc(r.version)+'</p></div>'+(i===0?'<span class="nv-latest">Última</span>':'')+'</div><ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>').join('');
@@ -1471,7 +1462,7 @@ function installVersionUpdates(){
   };
   if(!w.__versionUpdatesInstalled){w.addEventListener('hashchange',show);w.__versionUpdatesInstalled=true}
   if(!app.dataset.nvObserver){new MutationObserver(()=>{if(w.location.hash!=='#novedades')addMenu()}).observe(app,{childList:true,subtree:true});app.dataset.nvObserver='1'}
-  addMenu();show();announce();
+  addMenu();show();
  }catch(e){console.error('[Mi Aula] Error instalando Novedades de versión',e)}
 }
 
